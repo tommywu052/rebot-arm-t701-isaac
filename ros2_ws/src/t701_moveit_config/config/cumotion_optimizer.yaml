@@ -1,6 +1,11 @@
 # Short SDK IK intervals; native time-optimal timing is not executed by the skill.
 # Keep physical collision margins and the shared 0.02 rad path box unchanged.
 profile: short_interval_geometry_v1
+# Dense-gripper sorting only. Solve the two free motions with native joint
+# bounds from the first iteration, using the standard 4 seeds / 32 iterations.
+sorting_motion:
+  phases: [pick_approach, sort_transfer]
+  joint_margin_rad: 0.18
 # Narrow joint boxes favor a short solve before later iterations create a
 # boundary excursion. Every candidate still passes identical exact validators.
 bounded_retry_parameters:

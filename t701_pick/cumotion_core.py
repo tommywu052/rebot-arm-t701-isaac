@@ -162,8 +162,6 @@ class Planner:
             if start.shape != (14,) or target.shape != (14,) or not np.all(np.isfinite(np.r_[start, target])):
                 raise ValueError('Expected finite 14-axis states')
             began = time.perf_counter()
-            result = model['optimizer'].plan_to_cspace_target(start, c.TrajectoryOptimizer.CSpaceTarget(target))
-            success = result.status() == c.TrajectoryOptimizer.Results.Status.SUCCESS
             attempts=1
             bounded_replan=False
             retry_reason=None;retry_parameters=None
@@ -171,6 +169,17 @@ class Planner:
             upper=np.array(request.get('position_upper',np.maximum(start,target)+.02),dtype=float)
             if lower.shape!=(14,) or upper.shape!=(14,) or not np.all(np.isfinite(np.r_[lower,upper])):
                 raise ValueError('Invalid native position bounds')
+            # Constrain both the moving arm and its stationary peer in the
+            # optimizer itself. A successful unbounded solve can still take
+            # a very long detour or move the wrong arm.
+            bounded_first = bool(request.get('bounded_first', False))
+            optimizer = model['optimizer']
+            if bounded_first:
+                description, optimizer = constrained_optimizer(
+                    self.urdf_text, model['xrdf_data'], self.configuration['parameters'],
+                    model['view'], start, lower, upper)
+            result = optimizer.plan_to_cspace_target(start, c.TrajectoryOptimizer.CSpaceTarget(target))
+            success = result.status() == c.TrajectoryOptimizer.Results.Status.SUCCESS
             def sample(solution):
                 tr=solution.trajectory();domain=tr.domain()
                 values=np.array([tr.eval(float(t)) for t in np.linspace(domain.lower,domain.upper,65)])
@@ -193,7 +202,7 @@ class Planner:
             # optimization. Transfer those exact bounds to a native model and
             # re-solve when the cached candidate leaves the permitted corridor.
             # This is cuMotion again, never clipping or another planner.
-            if (success and (np.any(raw<lower-1e-8) or np.any(raw>upper+1e-8))) or (not success and self.world_grippers):
+            if not bounded_first and ((success and (np.any(raw<lower-1e-8) or np.any(raw>upper+1e-8))) or (not success and self.world_grippers)):
                 bounded_replan=True
                 retry_reason='position_corridor' if success else 'initial_solver_failure'
                 retry_parameters={**self.configuration['parameters'],**self.configuration['bounded_retry_parameters']}
@@ -210,6 +219,10 @@ class Planner:
             record = {'id': request.get('id'), 'mode': mode, 'success': success,
                       'backend_compute_s':time.perf_counter()-began,'status':str(result.status()),
                       'native_attempts':attempts,'bounded_replan':bounded_replan,
+                      'bounded_first':bounded_first,
+                      'joint_margin_rad':self.configuration['sorting_motion']['joint_margin_rad'] if bounded_first else None,
+                      'num_seeds':(retry_parameters or self.configuration['parameters'])['trajopt/num_seeds'],
+                      'initial_iterations':(retry_parameters or self.configuration['parameters'])['trajopt/lbfgs/initial_iterations'],
                       'retry_reason':retry_reason,'retry_parameters':retry_parameters,
                       'maximum_bound_excess_rad':float(max(np.max(lower-raw),np.max(raw-upper))) if raw is not None else None,
                       'joint_corridor_checked':True,

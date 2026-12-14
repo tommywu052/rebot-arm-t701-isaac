@@ -281,6 +281,13 @@ try:
                 runtime+'/.venv/bin/python', linux(ROOT/'scripts'/script), *arguments], stdout=log, stderr=subprocess.STDOUT, check=True)
     def execute(segment):
         global phase,last_guard,runtime_checks
+        # Identify the executed path even when grasp selection discarded other
+        # successful plans for the same object and phase.
+        path = np.column_stack([segment.paths[side] for side in SIDES]).astype('<f8')
+        report.setdefault('executed_segments', []).append({
+            'object': active_name, 'phase': segment.phase, 'seconds': segment.seconds,
+            'start_s': SimulationManager.get_simulation_time(), 'command_index': len(trace),
+            'path_sha256': hashlib.sha256(path.tobytes()).hexdigest()})
         phase=segment.phase;report['current_stage']=phase;save()
         print('T701_STACK '+json.dumps({'phase':phase,'status':'executing'}),flush=True)
         began=SimulationManager.get_simulation_time()

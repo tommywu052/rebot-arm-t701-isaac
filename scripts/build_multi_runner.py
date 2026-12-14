@@ -122,6 +122,14 @@ cameras=cameras.replace("        video.stdin.write", "        legend='CYAN: plan
 inference=source[source.index("    project_wsl = subprocess.check_output"):source.index("    if a.depth_source == 'stereo':")]
 execute=source[source.index('    def execute(segment):'):source.index("    for kind in ('approach','descend','close','lift','transfer','lower','release','retreat'):")]
 execute=execute.replace("folder=a.output/'phase_observations'/phase", "folder=a.output/'phase_observations'/active_name/phase")
+execute=execute.replace("        phase=segment.phase;", """        # Identify the executed path even when grasp selection discarded other
+        # successful plans for the same object and phase.
+        path = np.column_stack([segment.paths[side] for side in SIDES]).astype('<f8')
+        report.setdefault('executed_segments', []).append({
+            'object': active_name, 'phase': segment.phase, 'seconds': segment.seconds,
+            'start_s': SimulationManager.get_simulation_time(), 'command_index': len(trace),
+            'path_sha256': hashlib.sha256(path.tobytes()).hexdigest()})
+        phase=segment.phase;""")
 execute=execute.replace("                runtime_checks+=1", "                runtime_checks+=1\n                sample={'time_s':now,'state':state_of(live_q,live_gaps),'object':active_name}\n                if active_name in actors:\n                    pp,qq=actors[active_name].get_world_poses()\n                    sample['object_pose']={'position':pp.numpy()[0].tolist(),'quaternion_wxyz':qq.numpy()[0].tolist()}\n                evaluation_trace.append(sample)")
 tail=source[source.index('except BaseException as error:'):]
 tail=tail.replace("    if 'motion' in globals():", "    if 'runtime_checks' in globals():report['runtime_mesh_checks']=runtime_checks\n    if 'trace' in globals():np.savez_compressed(a.output/'joint_targets.npz',trace=trace,dof_names=robot.dof_names)\n    if 'motion' in globals():")

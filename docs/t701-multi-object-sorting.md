@@ -1,6 +1,6 @@
 # T701 交錯多物件分類
 
-[展示影片與驗證摘要](../README.md) · [環境建置](setup.md) · [逐件資料](results/attempt-11/final_validation.csv)
+[展示影片與驗證摘要](../README.md) · [環境建置](setup.md) · [第 11 輪逐件資料](results/attempt-11/final_validation.csv) · [第 12 輪逐件資料](results/attempt-12/final_validation.csv)
 
 桌面共有 12 件物品，Oreo 與樂事各 3 盒、黃與綠方塊各 2 個、紅與藍方塊各 1 個。餅乾與方塊交錯排列。只有 Oreo、樂事、黃、綠四個分類盤；紅、藍方塊是桌面干擾物，沒有對應盤，也不能被抓取或推離原位。
 
@@ -56,7 +56,33 @@ python scripts/package_multi_sorting_review.py
 
 `t701_pick/multi_task_plan.py` 先在模型觀測上預檢整輪十件，再還原共享的觀測姿態與初始關節／夾爪狀態，才允許物理取放。已通過的原生 cuMotion 路徑被快取；每次放置後，以新的 FoundationPose 支撐物姿態重新檢查下一件的完整原始 CAD 路徑。只有檢查衝突時才重新規劃同一模型抓取。報告分別保存 `whole_task_preflight_passed`、整輪計畫，以及各物件的 `plan_revalidation`，不能把虛擬預檢當成實際完成。
 
-整輪或單件路徑不通過時，也會嘗試平行夾爪的另一個 180° 手指對稱姿態；它仍需重新通過來源／目標 IK 與完整碰撞檢查。原生求解失敗時，密集世界模型另以相同關節界限、固定另一臂的 16 seeds／64 iterations 設定再試一次，沒有切換其他規劃器或放寬碰撞條件。
+### 雙臂接近與搬運
+
+`pick_approach`（空手接近）和 `sort_transfer`（夾物搬運）共用 [cuMotion 設定](../ros2_ws/src/t701_moveit_config/config/cumotion_optimizer.yaml)。左右臂都在第一次求解就使用原生關節限制、4 個初始解和 32 次 L-BFGS 初始迭代。第 11 輪使用完整 URDF 關節範圍。新版對每個活動關節分別計算本段的搜尋範圍。
+
+```python
+margin = 0.18  # rad, about 10.31 degrees
+lower = np.maximum(urdf_lower, np.minimum(start, target) - margin)
+upper = np.minimum(urdf_upper, np.maximum(start, target) + margin)
+```
+
+**餘量怎麼選？** `0.18 rad` 是人工選定、經第 12 輪完整模擬驗證的測試值。公式只計算各軸上下限。固定第 11 輪輸入、4 個初始解與 32 次初始迭代做[六組離線比較](results/comparison-11-12/search_sweep.csv)時，只限 J2 通過 17/20 段。七軸各留 0.18 rad 和 0.09 rad 都通過 20/20 段，TCP 總長分別為 5.471 m 和 5.105 m。0.09 rad 的離線路徑較短，尚未驗證完整物理取放。
+
+例如第 11 輪接近第二盒 Oreo 時，左臂 J2 從 72.47° 到 34.34°。原機械極限約為 −16° 至 196°，依新公式可搜尋 24.02° 至 82.78°。這個限制適用於中途姿勢，起點和終點維持原值。待機臂另限制在原位 ±0.0001 rad 內。[DirectCuMotion](../t701_pick/direct_cumotion.py) 計算上下限，[原生求解器](../t701_pick/cumotion_core.py) 透過 [暫時的機器人模型](../t701_pick/cumotion_bounds.py) 套用限制，保留原始 URDF 與完整 CAD 碰撞檢查。下載[關節範圍互動圖](results/comparison-11-12/joint_limits.html)後可用瀏覽器切換物件、動作及關節。
+
+若這兩個階段求解失敗，這條候選路徑會被拒絕。其他階段沿用原規則，含短距離 IK 插值、鬆爪退出與回待機位。其他階段的密集世界模型遇到原生求解失敗時，可在相同關節界限內用 16 個初始解與 64 次初始迭代重試。抓姿篩選也可嘗試平行夾爪的 180° 對稱姿態，每次均須通過起終點 IK 與整條路徑碰撞檢查。
+
+**兩輪完整模擬**　第 11、12 輪均完成 10/10 件分類。20 段 TCP 規劃總長縮短 66.6%，模擬回授取樣總長縮短 58.9%。整輪影片時間僅減少 0.2 秒，平均落盤 XY 誤差由 1.671 mm 增至 1.756 mm。第 12 輪共 2,110 筆障礙物檢查通過，紅、藍方塊位移均為 0 mm。
+
+[前後對照影片](media/t701-cumotion-comparison.mp4) · [整體數據](results/comparison-11-12/summary.csv) · [逐件比較](results/comparison-11-12/by_object.csv) · [逐段比較](results/comparison-11-12/by_phase.csv) · [負載與灰柱間距](results/comparison-11-12/payload_clearance.csv)
+
+完成兩輪展示及上述影片與感知評估後，可執行下列命令，將路徑和實際關節指令配對。若使用其他輪次，替換相應的目錄名稱。
+
+```powershell
+python scripts/compare_multi_sorting.py outputs/multi-object-sorting/attempt-11 outputs/multi-object-sorting/attempt-12 outputs/multi-object-sorting/comparison-11-12
+```
+
+`summary.csv`、`by_object.csv`、`by_phase.csv` 和 `comparison.json` 分別保存整體、逐件、逐段與完整資料。距離只計入十次接近和十次搬運，實測採樣距離按兩輪相同的階段內時間點計算。放置、干擾物及灰柱檢查涵蓋整輪。兩輪各自重新拍攝，感知、抓姿和地圖可能略有差異。
 
 `park` 採 `open_at_goal` 排程：前 80% 時間沿已驗證的關節路徑回待機位，夾爪保持釋放寬度；後 20% 在待機位固定關節、張開至 75 mm。總時間相應增加，手臂速度維持原設定。路徑與原地張爪都通過原始網格檢查，`dense_states()` 分別保留 3 mrad／2 mm 的取樣上限。這避免以固定夾爪寬度規劃後，執行時卻沿途張爪而碰到灰柱。
 
@@ -80,6 +106,6 @@ cuMotion 世界碰撞模型另外包含完整夾爪 CAD 表面的保守球覆蓋
 
 已驗證的 attempt-11 完成實際物理模擬分類 10/10，紅／藍方塊位移各 0 mm；2,112 筆量測運動狀態與實際攜帶物姿態的事後障礙物檢查通過。盤內 XY 誤差平均 1.671 mm、最大 2.292 mm。初始 12 物件 FoundationPose 位置誤差平均 1.009 mm、最大 4.478 mm；幾何對稱性修正方向誤差平均 0.751°。760 次原生規劃呼叫完成，實際執行的 10 件皆以新觀測通過快取路徑再驗證，無需重新規劃。
 
-本機完整 MP4 為 1920 × 1080、15 fps、5 分 15.933 秒，共 4,739 幀。放大版僅裁切 overview，保留全部幀數與時間順序，本儲存庫收錄其中的 [60 秒精華](media/t701-sorting.mp4)。`review/final_validation.csv` 為本輪 10 件數據；`review/validation.csv` 與 `attempts.csv` 保留所有開發輪次。四條未執行的直線關節搬運參考會與 nvblox 障礙物外框相交；實際採用的是通過檢查的 cuMotion 路徑，見 `attempt-11/avoidance_comparison.csv`。
+第 11 輪本機完整 MP4 為 1920 × 1080、15 fps、5 分 15.933 秒，共 4,739 幀。放大版僅裁切 overview，保留全部幀數與時間順序，本儲存庫收錄其中的 [60 秒精華](media/t701-sorting.mp4)。[第 11 輪逐件資料](results/attempt-11/final_validation.csv)收錄該輪 10 件數據。`review/validation.csv` 與 `attempts.csv` 保留所有開發輪次。四條未執行的直線關節搬運參考會與 nvblox 障礙物外框相交；實際採用的是通過檢查的 cuMotion 路徑，見 `attempt-11/avoidance_comparison.csv`。
 
 開發紀錄：attempt-06 實際完成前四件分類，第五件在執行前因攜帶物與 nvblox 外框碰撞而停止。preflight-08 加入攜帶物後通過該搬運路段，但夾爪鬆開退出時，保守球模型與前一盒仍有 1.534 mm 重疊。後續版本將餅乾槽位間距沿 Y 增加 8 mm，並將盤長由 225 增至 233 mm。這些是不同版本的開發試驗，不能合併宣稱為固定設定的成功率。

@@ -20,6 +20,11 @@ class DirectCuMotion:
         self.single_payloads = single_payloads
         self.world_grippers=world_grippers
         self.core=Planner(Path(output)/'cumotion_native_calls.jsonl', payload_size=payload_size, single_payloads=single_payloads,world_grippers=world_grippers,world_wrists=world_wrists,esdf_path=esdf_path)
+        sorting = self.core.configuration['sorting_motion']
+        self.bounded_phases = self.free_space_phases.intersection(sorting['phases']) if world_grippers else set()
+        self.joint_margin = float(sorting['joint_margin_rad'])
+        if not np.isfinite(self.joint_margin) or self.joint_margin <= 0:
+            raise ValueError('Invalid sorting joint margin')
         self.validator=SDKArmClient(timeout=180.)
         if not self.validator.metadata.get('mesh_validation'):
             raise RuntimeError('SDK service needs ROS-free triangle-mesh validation')
@@ -28,6 +33,7 @@ class DirectCuMotion:
         self.metadata={**self.core.request({'op':'hello'}),'backend':'cumotion_direct_in_process',
             'pid':os.getpid(),'ros_required':False,'moveit_used':False,'cumotion_transport':'Python call in Isaac Sim process',
             'native_module':cumotion.__file__,'native_version':cumotion.__version__,
+            'bounded_first_phases':sorted(self.bounded_phases),
             'validation':'WSL Coal original triangle meshes + retained independent SDK convex guard',
             'initialization_s':time.perf_counter()-began,
             'pipelines':{'cumotion':{'plugin':'t701_direct_cumotion/NativeLibrary','planner_id':'TrajectoryOptimizer'}}}
@@ -70,10 +76,13 @@ class DirectCuMotion:
             for index,(start,target) in enumerate(zip(joined[:-1],joined[1:])):
                 if np.max(np.abs(start-target))<1e-8:
                     continue
-                lower=np.maximum(self.lower,np.minimum(start,target)-.02)
-                upper=np.minimum(self.upper,np.maximum(start,target)+.02)
-                if phase in self.free_space_phases:
+                bounded_first = phase in self.bounded_phases
+                if phase in self.free_space_phases and not bounded_first:
                     lower, upper = self.lower.copy(), self.upper.copy()
+                else:
+                    margin = self.joint_margin if bounded_first else .02
+                    lower = np.maximum(self.lower, np.minimum(start,target) - margin)
+                    upper = np.minimum(self.upper, np.maximum(start,target) + margin)
                 for side in fixed_sides:
                     indices = slice(0,7) if side == 'left' else slice(7,14)
                     if np.max(np.abs(start[indices]-target[indices])) > 1e-7:
@@ -82,6 +91,7 @@ class DirectCuMotion:
                     upper[indices] = np.minimum(self.upper[indices],start[indices]+.0001)
                 call_began=time.perf_counter()
                 result=self.core.request({'op':'plan','id':phase+':'+str(index),'start':start.tolist(),'target':target.tolist(),
+                    'bounded_first':bounded_first,
                     'position_lower':lower.tolist(),'position_upper':upper.tolist(),
                     'attached_payloads':sorted(attached),'obstacles':world,'gripper_openings':dict(openings)})
                 stats={'planning_time_s':result['backend_compute_s'],'service_wall_time_s':time.perf_counter()-call_began,

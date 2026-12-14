@@ -45,6 +45,8 @@ T701 用頭部 D435i 定位物件，搭配雙腕 D405 建圖避障。第 11 輪�
 
 ![樂事盒搬運俯視圖，斜線區在 ESDF 網格外](docs/media/chips-03-path.svg)
 
+**第 12 輪雙臂優化**　接近與搬運時，cuMotion 將活動臂 J1–J7 各自的起終點角度區間向兩端各擴 [0.18 rad（實測選定）](docs/t701-multi-object-sorting.md#雙臂接近與搬運)，保留關節極限與避障檢查。兩輪均 10/10 入盤，20 段 TCP 規劃總長從 16.05 m 降至 5.36 m（[縮短 66.6%](docs/results/comparison-11-12/summary.csv)）。[前後對照影片](docs/media/t701-cumotion-comparison.mp4)
+
 ## 03　分類結果
 
 每次放盤後，系統用 FoundationPose 更新物件位置，再檢查下一件的路徑。

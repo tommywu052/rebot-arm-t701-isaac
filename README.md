@@ -4,22 +4,9 @@ T701 以頭部 D435i 搭配雙腕 D405 來定位物件和建圖避障，利用Nv
 
 [![右臂夾起樂事盒，繞過灰柱放入橘盤](docs/media/grasp.webp)](docs/media/t701-sorting.mp4)
 
-
-| 影片時間 | 展示內容 |
-| --- | --- |
-| 00:00–00:08 | 桌面深度、6DoF 框線與障礙地圖 |
-| 00:08–00:33 | 右臂抓樂事盒，繞柱放入橘盤 |
-| 00:33–00:58 | 左臂抓黃色方塊，放入黃盤 |
-| 00:58–01:00 | 四盤分類結果 |
-
 ## 01　從三相機取像到選定抓法
 
 ![頭部定位、雙腕補充深度，抓取姿態與地圖送入 cuMotion，放置後重新觀測](docs/media/pipeline.svg)
-
-| 執行環境 | 分工 |
-| --- | --- |
-| Windows | Isaac Sim 6.0.1 取像、cuMotion 1.1.0 規劃、PhysX 模擬摩擦抓取 |
-| WSL2 | 視覺推論、nvblox 建圖、T701 SDK 運動學與碰撞檢查 |
 
 | FoundationStereo · 雙目估深 | FoundationPose · 6DoF 定位 |
 | --- | --- |
@@ -45,7 +32,7 @@ T701 以頭部 D435i 搭配雙腕 D405 來定位物件和建圖避障，利用Nv
 
 ![樂事盒搬運俯視圖，斜線區在 ESDF 網格外](docs/media/chips-03-path.svg)
 
-**第 12 輪雙臂優化**　接近與搬運時，cuMotion 將活動臂 J1–J7 各自的起終點角度區間向兩端各擴 [0.18 rad（實測選定）](docs/t701-multi-object-sorting.md#雙臂接近與搬運)，保留關節極限與避障檢查。兩輪均 10/10 入盤，20 段 TCP 規劃總長從 16.05 m 降至 5.36 m（[縮短 66.6%](docs/results/comparison-11-12/summary.csv)）。[前後對照影片](docs/media/t701-cumotion-comparison.mp4)
+****第 12 輪雙臂優化**　接近與搬運時，cuMotion 將活動臂 J1–J7 各自的起終點角度區間向兩端各擴 [0.18 rad（實測選定）](docs/t701-multi-object-sorting.md#雙臂接近與搬運)，保留關節極限與避障檢查。兩輪均 10/10 入盤，20 段 TCP 規劃總長從 16.05 m 降至 5.36 m（[縮短 66.6%](docs/results/comparison-11-12/summary.csv)）。[前後對照影片](docs/media/t701-cumotion-comparison.mp4)
 
 ## 03　分類結果
 

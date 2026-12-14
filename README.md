@@ -1,6 +1,6 @@
 # T701 雙臂視覺抓取與避障｜NVIDIA Isaac Sim
 
-T701 用頭部 D435i 定位物件，搭配雙腕 D405 建圖避障。第 11 輪模擬中，**10/10 件正確入盤**，紅、藍方塊留在原位。
+T701 以頭部 D435i 搭配雙腕 D405 來定位物件和建圖避障，利用Nvidia Isaac Skills 包含FoundationPose, FoundationStereo, NvBlox, GraspGenX,進行端到端的取放作業
 
 [![右臂夾起樂事盒，繞過灰柱放入橘盤](docs/media/grasp.webp)](docs/media/t701-sorting.mp4)
 

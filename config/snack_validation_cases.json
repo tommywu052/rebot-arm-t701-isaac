@@ -1,0 +1,8 @@
+{
+  "protocol": "Frozen implementation validation after development trial-08; all three cases retained regardless of outcome",
+  "cases": [
+    {"trial": "trial-09", "seed": 20261213, "yaw_degrees": [20, 15]},
+    {"trial": "trial-10", "seed": 20261214, "yaw_degrees": [10, 20]},
+    {"trial": "trial-11", "seed": 20261215, "yaw_degrees": [30, 5]}
+  ]
+}

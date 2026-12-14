@@ -1,0 +1,37 @@
+{
+  "robot": "T701",
+  "simulation_only": true,
+  "skills": {
+    "foundationstereo": {
+      "entry": "scripts/run_snack_foundation.py stereo",
+      "output": "depth_m.npy"
+    },
+    "foundationpose": {
+      "entry": "scripts/run_snack_foundation.py pose",
+      "output": "report.json"
+    },
+    "graspgenx": {
+      "entry": "scripts/run_t701_graspgenx.py",
+      "gripper": "config/t701_graspgenx.json",
+      "output": "grasps.json"
+    },
+    "sort_snacks": {
+      "entry": "scripts/run_snack_sorting.py",
+      "planner": "NVIDIA cuMotion 1.1.0",
+      "output": "sorting_report.json"
+    },
+    "nvblox": {
+      "entry": "scripts/run_nvblox_mapping.py",
+      "output": "esdf.npz"
+    },
+    "multi_object_sorting": {
+      "entry": "scripts/run_multi_object_sorting.py",
+      "planner": "NVIDIA cuMotion 1.1.0",
+      "output": "sorting_report.json"
+    },
+    "stack_snacks": {
+      "entry": "scripts/run_snack_stacking.py",
+      "output": "stacking_report.json"
+    }
+  }
+}

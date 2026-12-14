@@ -1,0 +1,13 @@
+# Runs head RGB-D perception, SDK IK, MoveIt planning and physics execution.
+# One simulated robot at a time. Paths are relative to the project outputs/.
+uint32 seed
+string output_directory
+string planner_pipeline
+uint32 obstacle_count
+---
+bool success
+string report_json
+string video_path
+---
+string phase
+string detail

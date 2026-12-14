@@ -1,0 +1,11 @@
+﻿attempt,attempt_status,object,category,arm,tray,physical_lifted,inside_matching_tray,height_valid,xy_error_mm,passed,candidate_source,candidate_confidence,initial_pose_translation_error_mm,initial_pose_orientation_error_symmetry_aware_deg,straight_tcp_intersects_map,planned_tcp_min_esdf_m,error
+attempt-11,passed,chips_01,chips,right,chips,True,True,True,1.9842321786809587,True,obb,0.9079570770263672,0.5304130847797993,0.5002109805203429,False,0.11214307836867013,
+attempt-11,passed,oreo_01,oreo,left,oreo,True,True,True,1.6988032905416028,True,obb,0.946492612361908,0.8765094039801301,0.5684936839872679,False,0.1119779735026423,
+attempt-11,passed,green_01,green,right,green,True,True,True,0.5428672133599978,True,obb,0.6438926458358765,4.47833341987219,1.2540437709918397,False,0.13859905443764367,
+attempt-11,passed,yellow_01,yellow,left,yellow,True,True,True,1.4683489785277848,True,obb,0.6395826935768127,0.8946275609480236,0.6813277025735024,False,0.13598908625221887,
+attempt-11,passed,chips_02,chips,right,chips,True,True,True,1.9491342003848326,True,obb,0.6836733818054199,0.5903964365211763,0.31314483164867846,False,0.09851329914904275,
+attempt-11,passed,oreo_02,oreo,left,oreo,True,True,True,2.2915458178805523,True,obb,0.9101011753082275,0.2985150162265552,1.5593381902682595,False,0.12942826889134088,
+attempt-11,passed,chips_03,chips,right,chips,True,True,True,1.8523029317617603,True,obb,0.8476223349571228,0.2376212753747968,0.700209851628336,True,0.07555056504583993,
+attempt-11,passed,oreo_03,oreo,left,oreo,True,True,True,2.1017086968672998,True,obb,0.8358287215232849,0.6960935655448784,0.8665342190687413,True,0.07130316786146798,
+attempt-11,passed,green_02,green,right,green,True,True,True,1.3072988818082405,True,obb,0.660025954246521,0.4746157334664692,0.6965003080316114,False,0.13209830365753808,
+attempt-11,passed,yellow_02,yellow,left,yellow,True,True,True,1.5100319588074453,True,diff,0.5516563057899475,0.6485718205057708,0.4163324710661991,False,0.1273120804843966,

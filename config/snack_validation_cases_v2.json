@@ -1,0 +1,8 @@
+{
+  "protocol": "Same three original cases after projected-width grasp screening fix; all outcomes retained. v1 protocol/results are archived separately.",
+  "cases": [
+    {"trial": "trial-12", "seed": 20261215, "yaw_degrees": [30, 5]},
+    {"trial": "trial-13", "seed": 20261213, "yaw_degrees": [20, 15]},
+    {"trial": "trial-14", "seed": 20261214, "yaw_degrees": [10, 20]}
+  ]
+}

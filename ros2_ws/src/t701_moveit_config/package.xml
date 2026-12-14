@@ -1,0 +1,5 @@
+<?xml version="1.0"?>
+<package format="3"><name>t701_moveit_config</name><version>0.1.0</version>
+<description>T701 dual-arm MoveIt configuration and simulation skill.</description><maintainer email="developer@example.com">T701 developer</maintainer><license>Apache-2.0</license>
+<buildtool_depend>ament_cmake</buildtool_depend><exec_depend>t701_interfaces</exec_depend><exec_depend>rclpy</exec_depend><exec_depend>moveit_ros_move_group</exec_depend><exec_depend>moveit_planners_ompl</exec_depend><exec_depend>moveit_kinematics</exec_depend><exec_depend>robot_state_publisher</exec_depend><exec_depend>launch_ros</exec_depend>
+<export><build_type>ament_cmake</build_type></export></package>

@@ -1,0 +1,249 @@
+#usda 1.0
+(
+    defaultPrim = "ChipCarton"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "ChipCarton" (
+    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+)
+{
+    float physics:mass = 0.045
+
+    def Cube "Carton" (
+        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI", "MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </ChipCarton/Looks/Paperboard>
+        custom float physxCollision:contactOffset = 0.001
+        double size = 1
+        float3 xformOp:scale = (0.09, 0.0374, 0.032)
+        uniform token[] xformOpOrder = ["xformOp:scale"]
+    }
+
+    def Scope "Looks"
+    {
+        def Material "Paperboard"
+        {
+            token outputs:surface.connect = </ChipCarton/Looks/Paperboard/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.95, 0.29, 0.015)
+                float inputs:roughness = 0.52
+                token outputs:surface
+            }
+        }
+
+        def Material "Photograph"
+        {
+            token outputs:surface.connect = </ChipCarton/Looks/Photograph/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </ChipCarton/Looks/Photograph/Texture.outputs:rgb>
+                float inputs:roughness = 0.52
+                token outputs:surface
+            }
+
+            def Shader "UV"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                string inputs:varname = "st"
+                float2 outputs:result
+            }
+
+            def Shader "Texture"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @./lays_packaging.png@
+                token inputs:sourceColorSpace = "sRGB"
+                float2 inputs:st.connect = </ChipCarton/Looks/Photograph/UV.outputs:result>
+                token inputs:wrapS = "clamp"
+                token inputs:wrapT = "clamp"
+                float3 outputs:rgb
+            }
+        }
+
+        def Material "BottomPaper"
+        {
+            token outputs:surface.connect = </ChipCarton/Looks/BottomPaper/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.61, 0.235, 0.055)
+                float inputs:roughness = 0.82
+                token outputs:surface
+            }
+        }
+
+        def Material "EndPaper"
+        {
+            token outputs:surface.connect = </ChipCarton/Looks/EndPaper/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.74, 0.19, 0.024)
+                float inputs:roughness = 0.82
+                token outputs:surface
+            }
+        }
+
+        def Material "FoldShadow"
+        {
+            token outputs:surface.connect = </ChipCarton/Looks/FoldShadow/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.34, 0.095, 0.014)
+                float inputs:roughness = 0.82
+                token outputs:surface
+            }
+        }
+    }
+
+    def Mesh "TopArtwork" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        int[] faceVertexCounts = [4]
+        int[] faceVertexIndices = [0, 1, 2, 3]
+        rel material:binding = </ChipCarton/Looks/Photograph>
+        point3f[] points = [(-0.045, -0.0187, 0.01606), (0.045, -0.0187, 0.01606), (0.045, 0.0187, 0.01606), (-0.045, 0.0187, 0.01606)]
+        texCoord2f[] primvars:st = [(0.09619687, 0.541387), (0.7002237, 0.82102907), (0.90604025, 0.76510066), (0.31991053, 0.44966444)] (
+            interpolation = "vertex"
+        )
+        uniform token subdivisionScheme = "none"
+    }
+
+    def Mesh "SideArtwork" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        int[] faceVertexCounts = [4]
+        int[] faceVertexIndices = [0, 1, 2, 3]
+        rel material:binding = </ChipCarton/Looks/Photograph>
+        point3f[] points = [(-0.045, -0.018751, -0.016), (0.045, -0.018751, -0.016), (0.045, -0.018751, 0.016), (-0.045, -0.018751, 0.016)]
+        texCoord2f[] primvars:st = [(0.3378076, 0.18344519), (0.9082774, 0.5346756), (0.90604025, 0.7606264), (0.32662192, 0.4362416)] (
+            interpolation = "vertex"
+        )
+        uniform token subdivisionScheme = "none"
+    }
+
+    def Mesh "ShortEndArtwork" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        int[] faceVertexCounts = [4]
+        int[] faceVertexIndices = [0, 1, 2, 3]
+        rel material:binding = </ChipCarton/Looks/Photograph>
+        point3f[] points = [(-0.04506, 0.0187, -0.016), (-0.04506, -0.0187, -0.016), (-0.04506, -0.0187, 0.016), (-0.04506, 0.0187, 0.016)]
+        texCoord2f[] primvars:st = [(0.10738255, 0.27964205), (0.32438478, 0.18791947), (0.31543624, 0.43847874), (0.09172259, 0.5302013)] (
+            interpolation = "vertex"
+        )
+        uniform token subdivisionScheme = "none"
+    }
+
+    def Mesh "OppositeEndPaper" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        int[] faceVertexCounts = [4]
+        int[] faceVertexIndices = [0, 1, 2, 3]
+        rel material:binding = </ChipCarton/Looks/EndPaper>
+        point3f[] points = [(0.04506, -0.0187, -0.016), (0.04506, 0.0187, -0.016), (0.04506, 0.0187, 0.016), (0.04506, -0.0187, 0.016)]
+        color3f[] primvars:displayColor = [(0.74, 0.19, 0.024)]
+        uniform token subdivisionScheme = "none"
+    }
+
+    def Mesh "BackPaper" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        int[] faceVertexCounts = [4]
+        int[] faceVertexIndices = [0, 1, 2, 3]
+        rel material:binding = </ChipCarton/Looks/EndPaper>
+        point3f[] points = [(0.045, 0.018751, -0.016), (-0.045, 0.018751, -0.016), (-0.045, 0.018751, 0.016), (0.045, 0.018751, 0.016)]
+        color3f[] primvars:displayColor = [(0.74, 0.19, 0.024)]
+        uniform token subdivisionScheme = "none"
+    }
+
+    def Mesh "BottomSurface" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        int[] faceVertexCounts = [4]
+        int[] faceVertexIndices = [0, 1, 2, 3]
+        rel material:binding = </ChipCarton/Looks/BottomPaper>
+        point3f[] points = [(-0.045, -0.0187, -0.01607), (-0.045, 0.0187, -0.01607), (0.045, 0.0187, -0.01607), (0.045, -0.0187, -0.01607)]
+        color3f[] primvars:displayColor = [(0.61, 0.235, 0.055)]
+        uniform token subdivisionScheme = "none"
+    }
+
+    def Mesh "CenterSeam" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        int[] faceVertexCounts = [4]
+        int[] faceVertexIndices = [0, 1, 2, 3]
+        rel material:binding = </ChipCarton/Looks/FoldShadow>
+        point3f[] points = [(-0.044, -0.0002805, -0.01615), (-0.044, 0.0002805, -0.01615), (0.044, 0.0002805, -0.01615), (0.044, -0.0002805, -0.01615)]
+        color3f[] primvars:displayColor = [(0.34, 0.095, 0.014)]
+        uniform token subdivisionScheme = "none"
+    }
+
+    def Mesh "LeftNearFold" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        int[] faceVertexCounts = [4]
+        int[] faceVertexIndices = [0, 1, 2, 3]
+        rel material:binding = </ChipCarton/Looks/FoldShadow>
+        point3f[] points = [(-0.043707676, -0.017980155, -0.01615), (-0.044292323, -0.017719846, -0.01615), (-0.033292323, 0.00013015396, -0.01615), (-0.032707676, -0.00013015396, -0.01615)]
+        color3f[] primvars:displayColor = [(0.34, 0.095, 0.014)]
+        uniform token subdivisionScheme = "none"
+    }
+
+    def Mesh "LeftFarFold" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        int[] faceVertexCounts = [4]
+        int[] faceVertexIndices = [0, 1, 2, 3]
+        rel material:binding = </ChipCarton/Looks/FoldShadow>
+        point3f[] points = [(-0.044292323, 0.017719846, -0.01615), (-0.043707676, 0.017980155, -0.01615), (-0.032707676, 0.00013015396, -0.01615), (-0.033292323, -0.00013015396, -0.01615)]
+        color3f[] primvars:displayColor = [(0.34, 0.095, 0.014)]
+        uniform token subdivisionScheme = "none"
+    }
+
+    def Mesh "RightNearFold" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        int[] faceVertexCounts = [4]
+        int[] faceVertexIndices = [0, 1, 2, 3]
+        rel material:binding = </ChipCarton/Looks/FoldShadow>
+        point3f[] points = [(0.044292323, -0.017719846, -0.01615), (0.043707676, -0.017980155, -0.01615), (0.032707676, -0.00013015396, -0.01615), (0.033292323, 0.00013015396, -0.01615)]
+        color3f[] primvars:displayColor = [(0.34, 0.095, 0.014)]
+        uniform token subdivisionScheme = "none"
+    }
+
+    def Mesh "RightFarFold" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        int[] faceVertexCounts = [4]
+        int[] faceVertexIndices = [0, 1, 2, 3]
+        rel material:binding = </ChipCarton/Looks/FoldShadow>
+        point3f[] points = [(0.043707676, 0.017980155, -0.01615), (0.044292323, 0.017719846, -0.01615), (0.033292323, -0.00013015396, -0.01615), (0.032707676, 0.00013015396, -0.01615)]
+        color3f[] primvars:displayColor = [(0.34, 0.095, 0.014)]
+        uniform token subdivisionScheme = "none"
+    }
+}
+

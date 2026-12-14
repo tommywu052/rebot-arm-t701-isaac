@@ -1,0 +1,17 @@
+# Short SDK IK intervals; native time-optimal timing is not executed by the skill.
+# Keep physical collision margins and the shared 0.02 rad path box unchanged.
+profile: short_interval_geometry_v1
+# Narrow joint boxes favor a short solve before later iterations create a
+# boundary excursion. Every candidate still passes identical exact validators.
+bounded_retry_parameters:
+  trajopt/lbfgs/initial_iterations: 8
+parameters:
+  trajopt/pbo/enabled: false
+  trajopt/lbfgs/cost/cspace_position_limit_penalty/activation_distance: 0.0
+  trajopt/lbfgs/cost/self_collision_penalty/activation_distance: 0.004
+  trajopt/lbfgs/cost/world_collision_penalty/activation_distance: 0.004
+  trajopt/num_seeds: 4
+  trajopt/num_knots_per_trajectory: 32
+  trajopt/lbfgs/initial_iterations: 32
+  trajopt/num_retiming_iterations: 0
+  trajopt/initial_timestep_scaling_factor: 1.2

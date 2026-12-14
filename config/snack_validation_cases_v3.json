@@ -1,0 +1,8 @@
+{
+  "protocol": "Same original three cases, now with contact-first midpoint/reference SDK seeds and cuMotion free-space transit. trial-15 was launched as the first case before outcome review; reuse its completed report without overwriting it.",
+  "cases": [
+    {"trial": "trial-15", "seed": 20261215, "yaw_degrees": [30, 5]},
+    {"trial": "trial-16", "seed": 20261213, "yaw_degrees": [20, 15]},
+    {"trial": "trial-17", "seed": 20261214, "yaw_degrees": [10, 20]}
+  ]
+}

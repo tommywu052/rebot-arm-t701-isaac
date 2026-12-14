@@ -1,0 +1,9 @@
+{
+  "protocol": "T701 randomized two-round alternating carton stack",
+  "case_count": 2,
+  "randomization": "Seeded XY and yaw within declared left-arm workspace, rejecting only box overlap/clearance failures; camera-only object estimation",
+  "cases": [
+    {"trial":"trial-03","case_id":"random-oreo-on-chips","seed":2026121401,"top":"oreo"},
+    {"trial":"trial-04","case_id":"random-chips-on-oreo","seed":2026121402,"top":"chips"}
+  ]
+}

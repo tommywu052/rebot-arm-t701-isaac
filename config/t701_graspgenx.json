@@ -1,0 +1,55 @@
+{
+  "name": "t701_parallel",
+  "source": "external\\reBot-Arm-T701-SDK-main\\T701-HT_URDF\\urdf\\T701-HT-gripper.urdf",
+  "derivation": "distal 25mm CAD contact sections + URDF slider axes; nominal gap 75mm",
+  "sweep_volume": {
+    "extents_open": [
+      0.075,
+      0.026999998837709427,
+      0.024994321167469025
+    ],
+    "offset_open": [
+      0,
+      0,
+      0.18531793671250343
+    ],
+    "extents_mid": [
+      0.0375,
+      0.026999998837709427,
+      0.024994321167469025
+    ],
+    "offset_mid": [
+      0,
+      0,
+      0.18531793671250343
+    ],
+    "gripper_type": 0,
+    "fingertip_depth": 0.19781509729623795
+  },
+  "canonical_from_tcp": [
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.18
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ]
+}

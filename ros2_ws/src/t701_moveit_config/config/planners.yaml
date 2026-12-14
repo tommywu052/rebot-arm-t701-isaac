@@ -1,0 +1,14 @@
+# The skill contract and execution guard are independent of this pipeline.
+default_pipeline: ompl
+joint_corridor_slack_rad: 0.02
+pipelines:
+  ompl:
+    plugin: ompl_interface/OMPLPlanner
+    planner_id: RRTConnectkConfigDefault
+    enabled: true
+  cumotion:
+    plugin: t701_cumotion_moveit/StandalonePlanner
+    planner_id: TrajectoryOptimizer
+    enabled: true
+    distribution: NVIDIA standalone cuMotion 1.1.0 / CUDA 13.0 / Windows x86_64
+    adapter: project implementation; not NVIDIA Isaac ROS MoveIt plugin

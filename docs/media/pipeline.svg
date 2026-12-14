@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 596" width="1320" height="596" role="img" aria-labelledby="title description" lang="zh-Hant">
+  <title id="title">T701 三相機、抓取與避障資料流</title>
+  <desc id="description">頭部深度和實例遮罩送入 FoundationPose，GraspGen-X 配合逆運動學選擇抓取。三相機深度經幾何過濾後由 nvblox 建圖。cuMotion 結合物件姿態與距離場規劃路徑，PhysX 執行，放置後再觀測。</desc>
+  <defs>
+    <marker id="green" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 8 4 0 8Z" fill="#a2e351"/>
+    </marker>
+    <marker id="blue" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 8 4 0 8Z" fill="#65d7f8"/>
+    </marker>
+    <style>
+      text{font-family:Arial,"Microsoft JhengHei","PingFang TC","Noto Sans CJK TC",sans-serif}
+      .cap{font-size:19px;letter-spacing:1.5px;font-weight:bold;fill:#a2e351}
+      .head{font-size:25px;font-weight:bold;fill:#f5f8fa}
+      .body{font-size:20px;fill:#ced8df}
+      .g,.b{fill:none;stroke-width:3;stroke-linejoin:round}
+      .g{stroke:#a2e351;marker-end:url(#green)}
+      .b{stroke:#65d7f8;marker-end:url(#blue)}
+    </style>
+  </defs>
+  <rect width="1320" height="596" fill="#10171d"/>
+  <text x="32" y="40" class="cap">01　物件定位與抓取選擇</text>
+  <text x="32" y="271" class="cap" style="fill:#65d7f8">02　場景建圖與避障</text>
+  <g fill="#1b262c" stroke="#43515a" stroke-width="1.4" rx="6">
+    <rect x="32" y="62" width="278" height="128" rx="6"/>
+    <rect x="358" y="62" width="278" height="128" rx="6"/>
+    <rect x="684" y="62" width="278" height="128" rx="6"/>
+    <rect x="1010" y="62" width="278" height="128" rx="6"/>
+    <rect x="32" y="292" width="278" height="128" rx="6"/>
+    <rect x="358" y="292" width="278" height="128" rx="6"/>
+    <rect x="684" y="292" width="278" height="128" rx="6"/>
+    <rect x="1010" y="292" width="278" height="128" rx="6" stroke="#65d7f8"/>
+    <rect x="1010" y="475" width="278" height="88" rx="6" stroke="#a2e351"/>
+  </g>
+  <g class="head">
+    <text x="52" y="101">頭部 D435i</text>
+    <text x="378" y="101">FoundationStereo</text>
+    <text x="704" y="101">FoundationPose</text>
+    <text x="1030" y="101">GraspGen-X</text>
+    <text x="52" y="331">雙腕 D405</text>
+    <text x="378" y="331">Python 幾何過濾</text>
+    <text x="704" y="331">nvblox</text>
+    <text x="1030" y="331">cuMotion</text>
+    <text x="1030" y="511">Isaac Sim / PhysX</text>
+  </g>
+  <g class="body">
+    <text x="52" y="137">左右影像與原生 RGB-D</text>
+    <text x="52" y="167">960 × 720　基線 50 mm</text>
+    <text x="378" y="137">雙目視差換算深度</text>
+    <text x="378" y="167">另以 RGB-D 分割實例</text>
+    <text x="704" y="137">RGB、深度、遮罩、CAD</text>
+    <text x="704" y="167">世界座標中的 6DoF</text>
+    <text x="1030" y="137">候選姿態與夾爪幾何</text>
+    <text x="1030" y="167">SDK 檢查取放兩端 IK</text>
+    <text x="52" y="367">左腕與右腕各一路深度</text>
+    <text x="52" y="397">640 × 480　隨腕移動</text>
+    <text x="378" y="367">排除機身、已知物件</text>
+    <text x="378" y="397">及固定盤的深度像素</text>
+    <text x="704" y="367">TSDF 表面與障礙外框</text>
+    <text x="704" y="397">5 mm ESDF 距離場</text>
+    <text x="1030" y="367">規劃手臂與負載路徑</text>
+    <text x="1030" y="397">SDK 另以原始 CAD 檢查</text>
+    <text x="1030" y="542">摩擦夾取、搬運、放盤</text>
+  </g>
+  <path class="g" d="M310 126H355"/>
+  <path class="g" d="M636 126H681"/>
+  <path class="g" d="M962 126H1007"/>
+  <path class="g" d="M1149 190V289"/>
+  <text x="1164" y="247" class="body" style="fill:#a2e351">選定 TCP</text>
+  <path class="b" d="M497 190V289"/>
+  <text x="479" y="241" text-anchor="end" class="body" style="fill:#65d7f8">兩種頭部深度</text>
+  <path class="b" d="M823 190V237H590V289"/>
+  <text x="838" y="230" class="body" style="fill:#65d7f8">物件外框</text>
+  <path class="b" d="M310 356H355"/>
+  <path class="b" d="M636 356H681"/>
+  <path class="b" d="M962 356H1007"/>
+  <path class="g" d="M1149 420V472"/>
+  <path class="g" d="M1010 519H14V126H29" stroke-dasharray="7 5"/>
+  <text x="40" y="493" class="cap">03　每次放置後，以頭部 RGB-D 和 FoundationPose 更新位置，再檢查下一件的路徑</text>
+  <text x="40" y="555" class="body">Windows　Isaac Sim、cuMotion、PhysX　　　WSL2　視覺模型、nvblox、T701 SDK</text>
+</svg>

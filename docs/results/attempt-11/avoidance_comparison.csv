@@ -1,0 +1,21 @@
+﻿object,phase,planned_path_CAD_validated,unexecuted_direct_joint_reference_safe,reference_samples,reference_first_collision_pair,reference_collision_involves_nvblox_obstacle
+chips_01,sort_transfer,True,True,384,,False
+chips_01,sort_retreat,True,True,111,,False
+oreo_01,sort_transfer,True,True,387,,False
+oreo_01,sort_retreat,True,True,111,,False
+green_01,sort_transfer,True,True,276,,False
+green_01,sort_retreat,True,True,129,,False
+yellow_01,sort_transfer,True,True,272,,False
+yellow_01,sort_retreat,True,True,130,,False
+chips_02,sort_transfer,True,False,362,r_gripperA_link_0 / nvblox_obstacle_1,True
+chips_02,sort_retreat,True,True,110,,False
+oreo_02,sort_transfer,True,False,363,l_gripperB_link_0 / nvblox_obstacle_2,True
+oreo_02,sort_retreat,True,True,111,,False
+chips_03,sort_transfer,True,False,285,right_snack / nvblox_obstacle_1,True
+chips_03,sort_retreat,True,True,105,,False
+oreo_03,sort_transfer,True,False,299,left_snack / nvblox_obstacle_2,True
+oreo_03,sort_retreat,True,True,117,,False
+green_02,sort_transfer,True,True,418,,False
+green_02,sort_retreat,True,True,153,,False
+yellow_02,sort_transfer,True,True,444,,False
+yellow_02,sort_retreat,True,True,163,,False

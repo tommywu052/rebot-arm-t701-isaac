@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<package format="3"><name>t701_cumotion_moveit</name><version>0.1.0</version>
+<description>Project MoveIt adapter for the standalone NVIDIA cuMotion library.</description>
+<maintainer email="developer@example.com">T701 developer</maintainer><license>Apache-2.0</license>
+<buildtool_depend>ament_cmake</buildtool_depend><depend>moveit_core</depend><depend>pluginlib</depend><depend>rclcpp</depend><depend>nlohmann_json</depend><depend>tl_expected</depend>
+<export><build_type>ament_cmake</build_type></export></package>

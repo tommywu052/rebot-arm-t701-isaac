@@ -1,0 +1,5 @@
+<library path="t701_cumotion_planner">
+  <class name="t701_cumotion_moveit/StandalonePlanner" type="t701::StandalonePlanner" base_class_type="planning_interface::PlannerManager">
+    <description>Project adapter for native NVIDIA cuMotion 1.1.0 GPU trajectory optimization; independent of Isaac ROS.</description>
+  </class>
+</library>

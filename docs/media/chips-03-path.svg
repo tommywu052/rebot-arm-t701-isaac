@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="760" viewBox="0 0 1440 760" role="img" aria-labelledby="title desc" lang="zh-Hant">
+<title id="title">第七件樂事盒的 TCP 規劃路徑俯視圖</title>
+<desc id="desc">青色折線繞過灰柱，暗色斜線區超出 ESDF 的 Y 邊界。紅色虛線連接起終點作未執行的直線參考。</desc>
+<defs>
+<pattern id="stripe" patternUnits="userSpaceOnUse" width="13" height="13" patternTransform="rotate(35)"><rect width="13" height="13" fill="#242e38"/><path d="M0 0V13" stroke="#394451" stroke-width="3"/></pattern>
+<style>text{font:22px Arial,"Microsoft JhengHei","PingFang TC","Noto Sans CJK TC",sans-serif;fill:#dce4e9;stroke:none} .label{font-size:25px;font-weight:bold;fill:#fff}.num{font-size:45px;font-weight:bold;fill:#a6e841}</style>
+</defs>
+<rect width="1440" height="760" fill="#10171d"/>
+<rect x="100" y="72" width="920" height="600" fill="#18232a"/>
+<rect x="680.00" y="72" width="340.00" height="600" fill="url(#stripe)"/>
+<g stroke="#414f5c"><path d="M120 72V672"/><text x="120" y="705" text-anchor="middle">250</text>
+<path d="M220 72V672"/><text x="220" y="705" text-anchor="middle">300</text>
+<path d="M320 72V672"/><text x="320" y="705" text-anchor="middle">350</text>
+<path d="M420 72V672"/><text x="420" y="705" text-anchor="middle">400</text>
+<path d="M520 72V672"/><text x="520" y="705" text-anchor="middle">450</text>
+<path d="M620 72V672"/><text x="620" y="705" text-anchor="middle">500</text>
+<path d="M720 72V672"/><text x="720" y="705" text-anchor="middle">550</text>
+<path d="M820 72V672"/><text x="820" y="705" text-anchor="middle">600</text>
+<path d="M920 72V672"/><text x="920" y="705" text-anchor="middle">650</text>
+<path d="M1020 72V672"/><text x="1020" y="705" text-anchor="middle">700</text>
+<path d="M100 672H1020"/><text x="81" y="679" text-anchor="end">150</text>
+<path d="M100 572H1020"/><text x="81" y="579" text-anchor="end">200</text>
+<path d="M100 472H1020"/><text x="81" y="479" text-anchor="end">250</text>
+<path d="M100 372H1020"/><text x="81" y="379" text-anchor="end">300</text>
+<path d="M100 272H1020"/><text x="81" y="279" text-anchor="end">350</text>
+<path d="M100 172H1020"/><text x="81" y="179" text-anchor="end">400</text>
+<path d="M100 72H1020"/><text x="81" y="79" text-anchor="end">450</text>
+</g>
+<path d="M680.00 72V672" stroke="#d0d6dc" stroke-width="2.5" stroke-dasharray="9 8"/>
+<text class="label" x="100" y="43">X (mm)</text>
+<text x="652" y="43" text-anchor="end">ESDF 網格範圍內</text>
+<text x="706" y="43">超出網格　Y &lt; −530 mm</text>
+<text x="560" y="741" text-anchor="middle">−Y (mm)　朝機器人右側 →</text>
+<rect x="315.00" y="347.00" width="80.00" height="80.00" stroke="#ffbb53" stroke-width="4" fill="#805828"/>
+<text x="301" y="398" text-anchor="end" fill="#ffbb53">障礙柱</text>
+<path d="M209.66 271.72L506.50 602.25" stroke="#ff7465" stroke-width="5" stroke-dasharray="12 9"/>
+<polyline points="209.66,271.72 189.96,221.26 181.54,161.01 215.03,135.20 294.01,167.25 366.07,197.58 436.76,227.04 492.90,237.68 534.38,228.00 579.13,232.64 623.62,244.26 668.77,259.54 711.65,277.75 752.53,299.27 791.23,323.81 825.58,349.45 859.65,379.05 891.93,411.61 921.33,446.05 949.66,484.71 956.40,495.61 947.23,485.20 934.87,473.28 920.68,462.43 904.92,452.94 888.20,445.08 868.66,438.34 847.38,433.62 824.47,431.27 800.03,431.59 775.64,434.59 748.56,440.82 720.29,450.36 690.95,463.31 660.70,479.68 631.51,498.17 599.50,521.22 566.13,548.08 533.05,577.23 506.50,602.25" fill="none" stroke="#45d9f9" stroke-width="5" stroke-linejoin="round"/>
+<g fill="#e6fbff"><circle cx="209.66" cy="271.72" r="3.6"/><circle cx="189.96" cy="221.26" r="3.6"/><circle cx="181.54" cy="161.01" r="3.6"/><circle cx="215.03" cy="135.20" r="3.6"/><circle cx="294.01" cy="167.25" r="3.6"/><circle cx="366.07" cy="197.58" r="3.6"/><circle cx="436.76" cy="227.04" r="3.6"/><circle cx="492.90" cy="237.68" r="3.6"/><circle cx="534.38" cy="228.00" r="3.6"/><circle cx="579.13" cy="232.64" r="3.6"/><circle cx="623.62" cy="244.26" r="3.6"/><circle cx="668.77" cy="259.54" r="3.6"/><circle cx="711.65" cy="277.75" r="3.6"/><circle cx="752.53" cy="299.27" r="3.6"/><circle cx="791.23" cy="323.81" r="3.6"/><circle cx="825.58" cy="349.45" r="3.6"/><circle cx="859.65" cy="379.05" r="3.6"/><circle cx="891.93" cy="411.61" r="3.6"/><circle cx="921.33" cy="446.05" r="3.6"/><circle cx="949.66" cy="484.71" r="3.6"/><circle cx="956.40" cy="495.61" r="3.6"/><circle cx="947.23" cy="485.20" r="3.6"/><circle cx="934.87" cy="473.28" r="3.6"/><circle cx="920.68" cy="462.43" r="3.6"/><circle cx="904.92" cy="452.94" r="3.6"/><circle cx="888.20" cy="445.08" r="3.6"/><circle cx="868.66" cy="438.34" r="3.6"/><circle cx="847.38" cy="433.62" r="3.6"/><circle cx="824.47" cy="431.27" r="3.6"/><circle cx="800.03" cy="431.59" r="3.6"/><circle cx="775.64" cy="434.59" r="3.6"/><circle cx="748.56" cy="440.82" r="3.6"/><circle cx="720.29" cy="450.36" r="3.6"/><circle cx="690.95" cy="463.31" r="3.6"/><circle cx="660.70" cy="479.68" r="3.6"/><circle cx="631.51" cy="498.17" r="3.6"/><circle cx="599.50" cy="521.22" r="3.6"/><circle cx="566.13" cy="548.08" r="3.6"/><circle cx="533.05" cy="577.23" r="3.6"/><circle cx="506.50" cy="602.25" r="3.6"/></g>
+<circle cx="209.66" cy="271.72" r="10" fill="#ade54e"/>
+<circle cx="506.50" cy="602.25" r="10" fill="#ade54e"/>
+<text x="230" y="281" class="label">抬升後</text><text x="526" y="608" class="label">下放前</text>
+<text x="1070" y="100" class="label">chips_03　右臂</text>
+<path d="M1070 156H1130" stroke="#45d9f9" stroke-width="5"/><text x="1146" y="164">規劃的 TCP 路徑</text>
+<path d="M1070 212H1130" stroke="#ff7465" stroke-width="5" stroke-dasharray="12 9"/><text x="1146" y="220">直線參考（未執行）</text>
+<rect x="1083" y="250" width="32" height="32" fill="#805828" stroke="#ffbb53" stroke-width="3"/><text x="1146" y="274">量測表面保守外框</text>
+<path d="M1070 325H1400" stroke="#4b5964"/>
+<text x="1070" y="400" class="num">22 / 40</text>
+<text x="1070" y="445">個 TCP 取樣點在網格外</text>
+<text x="1070" y="507">網格內也可能有未觀測區。</text>
+<text x="1070" y="548">全程另以原始 CAD、障礙</text>
+<text x="1070" y="587">外框及負載幾何檢查路徑。</text>
+<text x="1070" y="662" style="fill:#aabac5">俯視投影省略了高度變化。</text>
+</svg>

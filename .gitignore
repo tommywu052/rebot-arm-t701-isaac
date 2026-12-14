@@ -1,0 +1,21 @@
+external/
+outputs/
+__pycache__/
+.pytest_cache/
+*.pyc
+.venv/
+build/
+install/
+log/
+ros2_ws/src/t701_moveit_config/config/t701.urdf
+
+
+# Local environment, credentials and unbundled model weights
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pth
+*.ckpt
+*.safetensors

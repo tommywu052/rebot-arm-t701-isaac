@@ -1,0 +1,268 @@
+{
+  "seed": 20261213,
+  "status": "passed",
+  "task": "physical_multi_instance_sorting",
+  "physical_attachment": false,
+  "perception_uses_ground_truth": false,
+  "camera_model": {
+    "head": "ideal nominal D435i-like rectified stereo, 50mm baseline",
+    "wrists": "two ideal D405-like RGB-D cameras",
+    "hardware_calibrated": false
+  },
+  "stereo": {
+    "valid_depth_fraction": 0.9412427662037037,
+    "rgbd_comparison_median_abs_error_m": 0.0037308931350708008
+  },
+  "segmentation_depth_source": "head native RGB-D surface continuity",
+  "detected_counts": {
+    "oreo": 3,
+    "chips": 3,
+    "yellow": 2,
+    "green": 2,
+    "red": 1,
+    "blue": 1
+  },
+  "execution_order": [
+    "chips_01",
+    "oreo_01",
+    "green_01",
+    "yellow_01",
+    "chips_02",
+    "oreo_02",
+    "chips_03",
+    "oreo_03",
+    "green_02",
+    "yellow_02"
+  ],
+  "whole_task_preflight_passed": true,
+  "whole_task_preflight_observations_restored": true,
+  "placed_count": 10,
+  "planning": {
+    "phases": 90,
+    "native_calls": 760,
+    "successful_native_calls": 760
+  },
+  "runtime_mesh_checks": 2112,
+  "unknown_obstacle_evaluation": {
+    "passed": true,
+    "robot_original_mesh_validation": {
+      "safe": true,
+      "samples": 2112
+    },
+    "payload_obb_overlaps": [],
+    "pose_trace_samples": 2112,
+    "ground_truth_usage": "post-hoc evaluation only; not a planning input"
+  },
+  "distractor_evaluation": {
+    "red_01": {
+      "displacement_mm": 0.0,
+      "left_on_table": true
+    },
+    "blue_01": {
+      "displacement_mm": 0.0,
+      "left_on_table": true
+    }
+  },
+  "attempt": "attempt-11",
+  "native": {
+    "version": "1.1.0",
+    "ros_required": false,
+    "moveit_used": false
+  },
+  "nvblox": {
+    "nvblox_version": "0.0.10.dev1+cu12ubuntu22",
+    "torch_version": "2.9.1+cu128",
+    "unique_optical_views": 3,
+    "depth_sources": 4,
+    "obstacle_poses_from_usd": false,
+    "voxel_size_m": 0.005,
+    "grid_origin_world": [
+      0.07999999821186066,
+      -0.5299999713897705,
+      0.08500000089406967
+    ],
+    "grid_shape": [
+      89,
+      213,
+      84
+    ],
+    "observed_voxels": 457874,
+    "mapped_obstacles": [
+      {
+        "name": "nvblox_obstacle_1",
+        "position": [
+          0.29250001907348633,
+          -0.3674999475479126,
+          0.17624999582767487
+        ],
+        "size": [
+          0.03999999165534973,
+          0.03999999165534973,
+          0.1525000035762787
+        ],
+        "static": true,
+        "native_exclude": false,
+        "source": "nvblox TSDF surface envelope",
+        "observed_surface_voxels": 159
+      },
+      {
+        "name": "nvblox_obstacle_2",
+        "position": [
+          0.29250001907348633,
+          0.36250001192092896,
+          0.17624999582767487
+        ],
+        "size": [
+          0.03999999165534973,
+          0.03999999165534973,
+          0.1525000035762787
+        ],
+        "static": true,
+        "native_exclude": false,
+        "source": "nvblox TSDF surface envelope",
+        "observed_surface_voxels": 159
+      }
+    ],
+    "unknown_policy": "unobserved grid cells +1m; mapped surfaces only, no claim of unknown-space coverage",
+    "esdf_sha256": "5df1856d171ff6f29f60585d9ef2f1f5280ed9126c2317b0d38ea33d2bc1d839"
+  },
+  "perception": {
+    "scope": "Initial camera capture only; post-hoc ground-truth evaluation, never an inference/control input.",
+    "rotation_metric": "Geometric symmetry: 4 cuboid rotations or 24 cube rotations; not printed-face orientation accuracy.",
+    "mean_translation_error_mm": 1.008690664783108,
+    "max_translation_error_mm": 4.47833341987219,
+    "mean_orientation_error_symmetry_aware_deg": 0.7507287278658765
+  },
+  "placement_xy_mm": {
+    "mean": 1.6706274148620472,
+    "max": 2.2915458178805523
+  },
+  "candidate_sources": {
+    "obb": 9,
+    "diff": 1
+  },
+  "preflight_revalidated_count": 10,
+  "actual_replanned_count": 0,
+  "motion_phases": [
+    "pick_preshape",
+    "pick_approach",
+    "pick_descend",
+    "pick_close",
+    "pick_lift",
+    "sort_transfer",
+    "sort_lower",
+    "sort_release",
+    "sort_retreat",
+    "park"
+  ],
+  "original_runner_sha256": "7b4344f5e69f2b082569da2de066788785f624bc3f0d7b70886ab68747856654",
+  "excerpt": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 15,
+    "frames": 900,
+    "input_video_sha256": "b6b693d99186d469e1658c7bc96f80d60d3c52e80023d20b6c5ec553ff42a4a8",
+    "source_frames_inclusive_zero_based": [
+      [
+        0,
+        127
+      ],
+      [
+        2846,
+        3213
+      ],
+      [
+        4206,
+        4573
+      ],
+      [
+        4703,
+        4738
+      ]
+    ],
+    "sha256": "244f2eb8677c36caa7b7c0c92a16f6f5a0b88a4fa3fd8d030afbd1168f461806"
+  },
+  "tcp_reference_note": "Only sampled TCP centers. Outside grid and unknown values default to +1 m before half-diagonal padding. Not whole-body or measured clearance. Straight TCP and direct joint references were never executed.",
+  "planned_tcp": {
+    "chips_01": {
+      "straight_tcp_intersects_map": false,
+      "straight_tcp_min_esdf_m": 0.1294766380605761,
+      "planned_tcp_min_esdf_m": 0.11214307836867013,
+      "straight_tcp_is_unexecuted_geometric_reference": true,
+      "samples": 40,
+      "outside_grid_count": 0
+    },
+    "oreo_01": {
+      "straight_tcp_intersects_map": false,
+      "straight_tcp_min_esdf_m": 0.12952733181095757,
+      "planned_tcp_min_esdf_m": 0.1119779735026423,
+      "straight_tcp_is_unexecuted_geometric_reference": true,
+      "samples": 40,
+      "outside_grid_count": 0
+    },
+    "green_01": {
+      "straight_tcp_intersects_map": false,
+      "straight_tcp_min_esdf_m": 0.1434362842855517,
+      "planned_tcp_min_esdf_m": 0.13859905443764367,
+      "straight_tcp_is_unexecuted_geometric_reference": true,
+      "samples": 40,
+      "outside_grid_count": 0
+    },
+    "yellow_01": {
+      "straight_tcp_intersects_map": false,
+      "straight_tcp_min_esdf_m": 0.13988064370728173,
+      "planned_tcp_min_esdf_m": 0.13598908625221887,
+      "straight_tcp_is_unexecuted_geometric_reference": true,
+      "samples": 40,
+      "outside_grid_count": 0
+    },
+    "chips_02": {
+      "straight_tcp_intersects_map": false,
+      "straight_tcp_min_esdf_m": 0.06605610392666497,
+      "planned_tcp_min_esdf_m": 0.09851329914904275,
+      "straight_tcp_is_unexecuted_geometric_reference": true,
+      "samples": 40,
+      "outside_grid_count": 0
+    },
+    "oreo_02": {
+      "straight_tcp_intersects_map": false,
+      "straight_tcp_min_esdf_m": 0.060729281526571886,
+      "planned_tcp_min_esdf_m": 0.12942826889134088,
+      "straight_tcp_is_unexecuted_geometric_reference": true,
+      "samples": 40,
+      "outside_grid_count": 25
+    },
+    "chips_03": {
+      "straight_tcp_intersects_map": true,
+      "straight_tcp_min_esdf_m": -0.001227440995582564,
+      "planned_tcp_min_esdf_m": 0.07555056504583993,
+      "straight_tcp_is_unexecuted_geometric_reference": true,
+      "samples": 40,
+      "outside_grid_count": 22
+    },
+    "oreo_03": {
+      "straight_tcp_intersects_map": true,
+      "straight_tcp_min_esdf_m": -0.010205985497170313,
+      "planned_tcp_min_esdf_m": 0.07130316786146798,
+      "straight_tcp_is_unexecuted_geometric_reference": true,
+      "samples": 40,
+      "outside_grid_count": 0
+    },
+    "green_02": {
+      "straight_tcp_intersects_map": false,
+      "straight_tcp_min_esdf_m": 0.13045865438557305,
+      "planned_tcp_min_esdf_m": 0.13209830365753808,
+      "straight_tcp_is_unexecuted_geometric_reference": true,
+      "samples": 40,
+      "outside_grid_count": 0
+    },
+    "yellow_02": {
+      "straight_tcp_intersects_map": false,
+      "straight_tcp_min_esdf_m": 0.12534666202641168,
+      "planned_tcp_min_esdf_m": 0.1273120804843966,
+      "straight_tcp_is_unexecuted_geometric_reference": true,
+      "samples": 40,
+      "outside_grid_count": 0
+    }
+  }
+}

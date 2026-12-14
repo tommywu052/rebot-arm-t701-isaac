@@ -4,7 +4,6 @@ T701 用頭部 D435i 定位物件，搭配雙腕 D405 建圖避障。第 11 輪�
 
 [![右臂夾起樂事盒，繞過灰柱放入橘盤](docs/media/grasp.webp)](docs/media/t701-sorting.mp4)
 
-**[觀看 60 秒精華](docs/media/t701-sorting.mp4)**（模擬原速，動圖 2.5 倍速） · [三相機畫面](docs/media/overview.jpg) · [執行指南](docs/setup.md) · [技術細節](docs/t701-multi-object-sorting.md)
 
 | 影片時間 | 展示內容 |
 | --- | --- |
@@ -64,6 +63,4 @@ T701 用頭部 D435i 定位物件，搭配雙腕 D405 建圖避障。第 11 輪�
 | 避障檢查 | 2,112 筆機器人與負載取樣通過 | [紀錄](docs/results/attempt-11/summary.json) |
 | 離線對照 | 10 段關節直線插值中有 4 段穿過障礙外框，均未執行 | [對照](docs/results/attempt-11/avoidance_comparison.csv) |
 
-本次為單輪模擬，僅驗證已觀測的靜態障礙物。模型推論時模擬暫停，影片時間不含推論耗時。
-
-[開發紀錄](docs/results/development.csv) · [雙盒分類](docs/t701-vision-sorting.md) · [交替堆疊](docs/t701-snack-stacking.md) · [方塊與 GR00T](docs/t701-baselines.md) · [ROS 2 / MoveIt](ros2_ws/README.md) · [T701 技能](skills/)
+[雙盒分類](docs/t701-vision-sorting.md) · [交替堆疊](docs/t701-snack-stacking.md) · [方塊與 GR00T](docs/t701-baselines.md) · [ROS 2 / MoveIt](ros2_ws/README.md) · [T701 技能](skills/)

@@ -2,10 +2,10 @@
 
 水瓶無需預建 Mesh。[執行器](../scripts/run_bottle_sorting.py)用一張頭部 RGB-D 影像、相機標定與已知桌高估算瓶身位置和外形。收納籃與淺盤的位置和尺寸已知。Oreo 沿用 FoundationPose 與盒形模型。實驗使用 Isaac Sim 6.0.1 與模擬 SDK。
 
-| 中文解說影片 | 繁中字幕 | 水瓶點雲樣本 |
-| --- | --- | --- |
-| [五種角度的水瓶入籃（03:13）](media/t701-bottle-grasp.mp4) | [水瓶 SRT](media/t701-bottle-grasp.srt) | [trial-01 · 8,316 點](results/bottle/trial-01.ply) |
-| [先放水瓶，再放 Oreo（01:06）](media/t701-bottle-oreo-mixed.mp4) | [同盤 SRT](media/t701-bottle-oreo-mixed.srt) | [mixed-03 · 8,061 點](results/bottle/mixed-03.ply) |
+| [五種角度的水瓶入籃（03:13）](media/t701-bottle-grasp.mp4) | [先放水瓶，再放 Oreo（01:06）](media/t701-bottle-oreo-mixed.mp4) |
+| --- | --- |
+| [![從頭部 RGB-D 取得水瓶點雲](media/t701-bottle-grasp.jpg)](media/t701-bottle-grasp.mp4) | [![右臂將 Oreo 放到水瓶旁](media/t701-bottle-oreo-mixed.jpg)](media/t701-bottle-oreo-mixed.mp4) |
+| [繁中字幕](media/t701-bottle-grasp.srt) · [水瓶點雲（8,316 點）](results/bottle/trial-01.ply) | [繁中字幕](media/t701-bottle-oreo-mixed.srt) · [水瓶點雲（8,061 點）](results/bottle/mixed-03.ply) |
 
 ## 實測結果
 

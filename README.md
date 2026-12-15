@@ -1,19 +1,9 @@
 # T701 雙臂視覺抓取與避障｜NVIDIA Isaac Sim
 
-## 最新更新｜水瓶點雲抓取與 Oreo 混合取放
+## 更新紀錄
 
-| [橫躺水瓶入籃 · 3 分 13 秒](docs/media/t701-bottle-grasp.mp4) | [水瓶與 Oreo 同盤 · 1 分 06 秒](docs/media/t701-bottle-oreo-mixed.mp4) |
-| --- | --- |
-| [![從頭部 RGB-D 取得水瓶點雲](docs/media/t701-bottle-grasp.jpg)](docs/media/t701-bottle-grasp.mp4) | [![右臂將 Oreo 放到水瓶旁](docs/media/t701-bottle-oreo-mixed.jpg)](docs/media/t701-bottle-oreo-mixed.mp4) |
-| **水瓶無需預建 Mesh**。從 D435i 深度與 SAM 2.1 遮罩重建點雲，搭配 GraspGen-X 與 cuMotion。5 次成功入籃，涵蓋正負角度及 ±90° 邊界。 | 水瓶使用點雲，Oreo 保留 FoundationPose。右臂先放水瓶再放 Oreo，成功試次的落點誤差分別為 **1.96 mm** 與 **0.90 mm**。 |
-
-兩支影片均有中文解說。9 次開發試驗中，6 次完成取放，3 次在動作前中止。[流程與重現方式](docs/t701-bottle-grasp.md) · [全部試次](docs/results/bottle/validation.csv) · [IK 對照](docs/results/bottle/ik-comparison.csv)
-
-## 前次更新｜物件辨識與動態避障
-
-- **[Grounding DINO ＋ SAM 2.1](docs/t701-grounded-sam2.md)** 取代原本的顏色分類與深度連通性分割。從頭部 RGB 偵測物件、產生逐件遮罩，再交給 FoundationPose 估算 6DoF 姿態。
-- **[nvblox 持續更新](docs/t701-dynamic-sorting.md)** 啟用 `--dynamic` 後，手臂移動時約每隔 1 秒模擬時間用頭部深度更新地圖。回到待機位後，三相機重建 ESDF，系統複查路徑，必要時由 cuMotion 重新規劃。
-- **[第 15 輪動態展示（87 秒）](docs/media/T701_dynamic_highlights.mp4)** 中途新增障礙柱、移動一盒 Oreo，系統重新規劃 2 件，**10/10 入盤**，平均落盤 XY 誤差 1.47 mm。[驗證數據](docs/results/attempt-15/validation.json)
+- **2026-12-15**　新增[水瓶點雲抓取與 Oreo 同盤取放](docs/t701-bottle-grasp.md)，水瓶無需預建 Mesh。
+- **2026-12-15**　導入 [Grounding DINO 與 SAM 2.1](docs/t701-grounded-sam2.md)，支援 [nvblox 持續建圖與動態避障](docs/t701-dynamic-sorting.md)。
 
 ## 專案概覽
 

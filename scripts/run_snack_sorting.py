@@ -28,6 +28,7 @@ a.output.mkdir(parents=True, exist_ok=True)
 source_paths = ['scripts/run_snack_sorting.py', 'scripts/run_snack_foundation.py',
                 'scripts/run_t701_graspgenx.py', 't701_pick/snack_plan.py',
                 't701_pick/mesh_validation.py', 't701_pick/snack_segmentation.py',
+                't701_pick/grounded.py', 'scripts/run_grounded_sam2.py', 'config/grounded_sam2.json',
                 't701_pick/direct_cumotion.py', 't701_pick/sdk_client.py', 't701_pick/sdk_offline.py']
 source_sha = {name: hashlib.sha256((ROOT/name).read_bytes()).hexdigest() for name in source_paths}
 report = {'status': 'running', 'seed': a.seed, 'yaw_degrees': a.yaw,
@@ -174,7 +175,7 @@ try:
         'limitations': 'ideal virtual pinhole sensors; RGB/left coincide; no device noise/IR projector'}, indent=2))
     phase = 'camera observations captured'
     step(30)
-    project_wsl = subprocess.check_output(['wsl', '-d', 'Ubuntu-22.04', '--', 'wslpath', '-u', str(ROOT)], text=True).strip()
+    project_wsl = subprocess.check_output(['wsl', '-d', 'Ubuntu-22.04', '--', 'wslpath', '-u', ROOT.as_posix()], text=True).strip()
     def linux(path):
         return project_wsl+'/'+Path(path).relative_to(ROOT).as_posix()
     wsl_home = subprocess.check_output(['wsl', '-d', 'Ubuntu-22.04', '--', 'printenv', 'HOME'], text=True).strip()
@@ -197,7 +198,8 @@ try:
     else:
         selected_depth = depth
     np.save(capture/'selected_depth.npy', selected_depth)
-    segmentation = segment_snacks(rgb, selected_depth, k, optical)
+    segmentation = segment_snacks(rgb, selected_depth, k, optical, folder=capture)
+    report['perception'] = 'Grounding DINO + SAM 2.1'
     for name, found in segmentation.items():
         Image.fromarray(found['mask'].astype(np.uint8)*255).save(capture/(name+'_mask.png'))
     infer('run_snack_foundation.py', ['pose', '--repo', linux(ROOT/'external/FoundationPose'),

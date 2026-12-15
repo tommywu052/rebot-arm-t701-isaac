@@ -2,7 +2,7 @@
 
 [回到展示與數據](../README.md) · [多物件場景與規劃細節](t701-multi-object-sorting.md)
 
-觀看[精華影片](media/t701-sorting.mp4)與[逐件結果](results/attempt-11/final_validation.csv)不需要安裝模擬器。以下是第 11 輪使用的環境與首次建置步驟。程式只啟動離線運動學與模擬，無需連接機器人。
+觀看[第 15 輪動態展示](media/T701_dynamic_highlights.mp4)與[逐件結果](results/attempt-15/final_validation.csv)不需要安裝模擬器。以下步驟包含目前執行器所需的偵測與分割模型。程式只啟動離線運動學與模擬，無需連接機器人。
 
 ## 環境與檔案
 
@@ -13,6 +13,7 @@
 | WSL2 Ubuntu-22.04 | `python3.10-venv`、`uv`、Git LFS、CUDA Toolkit 12.8、C++ 工具鏈、Eigen3、Boost system / program_options、OpenGL / EGL 開發函式庫 |
 | WSL 運動學 | `$HOME/.venvs/t701-sdk-py310`，Python 3.10，T701 SDK、Pinocchio、Coal、OSQP |
 | WSL 視覺 | `$HOME/t701-vision/.venv`，Python 3.11、PyTorch 2.11.0 + cu128 |
+| WSL 物件偵測與分割 | `$HOME/t701-grounded/.venv`，Grounding DINO Base 和 SAM 2.1 Hiera Large。參見[模型安裝與驗證](t701-grounded-sam2.md) |
 | WSL 建圖 | `$HOME/t701-nvblox/.venv`，Python 3.10、PyTorch 2.9.1 + cu128、nvblox_torch 0.0.10.dev1 + cu12ubuntu22 |
 
 本次使用 RTX PRO 6000 Blackwell。視覺建置與推論腳本中的 `TORCH_CUDA_ARCH_LIST=12.0` 和 `/usr/local/cuda-12.8` 對應這台機器。若使用其他 GPU，需核對架構、編譯工具與驅動版本。此處列出實際測試環境，沒有測定最小顯存需求。
@@ -59,6 +60,7 @@ git clone https://github.com/NVlabs/GraspGenX.git external/GraspGenX
 git -C external/GraspGenX checkout 16349a5c5d5cea1da6c3b0541d60c8312f0b0db6
 
 bash scripts/setup_foundation_wsl.sh
+bash scripts/setup_grounded_sam2_wsl.sh
 bash scripts/download_foundation_weights.sh
 ```
 
@@ -119,7 +121,7 @@ python scripts/package_multi_sorting_review.py
 
 - `$run/nvblox/pointcloud/T701_nvblox_3d.html` 在建圖時產生，可切換 RGB-D、TSDF 表面、局部及工作區 ESDF。
 - `$run/avoidance_comparison.csv` 將原規劃與未執行的關節線性插值對照。影片紅虛線是另一種參考，即 TCP 在三維空間的直線。
-- `outputs/multi-object-sorting/review/review.html` 可播放完整影片。彙整程式依目錄名稱選取最後一個通過的回合，`attempts.csv` 保留失敗和未執行的輪次。重新彙整時會更新此共用檢視目錄。
+- `outputs/multi-object-sorting/review/review.html` 可播放完整影片。彙整程式依目錄名稱選取最後一個通過的靜態回合，`attempts.csv` 保留失敗和未執行的輪次。要測試移動 Oreo 和新增障礙柱，請依[動態模式](t701-dynamic-sorting.md#重現方式)執行與彙整。
 - [第 11 輪摘要](results/attempt-11/summary.json) 記錄原執行器、ESDF、輸入影片和節選影片的 SHA-256、節選影格與環境資訊。公開版已將使用者目錄改為從 WSL 讀取，保留原始實驗的執行器雜湊供追溯。
 
 ## 參考實作

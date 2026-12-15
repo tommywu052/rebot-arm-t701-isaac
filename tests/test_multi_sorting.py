@@ -1,5 +1,6 @@
 import numpy as np
-from t701_pick.multi_sorting import segment_instances,inside_tray,tray_layout
+from t701_pick.multi_sorting import inside_tray,tray_layout
+from t701_pick.grounded import measure_instances
 
 def test_only_four_requested_categories_have_trays():
     assert set(tray_layout())=={'oreo','chips','yellow','green'}
@@ -36,20 +37,21 @@ def test_cube_pose_axis_symmetries_keep_gripper_approach_vertical():
             assert np.allclose(delta@[0,0,-1],[0,0,-1])
             assert np.isclose(np.linalg.det(target[:3,:3]),1.)
 
-def test_multiple_same_color_instances_and_other_colors():
-    # Orthographic-like calibrated pinhole fixture: optical +Z maps to world -Z.
-    h,w=240,320;k=np.array([[600,0,160],[0,600,120],[0,0,1.]])
+def test_model_labels_survive_depth_association_and_duplicate_categories():
+    k=np.array([[600,0,160],[0,600,120],[0,0,1.]])
     optical=np.diag([1.,-1.,-1.,1.]);optical[:3,3]=[.32,0.,1.]
-    depth=np.full((h,w),.9);rgb=np.full((h,w,3),80,dtype=np.uint8)
-    patches=[(20,30,(235,205,8)),(20,95,(235,205,8)),
-             (110,30,(8,210,20)),(110,95,(8,210,20)),
-             (200,30,(230,8,8)),(200,95,(8,20,230))]
-    for x,y,color in patches:
-        rgb[y:y+24,x:x+24]=color;depth[y:y+24,x:x+24]=.865
-    instances=segment_instances(rgb,depth,k,optical)
-    counts={c:sum(v['category']==c for v in instances.values()) for c in ('yellow','green','red','blue')}
-    assert counts=={'yellow':2,'green':2,'red':1,'blue':1}
+    depth=np.full((240,320),.865)
+    detections=[]
+    for i,category in enumerate(['yellow','yellow','green','green','red','blue']):
+        x,y=20+60*(i//2),30+65*(i%2)
+        mask=np.zeros_like(depth,dtype=bool)
+        mask[y:y+24,x:x+24]=True
+        detections.append(dict(category=category,mask=mask,size_m=[.035]*3))
+    instances=measure_instances(detections,depth,k,optical)
+    assert set(instances)=={'yellow_01','yellow_02','green_01','green_02','red_01','blue_01'}
+    assert instances['yellow_01']['pixels']==576
     assert all(v['size_m']==[.035]*3 for v in instances.values())
+
 
 def test_full_box_footprint_required_for_matching_tray():
     tray=tray_layout()['yellow'];p=np.eye(4);p[:3,3]=[*tray['center'],.1215]
@@ -57,14 +59,19 @@ def test_full_box_footprint_required_for_matching_tray():
     p[0,3]+=tray['size'][0]/2-.003
     assert not inside_tray(p,[.035]*3,tray)
 
-def test_touching_image_silhouettes_remain_two_depth_surfaces():
+def test_adjacent_sam_masks_stay_separate_on_identical_depth():
     k=np.array([[600,0,60],[0,600,50],[0,0,1.]])
     optical=np.diag([1.,-1.,-1.,1.]);optical[:3,3]=[.27,.2,1.]
-    rgb=np.full((100,120,3),80,dtype=np.uint8);depth=np.full((100,120),.9)
-    rgb[30:54,35:83]=[235,205,8]
-    depth[30:54,35:59]=.865;depth[30:54,59:83]=.855
-    found=segment_instances(rgb,depth,k,optical)
+    depth=np.full((100,120),.865)
+    left=np.zeros_like(depth,dtype=bool);left[30:54,35:59]=True
+    right=np.zeros_like(left);right[30:54,59:83]=True
+    depth[31,40]=np.nan
+    found=measure_instances([dict(category='yellow',mask=mask) for mask in (left,right)],
+                            depth,k,optical)
     assert list(found)==['yellow_01','yellow_02']
+    np.testing.assert_array_equal(found['yellow_01']['mask'],left)
+    np.testing.assert_array_equal(found['yellow_02']['mask'],right)
+
 
 def test_carton_slots_fit_and_do_not_overlap():
     from scipy.spatial.transform import Rotation

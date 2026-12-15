@@ -1,6 +1,16 @@
 # T701 雙臂視覺抓取與避障｜NVIDIA Isaac Sim
 
-T701 以頭部 D435i 搭配雙腕 D405 來定位物件和建圖避障，利用Nvidia Isaac Skills 包含FoundationPose, FoundationStereo, NvBlox, GraspGenX,進行端到端的取放作業
+## 最新更新｜物件辨識與動態避障
+
+- **[Grounding DINO ＋ SAM 2.1](docs/t701-grounded-sam2.md)** 取代原本的顏色分類與深度連通性分割。從頭部 RGB 偵測物件、產生逐件遮罩，再交給 FoundationPose 估算 6DoF 姿態。
+- **[nvblox 持續更新](docs/t701-dynamic-sorting.md)** 啟用 `--dynamic` 後，手臂移動時約每隔 1 秒模擬時間用頭部深度更新地圖。回到待機位後，三相機重建 ESDF，系統複查路徑，必要時由 cuMotion 重新規劃。
+- **[第 15 輪動態展示（87 秒）](docs/media/T701_dynamic_highlights.mp4)** 中途新增障礙柱、移動一盒 Oreo，系統重新規劃 2 件，**10/10 入盤**，平均落盤 XY 誤差 1.47 mm。[驗證數據](docs/results/attempt-15/validation.json)
+
+## 專案概覽
+
+T701 在 NVIDIA Isaac Sim 中以頭部 D435i 和雙腕 D405 取像，整合 FoundationStereo、FoundationPose、GraspGen-X、nvblox 與 cuMotion，完成雙臂取放。
+
+[第 11 輪靜態展示（60 秒）](docs/media/t701-sorting.mp4) · [環境建置](docs/setup.md) · [十件分類流程](docs/t701-multi-object-sorting.md)
 
 [![右臂夾起樂事盒，繞過灰柱放入橘盤](docs/media/grasp.webp)](docs/media/t701-sorting.mp4)
 
@@ -32,11 +42,11 @@ T701 以頭部 D435i 搭配雙腕 D405 來定位物件和建圖避障，利用Nv
 
 ![樂事盒搬運俯視圖，斜線區在 ESDF 網格外](docs/media/chips-03-path.svg)
 
-****第 12 輪雙臂優化**　接近與搬運時，cuMotion 將活動臂 J1–J7 各自的起終點角度區間向兩端各擴 [0.18 rad（實測選定）](docs/t701-multi-object-sorting.md#雙臂接近與搬運)，保留關節極限與避障檢查。兩輪均 10/10 入盤，20 段 TCP 規劃總長從 16.05 m 降至 5.36 m（[縮短 66.6%](docs/results/comparison-11-12/summary.csv)）。[前後對照影片](docs/media/t701-cumotion-comparison.mp4)
+**第 12 輪雙臂優化**　接近與搬運時，cuMotion 將活動臂 J1–J7 各自的起終點角度區間向兩端各擴 [0.18 rad（實測選定）](docs/t701-multi-object-sorting.md#雙臂接近與搬運)，保留關節極限與避障檢查。兩輪均 10/10 入盤，20 段 TCP 規劃總長從 16.05 m 降至 5.36 m（[縮短 66.6%](docs/results/comparison-11-12/summary.csv)）。[前後對照影片](docs/media/t701-cumotion-comparison.mp4)
 
 ## 03　分類結果
 
-每次放盤後，系統用 FoundationPose 更新物件位置，再檢查下一件的路徑。
+第 11 輪使用靜態障礙物與當時的自訂辨識程式。每次放盤後，系統用 FoundationPose 更新物件位置，再檢查下一件的路徑。
 
 | 起始 · 12 件混放 | 結束 · 10 件入盤，2 件留桌 |
 | --- | --- |

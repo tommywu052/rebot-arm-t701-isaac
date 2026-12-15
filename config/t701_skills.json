@@ -6,6 +6,11 @@
       "entry": "scripts/run_snack_foundation.py stereo",
       "output": "depth_m.npy"
     },
+    "grounded_sam2": {
+      "entry": "scripts/run_grounded_sam2.py",
+      "config": "config/grounded_sam2.json",
+      "output": "predictions.json"
+    },
     "foundationpose": {
       "entry": "scripts/run_snack_foundation.py pose",
       "output": "report.json"

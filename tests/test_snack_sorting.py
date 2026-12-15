@@ -5,25 +5,18 @@ from t701_pick.snack_segmentation import segment_snacks
 from t701_pick.snack_plan import select_grasp
 
 
-def test_classification_follows_image_color_when_positions_swap():
-    # Optical X/Y are world X/Y here; table foreground is still measured depth.
-    k = np.array([[100., 0, 0], [0, 100., 0], [0, 0, 1.]])
-    transform = np.eye(4)
-    transform[2, 3] = -.87
-    transform[1, 3] = -.04
-    depth = np.zeros((60, 60))
-    depth[18:25, 28:35] = 1.
+def test_carton_labels_follow_model_output_not_pixel_colors(monkeypatch):
     rgb = np.zeros((60, 60, 3), dtype=np.uint8)
-    # Increase the second component to pass the minimum size.
-    depth[29:36, 28:35] = 1.
-    rgb[18:25, 28:35] = [20, 30, 200]
-    rgb[29:36, 28:35] = [220, 190, 20]
-    first = segment_snacks(rgb, depth, k, transform)
-    rgb[18:25, 28:35] = [220, 190, 20]
-    rgb[29:36, 28:35] = [20, 30, 200]
-    second = segment_snacks(rgb, depth, k, transform)
-    assert np.mean(np.where(first['oreo']['mask'])[0]) < np.mean(np.where(first['chips']['mask'])[0])
-    assert np.mean(np.where(second['oreo']['mask'])[0]) > np.mean(np.where(second['chips']['mask'])[0])
+    rgb[:30] = [20, 30, 200]
+    rgb[30:] = [220, 190, 20]
+    masks = [np.indices((60,60))[0] >= 30, np.indices((60,60))[0] < 30]
+    result = {n: dict(category=n,mask=m) for n,m in zip(('oreo','chips'),masks)}
+    monkeypatch.setattr('t701_pick.snack_segmentation.single_frame', lambda *a,**kw: result)
+    found = segment_snacks(rgb, np.ones((60,60)), np.eye(3), np.eye(4))
+    np.testing.assert_array_equal(found['oreo']['mask'], masks[0])
+    result['second'] = result['oreo']
+    with pytest.raises(ValueError, match='exactly one'):
+        segment_snacks(rgb, np.ones((60,60)), np.eye(3), np.eye(4))
 
 
 def test_selection_retains_model_yaw_and_reports_center_refinement():

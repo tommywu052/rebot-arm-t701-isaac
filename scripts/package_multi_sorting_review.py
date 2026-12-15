@@ -1,8 +1,14 @@
 """Package actual attempts, per-object measurements and playable local video."""
 from pathlib import Path
-import csv,json,shutil,hashlib,subprocess,math,html as html_lib
+import csv,json,shutil,hashlib,subprocess,math,sys,html as html_lib
 ROOT=Path(__file__).resolve().parents[1]
-base=ROOT/'outputs/multi-object-sorting';out=base/'review';out.mkdir(exist_ok=True)
+base=ROOT/'outputs/multi-object-sorting'
+if len(sys.argv)==3 and sys.argv[1]=='--dynamic':
+    sys.path.insert(0,str(ROOT))
+    from scripts.package_dynamic_review import build
+    build(Path(sys.argv[2]))
+    raise SystemExit(0)
+out=base/'review';out.mkdir(exist_ok=True)
 attempts=[];rows=[];attempt_rows=[]
 for path in sorted(base.glob('*/sorting_report.json')):
     if path.parent.name=='review':continue
@@ -34,8 +40,10 @@ with (out/'validation.csv').open('w',newline='',encoding='utf-8-sig') as f:
     writer=csv.DictWriter(f,fieldnames=list(rows[0]) if rows else ['attempt']);writer.writeheader();writer.writerows(rows)
 with (out/'attempts.csv').open('w',newline='',encoding='utf-8-sig') as f:
     writer=csv.DictWriter(f,fieldnames=list(attempt_rows[0]) if attempt_rows else ['attempt']);writer.writeheader();writer.writerows(attempt_rows)
-passed=[a for a in attempts if a['report']['status']=='passed']
-actual=[a for a in attempts if a['attempt'].startswith('attempt-') and a['report'].get('video')]
+# Keep the static report tied to a static run. Dynamic trials have their
+# own map timeline, time-gated post checks, and separately named report.
+passed=[a for a in attempts if a['report']['status']=='passed' and 'dynamic' not in a['report']]
+actual=[a for a in attempts if a['attempt'].startswith('attempt-') and a['report'].get('video') and 'dynamic' not in a['report']]
 selected=passed[-1] if passed else (actual[-1] if actual else None)
 selected_rows=[r for r in rows if selected and r['attempt']==selected['attempt']]
 with (out/'final_validation.csv').open('w',newline='',encoding='utf-8-sig') as f:
@@ -102,9 +110,13 @@ result={'task':'10 sorting targets / 4 category-specific trays / red and blue re
         'attempt_summary':attempt_rows,
         'attempts_are_development_history_not_identical_statistical_trials':True}
 (out/'validation.json').write_text(json.dumps(result,indent=2),encoding='utf-8')
+perception = selected['report'].get('perception') if selected else None
+segmentation = ('Grounding DINO 偵測頭部 RGB 中的物件，SAM 2.1 逐框產生遮罩。'
+                if isinstance(perception, dict) and perception.get('detector') == 'Grounding DINO Base'
+                else '此歷史輪次以頭部原生 RGB-D 的三維連通性分割物件。' if selected else '')
 lines=['# T701 多物件分類展示','', 'Oreo ×3、樂事 ×3、黃色 ×2、綠色 ×2，分入四個對應盤。紅色 ×1、藍色 ×1 留在桌上當干擾物；餅乾與方塊交錯排列。','',
-       'FoundationStereo → 多實例 RGB-D 分割 → FoundationPose → GraspGen-X → SDK IK → cuMotion → PhysX 摩擦夾取與分類。三相機深度另經實際 NVIDIA nvblox CUDA TSDF / ESDF，載入原生 cuMotion SDF 障礙物與量測表面保守外框。',
-       '實例分割採頭部原生 RGB-D 的三維連通性；初始姿態與抓取點雲採 FoundationStereo 深度。放置後以原生 RGB-D / FoundationPose 重觀測。',
+       segmentation+'開場以 FoundationStereo 估算深度，放置後改用原生深度重新觀測。FoundationPose 估算物件姿態，GraspGen-X 產生抓取候選。',
+       '三相機深度經 nvblox 建立 TSDF、ESDF 與障礙外框。SDK 檢查 IK，cuMotion 規劃路徑，PhysX 模擬摩擦夾取與分類。',
        '固定盤的位置屬場景校準；辨識與規劃不取用 USD 物件位置。USD 真值僅用於姿態誤差、實際提起、最終位置與障礙物的事後評估。',
        '模擬於模型推論時暫停；影片為模擬時間，非即時處理速度。相機為理想虛擬 D435i/D405 類型，未宣稱硬體校正。',
        '這是已觀測的靜態障礙物展示；未觀測網格採 +1 m，不能宣稱未知空間安全或動態避障。下列各輪包含開發修改，不是相同設定的統計試驗。','', '| Attempt | Status | Whole-task plans | Actual completed | Error (excerpt) |','|---|---|---:|---:|---|']

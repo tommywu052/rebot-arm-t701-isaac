@@ -1,0 +1,13 @@
+{
+  "expected": 132,
+  "predicted": 132,
+  "matched": 132,
+  "false_positive": 0,
+  "missed": 0,
+  "trial": "attempt-15",
+  "frames": 11,
+  "mean_mask_hull_iou": 0.9499646323218977,
+  "median_inference_s": 1.012430459000143,
+  "mode": "replay",
+  "scope": "Post-hoc comparison with projected nominal 3D hulls, box IoU >= 0.5 and same class. Occlusion ignored. Settled poses approximate released poses. Frames share the same scene. SAM predicted IoU is a model score. Timings exclude model loading and include mask writes."
+}

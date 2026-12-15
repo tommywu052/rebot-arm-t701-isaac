@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 596" width="1320" height="596" role="img" aria-labelledby="title description" lang="zh-Hant">
   <title id="title">T701 三相機、抓取與避障資料流</title>
-  <desc id="description">頭部深度和實例遮罩送入 FoundationPose，GraspGen-X 配合逆運動學選擇抓取。三相機深度經幾何過濾後由 nvblox 建圖。cuMotion 結合物件姿態與距離場規劃路徑，PhysX 執行，放置後再觀測。</desc>
+  <desc id="description">FoundationStereo 估算深度，Grounding DINO 偵測物件，SAM 2.1 產生遮罩。FoundationPose 估算姿態，GraspGen-X 產生抓姿。nvblox 融合深度建圖，cuMotion 規劃路徑，PhysX 執行取放。動態模式在移動中更新地圖，回待機位再用三相機複查。</desc>
   <defs>
     <marker id="green" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse">
       <path d="M0 0 8 4 0 8Z" fill="#a2e351"/>
@@ -34,7 +34,7 @@
   </g>
   <g class="head">
     <text x="52" y="101">頭部 D435i</text>
-    <text x="378" y="101">FoundationStereo</text>
+    <text x="378" y="101">深度與實例遮罩</text>
     <text x="704" y="101">FoundationPose</text>
     <text x="1030" y="101">GraspGen-X</text>
     <text x="52" y="331">雙腕 D405</text>
@@ -46,8 +46,8 @@
   <g class="body">
     <text x="52" y="137">左右影像與原生 RGB-D</text>
     <text x="52" y="167">960 × 720　基線 50 mm</text>
-    <text x="378" y="137">雙目視差換算深度</text>
-    <text x="378" y="167">另以 RGB-D 分割實例</text>
+    <text x="378" y="137">FoundationStereo 估深</text>
+    <text x="378" y="167" font-size="18">Grounding DINO + SAM 2.1</text>
     <text x="704" y="137">RGB、深度、遮罩、CAD</text>
     <text x="704" y="167">世界座標中的 6DoF</text>
     <text x="1030" y="137">候選姿態與夾爪幾何</text>
@@ -76,6 +76,6 @@
   <path class="b" d="M962 356H1007"/>
   <path class="g" d="M1149 420V472"/>
   <path class="g" d="M1010 519H14V126H29" stroke-dasharray="7 5"/>
-  <text x="40" y="493" class="cap">03　每次放置後，以頭部 RGB-D 和 FoundationPose 更新位置，再檢查下一件的路徑</text>
+  <text x="40" y="493" class="cap">03　放置後重新辨識並更新姿態。動態模式在待機時更新規劃用 ESDF，必要時重算路徑。</text>
   <text x="40" y="555" class="body">Windows　Isaac Sim、cuMotion、PhysX　　　WSL2　視覺模型、nvblox、T701 SDK</text>
 </svg>

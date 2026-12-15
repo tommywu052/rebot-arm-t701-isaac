@@ -24,7 +24,7 @@ def stage_task(motion,order,candidates,trays,categories,progress=None):
         motion.poses.clear();motion.poses.update(initial_poses)
 
 
-def revalidate_task_object(motion,name,plan):
+def revalidate_task_object(motion,name,plan,*,strict_cache=False):
     """Use current observed support poses; never uses simulation truth."""
     segments=deepcopy(plan['segments'])
     try:
@@ -42,6 +42,8 @@ def revalidate_task_object(motion,name,plan):
             if not guard['safe']:raise RuntimeError(segment.phase+': current observed geometry rejected cached plan '+str(guard))
         return segments,{'cached_native_plan_revalidated':True,'replanned':False}
     except RuntimeError as error:
+        if strict_cache:
+            raise
         # Replan the same scored grasp and target against the latest observations.
         segments=preflight_pick_place(motion,name,plan['grasp'],plan['target'],plan['selection'])
         return segments,{'cached_native_plan_revalidated':False,'replanned':True,'reason':str(error)}

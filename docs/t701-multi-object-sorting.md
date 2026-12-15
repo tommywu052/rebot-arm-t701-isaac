@@ -1,6 +1,6 @@
 # T701 交錯多物件分類
 
-[展示影片與驗證摘要](../README.md) · [環境建置](setup.md) · [第 11 輪逐件資料](results/attempt-11/final_validation.csv) · [第 12 輪逐件資料](results/attempt-12/final_validation.csv)
+[展示影片與驗證摘要](../README.md) · [環境建置](setup.md) · [動態更新與干擾測試](t701-dynamic-sorting.md) · [第 11 輪逐件資料](results/attempt-11/final_validation.csv) · [第 12 輪逐件資料](results/attempt-12/final_validation.csv)
 
 桌面共有 12 件物品，Oreo 與樂事各 3 盒、黃與綠方塊各 2 個、紅與藍方塊各 1 個。餅乾與方塊交錯排列。只有 Oreo、樂事、黃、綠四個分類盤；紅、藍方塊是桌面干擾物，沒有對應盤，也不能被抓取或推離原位。
 
@@ -8,8 +8,8 @@
 flowchart LR
   H[頭部 D435i 類型虛擬雙目] --> FS[FoundationStereo 深度]
   H --> RGBD[原生 RGB-D]
-  RGBD --> M[三維表面連通性＋已知包裝／顏色分類]
-  M --> I[同類多實例遮罩]
+  H --> M[Grounding DINO 文字提示偵測]
+  M --> I[SAM 2.1 逐框產生實例遮罩]
   FS --> FP[FoundationPose 已知盒／方塊網格]
   I --> FP
   FP --> G[GraspGen-X 實際 T701 夾爪條件]
@@ -23,7 +23,9 @@ flowchart LR
   G --> V[取物與入盤兩端 SDK IK＋原始網格碰撞驗證]
   V --> C[原生 cuMotion 規劃]
   C --> P[PhysX 摩擦夾取、放置與鬆爪]
-  P --> R[頭部 RGB-D＋FoundationPose 放置後重觀測]
+  P --> R[重新執行 Grounding DINO 和 SAM 2.1]
+  RGBD --> R
+  R --> FP
   R --> V
   P --> E[真值僅用於實際提起／盤內位置／干擾物位移驗證]
   W[左右腕 D405 類型 RGB-D] --> Video[Overview 主畫面＋三個相機小視窗]
@@ -46,7 +48,7 @@ python scripts/package_multi_sorting_review.py
 
 每輪使用新資料夾，保留失敗。`--capture-only` 僅檢查場景及分割，不代表完成抓取。`sorting_report.json`、模型輸出、候選分數、拒絕原因、cuMotion 原生規劃、相位影像、雙腕深度、指令軌跡與 MP4 是原始紀錄。`source_snapshot` 保存該輪執行來源，SHA 在報告內。模型輸入不包含 USD 物件真值。
 
-`t701_pick/multi_sorting.py` 以相鄰像素的三維表面距離處理投影輪廓相接的物件。盒子使用已知的 90 × 37.4 × 32 mm 幾何；方塊使用 35 mm 立方體。辨識是已知包裝與受控顏色分類，未宣稱泛化物件辨識。頭部原生 RGB-D 提供清楚的遮罩邊界，初始 FoundationPose 與 GraspGen-X 使用 FoundationStereo 深度。
+[物件偵測與分割](t701-grounded-sam2.md)使用 Grounding DINO Base 和 SAM 2.1 Hiera Large。兩個模型只接收頭部 RGB 和提示。物件身分關聯才使用遮罩內的深度。初始 FoundationPose 與 GraspGen-X 使用 FoundationStereo 深度。盒子使用已知的 90 × 37.4 × 32 mm 幾何，方塊使用 35 mm 立方體。第 11 至 14 輪的歷史資料使用先前的自訂辨識方式。
 
 `t701_pick/multi_grasp_selection.py` 保留正方體的座標軸排列，避免把局部 Y 軸朝上的估測強制改成局部 Z 軸朝上，進而旋轉夾爪的接近方向。候選必須在取物與盤內位置皆有 SDK IK 解，放置端也需通過原始三角網格檢查。這是從模型候選中篩選，沒有固定 TOOL_DOWN 抓取替代。
 

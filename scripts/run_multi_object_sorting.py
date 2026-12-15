@@ -1,4 +1,4 @@
-"""Isaac Sim multi-object sorting with three cameras and static obstacle avoidance.
+"""Isaac Sim multi-object sorting with three cameras and optional live obstacle mapping.
 
 Simulation only. USD object truth is used solely by the result evaluator.
 """
@@ -21,6 +21,7 @@ p.add_argument('--seed', type=int, default=20261213)
 p.add_argument('--yaw', type=float, nargs=2, default=[20., 15.])
 p.add_argument('--output', type=Path, default=ROOT/'outputs/multi-object-sorting/attempt-01')
 p.add_argument('--depth-source', choices=['stereo', 'rgbd'], default='stereo')
+p.add_argument('--dynamic',action='store_true',help='Run live mapping and two simulation disturbances')
 p.add_argument('--capture-only',action='store_true')
 p.add_argument('--top', choices=['oreo','chips'], default='oreo')
 p.add_argument('--top-xy',type=float,nargs=2,default=[.365,.21])
@@ -38,9 +39,10 @@ a.output = a.output.resolve()
 if a.output.exists():
     raise FileExistsError('Keep every attempt; use a new output folder: '+str(a.output))
 a.output.mkdir(parents=True)
-source_paths = ['scripts/run_multi_object_sorting.py', 'scripts/run_dual_isaac.py', 't701_pick/multi_sorting.py', 't701_pick/native_esdf.py', 'scripts/export_robot_geometry.py', 'scripts/run_nvblox_mapping.py', 'scripts/export_nvblox_pointcloud.py', 't701_pick/stack_randomization.py', 't701_pick/stack_plan.py', 't701_pick/multi_grasp_selection.py', 't701_pick/multi_task_plan.py', 't701_pick/cumotion_bounds.py', 'ros2_ws/src/t701_moveit_config/config/cumotion_optimizer.yaml', 't701_pick/multi_evaluation.py', 'outputs/assets/cumotion/world_grippers_dense.json', 'outputs/assets/cumotion/world_wrists_5mm.json', 't701_pick/stack_evaluation.py', 't701_pick/cumotion_core.py', 'scripts/run_snack_foundation.py',
+source_paths = ['scripts/run_multi_object_sorting.py', 'scripts/run_dual_isaac.py', 't701_pick/multi_sorting.py', 't701_pick/native_esdf.py', 'scripts/export_robot_geometry.py', 'scripts/run_nvblox_mapping.py', 'scripts/export_nvblox_pointcloud.py', 'scripts/surface_support.py', 't701_pick/live_mapping.py', 't701_pick/dynamic_sorting.py', 't701_pick/sorting_monitor.py', 't701_pick/sorting_disturbances.py', 't701_pick/stack_randomization.py', 't701_pick/stack_plan.py', 't701_pick/multi_grasp_selection.py', 't701_pick/multi_task_plan.py', 't701_pick/cumotion_bounds.py', 'ros2_ws/src/t701_moveit_config/config/cumotion_optimizer.yaml', 't701_pick/multi_evaluation.py', 'outputs/assets/cumotion/world_grippers_dense.json', 'outputs/assets/cumotion/world_wrists_5mm.json', 't701_pick/stack_evaluation.py', 't701_pick/cumotion_core.py', 'scripts/run_snack_foundation.py',
                 'scripts/run_t701_graspgenx.py', 't701_pick/snack_plan.py',
                 't701_pick/mesh_validation.py', 't701_pick/snack_segmentation.py',
+                't701_pick/grounded.py', 'scripts/run_grounded_sam2.py', 'config/grounded_sam2.json',
                 't701_pick/direct_cumotion.py', 't701_pick/sdk_client.py', 't701_pick/dual_plan.py', 'scripts/build_multi_runner.py', 'scripts/prepare_dense_gripper_spheres.py', 't701_pick/sdk_offline.py']
 source_sha = {name: hashlib.sha256((ROOT/name).read_bytes()).hexdigest() for name in source_paths}
 report = {'status': 'running', 'seed': a.seed, 'yaw_degrees': a.yaw,
@@ -66,18 +68,17 @@ try:
     from pxr import Gf, UsdGeom, UsdPhysics, UsdShade
     from scipy.spatial.transform import Rotation
     from t701_pick.isaac_scene import sensor, wrist_sensor, box
-    from t701_pick.snack_segmentation import segment_snacks
     from t701_pick.snack_plan import select_grasp
     from t701_pick.stack_plan import StackMotion, stack_destination
     from t701_pick.stack_evaluation import evaluate_stack
     from t701_pick.direct_cumotion import DirectCuMotion
     from t701_pick.dual_plan import SIDES
     from isaacsim.core.simulation_manager import SimulationManager
-    from t701_pick.multi_sorting import COLORS,CARTON,tray_layout,segment_instances,inside_tray
+    from t701_pick.multi_sorting import COLORS,CARTON,tray_layout,inside_tray
     from t701_pick.multi_grasp_selection import select_for_tray
     def prepare_scene(stage):
         global actors,spawn,trays,plates
-        from t701_pick.multi_sorting import COLORS,CARTON,tray_layout,segment_instances,inside_tray
+        from t701_pick.multi_sorting import COLORS,CARTON,tray_layout,inside_tray
         for unused in ('top_object','bottom_object','yaw_degrees'):report.pop(unused,None)
         from isaacsim.core.experimental.prims import RigidPrim
         from isaacsim.core.utils.stage import add_reference_to_stage
@@ -130,7 +131,7 @@ try:
             categories={c:sum(s['category']==c for s in spawn) for c in COLORS},
             camera_model={'head':'ideal nominal D435i-like rectified stereo, 50mm baseline',
                           'wrists':'two ideal D405-like RGB-D cameras','hardware_calibrated':False},
-            limitations=['controlled packaging/color classifier, not open-vocabulary recognition',
+            limitations=['Grounding DINO text prompts and SAM 2.1 masks with registered object dimensions',
                          'offline model inference: simulation pauses during inference',
                          'FoundationPose untextured meshes have geometric symmetries'])
         report['evaluation_only_unknown_obstacle_configuration']=unknown_obstacles
@@ -166,7 +167,7 @@ try:
         creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
     last_video = -1.
     phase = 'camera warmup'
-    map_obstacles=[];map_image=None;map3d_image=None;planned_tcp_path=None;blocked_tcp_path=None
+    monitor=fixture=None;video_frames=0;map_obstacles=[];map_image=None;map3d_image=None;planned_tcp_path=None;blocked_tcp_path=None
     completed=[];active_name=None;sizes={};categories={};vision_poses = {}; selected = {}; candidates = None; target_object = None; selected_depth = None
     from PIL import ImageFont
     title_font=ImageFont.truetype('C:/Windows/Fonts/msjh.ttc',28)
@@ -185,6 +186,7 @@ try:
     def annotated(camera_name,camera):
         if camera_name=='head' and phase.startswith('perception_nvblox') and map_image is not None:
             return map3d_image if phase.endswith('3d') else map_image
+        if camera_name=='head' and phase=='perception_grounded':return grounded_view
         rgb=frame(camera)[...,:3].copy()
         if camera_name=='head' and phase=='perception_stereo' and selected_depth is not None:
             z=selected_depth;t=np.clip(np.nan_to_num((z-.60)/.55),0,1)
@@ -218,12 +220,14 @@ try:
             tcp=selected[active_name];u=project_points(np.array([tcp[:3,3],tcp[:3,3]-.06*tcp[:3,0]]),intrinsic,cp)
             d.line([tuple(u[0]),tuple(u[1])],fill=(255,190,20),width=4)
         if target_object is not None:draw_pose(target_object,(40,190,255),'TARGET '+str(categories.get(active_name,'')),sizes.get(active_name,CARTON))
-        for obstacle in map_obstacles:
+        for obstacle in map_obstacles+(monitor.alerts if monitor else []):
             transform=np.eye(4);transform[:3,3]=obstacle['position']
             draw_pose(transform,(255,150,30),'NVBLOX '+obstacle['name'][-1],obstacle['size'])
         if phase in ('perception_grasp_selected','sort_transfer') and planned_tcp_path is not None:
             u=project_points(planned_tcp_path,intrinsic,cp)
             d.line([tuple(p) for p in u],fill=(30,220,255),width=3)
+            if monitor and monitor.before_position is not None:
+                draw_pose(monitor.before_position,(255,110,65),'OLD',sizes[active_name])
             if blocked_tcp_path is not None:
                 u=project_points(blocked_tcp_path,intrinsic,cp)
                 for i in range(0,len(u)-1,3):d.line([tuple(u[i]),tuple(u[min(i+1,len(u)-1)])],fill=(255,80,60),width=2)
@@ -232,15 +236,15 @@ try:
             d.text(tuple(p),category.upper(),fill=tuple(int(c*255) for c in COLORS[category]),font=overlay_font,stroke_width=1,stroke_fill='black')
         return im
     def record(force=False):
-        global last_video
+        global last_video,video_frames
         now=SimulationManager.get_simulation_time()
         if not force and now-last_video<1/15-.0001:return
         canvas=Image.new('RGB',(1920,1080),(17,22,28));d=ImageDraw.Draw(canvas)
         d.text((24,12),'T701  Mixed-object sorting  |  10 targets / 4 trays / 2 distractors',font=title_font,fill='white')
-        technology={'perception_stereo':'FoundationStereo depth','perception_pose':'FoundationPose 6DoF','perception_nvblox_2d':'nvblox ESDF slice','perception_nvblox_3d':'nvblox 3D ESDF','perception_grasp_candidates':'GraspGen-X candidates','perception_grasp_selected':'GraspGen-X selected TCP'}
+        technology={'perception_grounded':'Grounding DINO + SAM 2.1','perception_stereo':'FoundationStereo depth','perception_pose':'FoundationPose 6DoF','perception_nvblox_2d':'nvblox ESDF slice','perception_nvblox_3d':'nvblox 3D ESDF','perception_grasp_candidates':'GraspGen-X candidates','perception_grasp_selected':'GraspGen-X selected TCP'}
         phase_label=technology.get(phase,('cuMotion + ESDF / '+phase) if phase.startswith(('pick_','sort_')) or phase=='park' else phase)
         d.text((24,53),f'{now:.2f}s  {phase_label}  {active_name or chr(32)}   Sorted: {len(completed)}/10',font=label_font,fill=(118,220,30))
-        main='head' if phase in ('perception_stereo','perception_pose') else 'overview'
+        main='head' if phase in ('perception_stereo','perception_grounded','perception_pose') else 'overview'
         names=[main]+(['overview','left_d405','right_d405'] if main=='head' else ['head','left_d405','right_d405'])
         for i,name in enumerate(names):
             x,y,w,h=(24,100,1264,948) if i==0 else (1310,100+(i-1)*325,421,316)
@@ -252,19 +256,33 @@ try:
         legend='CYAN: planned TCP | RED DASHED: blocked straight reference (not executed)' if blocked_tcp_path is not None else 'RED / BLUE blocks: keep on table  |  10 targets into 4 matching trays'
         if phase.startswith('perception_nvblox'):
             stats=report['nvblox'];legend=f"nvblox CUDA | voxel {1000*stats['voxel_size_m']:.0f} mm | {stats['unique_optical_views']} views | {stats['observed_voxels']:,} observed voxels | {len(stats['mapped_obstacles'])} obstacles"
+        elif phase=='perception_grounded':legend='Grounding DINO | RGB boxes + scores     /     SAM 2.1 | per-instance masks'
         elif phase=='perception_pose':legend='FoundationPose | estimated 6DoF boxes and XYZ axes | static camera observation'
         elif phase=='perception_grasp_candidates':legend='GraspGen-X | diffusion + OBB candidates | screened by SDK IK and original CAD geometry'
         elif phase=='perception_grasp_selected':
             choice=report['objects'][active_name]['grasp_selection'];legend=f"GraspGen-X | selected {choice['source']} candidate | score {choice['confidence']:.3f} | complete pick/place path checked"
         d.text((24,1052),legend,font=label_font,fill=(200,210,215))
-        video.stdin.write(np.asarray(canvas).tobytes());last_video=now
+        if monitor:
+            d.rectangle((920,8,1900,84),fill=(17,22,28))
+            d.text((942,14),f'LIVE NVBLOX   |   {len(monitor.mapper.history)} updates   |   {len(map_obstacles)+len(monitor.alerts)} obstacles',
+                   font=title_font,fill=(118,220,30))
+            label=monitor.notice if now<monitor.until else 'Head RGB-D during motion   /   3-view rescan at park'
+            if monitor.review and phase in ('perception_grasp_selected','sort_transfer'):
+                label=monitor.review
+                d.rectangle((0,1048,1920,1080),fill=(17,22,28))
+                d.text((24,1052),'RED DASHED: rejected prior TCP path (never executed)    |    CYAN: new cuMotion path',font=label_font,fill=(255,215,120))
+            d.text((942,53),label,font=label_font,fill=(230,235,240))
+        if a.dynamic:
+            with (a.output/'video_frames.jsonl').open('a') as stream:
+                stream.write(json.dumps(dict(frame=video_frames,time_s=now,phase=phase,object=active_name))+'\n')
+        video.stdin.write(np.asarray(canvas).tobytes());last_video=now;video_frames+=1
     def step(count=1, recording=True):
         for _ in range(count):
             robot.set_dof_position_targets(command)
             app.update()
             if recording:
                 record()
-    project_wsl = subprocess.check_output(['wsl', '-d', 'Ubuntu-22.04', '--', 'wslpath', '-u', str(ROOT)], text=True).strip()
+    project_wsl = subprocess.check_output(['wsl', '-d', 'Ubuntu-22.04', '--', 'wslpath', '-u', ROOT.as_posix()], text=True).strip()
     def linux(path):
         return project_wsl+'/'+Path(path).relative_to(ROOT).as_posix()
     wsl_home = subprocess.check_output(['wsl', '-d', 'Ubuntu-22.04', '--', 'printenv', 'HOME'], text=True).strip()
@@ -293,7 +311,13 @@ try:
         began=SimulationManager.get_simulation_time()
         while True:
             alpha=min(1.,(SimulationManager.get_simulation_time()-began)/segment.seconds)
+            if fixture:
+                fixture.step(stage,actors,active_name,phase,SimulationManager.get_simulation_time())
             set_command(segment.state(alpha));step();now=SimulationManager.get_simulation_time()
+            if monitor:
+                fixture.observe_truth(actors,now)
+                if now-monitor.previous>=1.-1e-5:
+                    monitor.moving_update(now,active_name,segment,joint_state(),frame(head,'distance_to_image_plane').squeeze())
             if now-last_guard>=.10:
                 from t701_pick.dual_plan import state_of
                 measured=robot.get_dof_positions().numpy().reshape(-1)
@@ -344,10 +368,15 @@ try:
     report['stereo']={'valid_depth_fraction':float(np.mean(selected_depth>0)),
         'rgbd_comparison_median_abs_error_m':float(np.median(np.abs(selected_depth[valid]-depth[valid])))}
     phase='perception_stereo';step(120)
-    # Native registered RGB-D supplies sharp silhouette discontinuities; stereo
-    # depth remains the FoundationPose/GraspGen-X input for this initial scene.
-    report['segmentation_depth_source']='head native RGB-D surface continuity'
-    segmentation=segment_instances(rgb,depth,k,optical)
+    from t701_pick.grounded import GroundedCamera
+    report['current_stage']='grounding_dino_sam2';save()
+    camera_inference=GroundedCamera(a.output,wsl_home,linux)
+    segmentation=camera_inference.observe(capture,rgb,depth,k,optical)
+    report['perception']=dict(detector='Grounding DINO Base',segmentation='SAM 2.1 Hiera Large',
+                              input='head RGB',depth_use='association centers after segmentation',
+                              initial='capture/grounded/predictions.json',reobservations={})
+    grounded_view=Image.open(capture/'grounded/overlay.png').convert('RGB')
+    phase='perception_grounded';step(150)
     detected_counts={c:sum(v['category']==c for v in segmentation.values()) for c in COLORS}
     report['detected_counts']=detected_counts;save()
     for name,found in segmentation.items():Image.fromarray(found['mask'].astype(np.uint8)*255).save(capture/(name+'_mask.png'))
@@ -413,13 +442,27 @@ try:
         report['whole_task_preflight_observations_restored']=restored
         if not restored:raise RuntimeError('Whole-task preflight must restore all observed source poses')
         report['whole_task_preflight_passed']=len(staged)==len(order);save()
+        if a.dynamic:
+            from t701_pick.sorting_monitor import Monitor
+            from t701_pick.sorting_disturbances import Disturbances
+            monitor=Monitor(a.output,linux,wsl_home,ROOT,k,optical,plates,motion,map_obstacles,
+                            categories,candidates['objects'],infer,runtime,report)
+            fixture=Disturbances()
+            report['evaluation_only_disturbances']=fixture.events
+        def joint_state():
+            q=robot.get_dof_positions().numpy().reshape(-1)
+            return {s:q[indices[s]].tolist() for s in SIDES} | {'openings':{s:float(q[fingers[s][0]]-q[fingers[s][1]]) for s in SIDES}}
         for active_name in order:
             category=categories[active_name];side=owners[active_name];tray=trays[category]
             phase='perception_grasp_candidates';step(45)
             report['current_stage']='full_pick_place_preflight_'+active_name;save()
             from t701_pick.multi_grasp_selection import select_for_tray
-            plan=staged[active_name];grasp=plan['grasp'];selection=plan['selection'];target_object=plan['target']
-            motion.pending_segments,plan_check=revalidate_task_object(motion,active_name,plan)
+            plan=staged[active_name]
+            if monitor:
+                plan,plan_check=monitor.next_plan(active_name,plan,tray,slot_counts[category])
+            else:
+                motion.pending_segments,plan_check=revalidate_task_object(motion,active_name,plan)
+            grasp=plan['grasp'];selection=plan['selection'];target_object=plan['target']
             selected[active_name]=grasp
             report['objects'][active_name]={'category':category,'arm':side,'target_plate':category,
                 'world_from_object':object_poses[active_name].tolist(),'size_m':sizes[active_name],
@@ -436,7 +479,10 @@ try:
             report['objects'][active_name]['avoidance']={'straight_tcp_intersects_map':straight_clearance<0,
                 'straight_tcp_min_esdf_m':straight_clearance,'planned_tcp_min_esdf_m':planned_clearance,
                 'planned_tcp_path':planned_tcp_path.tolist(),'straight_tcp_is_unexecuted_geometric_reference':True}
-            phase='perception_grasp_selected';save();step(45)
+            if monitor:
+                blocked_tcp_path=monitor.rejected_path
+                plan_check['video_frame']=video_frames
+            phase='perception_grasp_selected';save();step(180 if monitor and monitor.review else 45)
             for segment in motion.pending_segments:
                 motion.q={s:segment.paths[s][-1].copy() for s in SIDES};motion.gaps=dict(segment.end_gaps)
                 execute(segment)
@@ -452,7 +498,8 @@ try:
             folder=a.output/'reobservations'/active_name;folder.mkdir(parents=True)
             fresh_rgb=frame(head)[...,:3];fresh_depth=frame(head,'distance_to_image_plane').squeeze()
             np.savez_compressed(folder/'observation.npz',rgb=fresh_rgb,depth_m=fresh_depth,K=k,world_from_optical=optical)
-            found=segment_instances(fresh_rgb,fresh_depth,k,optical)
+            found=camera_inference.observe(folder,fresh_rgb,fresh_depth,k,optical)
+            report['perception']['reobservations'][active_name]=(folder/'grounded/predictions.json').relative_to(a.output).as_posix()
             matching=[v for v in found.values() if v['category']==category]
             if not matching:raise RuntimeError('Released instance was not visible in RGB-D')
             candidate=min(matching,key=lambda v:np.linalg.norm(v['center_measured'][:2]-target_object[:2,3]))
@@ -466,6 +513,18 @@ try:
             vision_poses[active_name]=object_poses[active_name].copy()
             report['objects'][active_name]['released_observed_pose']=object_poses[active_name].tolist()
             completed.append(active_name);slot_counts[category]+=1;planned_tcp_path=None;blocked_tcp_path=None
+            if monitor:
+                report['current_stage']='parked_rescan';save()
+                wrist_depths={s:frame(wrists[s],'distance_to_image_plane').squeeze() for s in SIDES}
+                updated=monitor.parked(SimulationManager.get_simulation_time(),active_name,order[len(completed):],
+                                       fresh_rgb,fresh_depth,wrist_depths,joint_state(),found)
+                for n in updated:vision_poses[n]=object_poses[n].copy()
+                map_obstacles=monitor.posts
+                monitor.events['scans'][-1]['video_frame']=video_frames
+                monitor.review=None
+                target_object=None
+                phase='nvblox + RGB-D  |  refreshed map & remaining items'
+                step(45)
             report['objects'][active_name]['status']='placed';report['completed']=completed.copy();save()
         active_name=None;target_object=None;phase='all categories sorted / stability check';step(180)
         def actor_pose(actor):
@@ -487,8 +546,17 @@ try:
             distractors[name]={'displacement_mm':distance*1000,'left_on_table':bool(distance<.003 and abs(pose[2,3]-.1175)<.005)}
         report['distractor_evaluation']=distractors
         from t701_pick.multi_evaluation import evaluate_unknown_obstacles
-        report['unknown_obstacle_evaluation']=evaluate_unknown_obstacles(evaluation_trace,report['evaluation_only_unknown_obstacle_configuration'],sizes,scene.arms['right'])
-        report.update(status='passed' if len(evaluations)==10 and all(evaluations) and all(d['left_on_table'] for d in distractors.values()) and report['unknown_obstacle_evaluation']['passed'] else 'failed',
+        initial_posts=report['evaluation_only_unknown_obstacle_configuration']
+        if monitor:
+            from t701_pick.sorting_disturbances import evaluate
+            report['unknown_obstacle_evaluation']=evaluate(evaluation_trace,initial_posts,fixture,sizes,scene.arms['right'])
+            revisions={n:v['plan_revalidation'] for n,v in report['objects'].items() if v['plan_revalidation']['replanned']}
+            report['recovery_passed']=bool(monitor.events['moved'] and all(n in revisions for n in monitor.events['moved'])
+                and any('nvblox_obstacle_' in r['reason'] for r in revisions.values())
+                and any(row['added'] for row in monitor.events['scans']) and len(completed)==10)
+        else:
+            report['unknown_obstacle_evaluation']=evaluate_unknown_obstacles(evaluation_trace,initial_posts,sizes,scene.arms['right'])
+        report.update(status='passed' if report.get('recovery_passed',True) and len(evaluations)==10 and all(evaluations) and all(d['left_on_table'] for d in distractors.values()) and report['unknown_obstacle_evaluation']['passed'] else 'failed',
                       placed_count=sum(evaluations),runtime_mesh_checks=runtime_checks)
         phase=report['status'].upper();save();step(120)
         Image.fromarray(frame(overview)[...,:3]).save(a.output/'final_overview.png')
@@ -497,11 +565,14 @@ except BaseException as error:
     report.update(status='failed', error=str(error), traceback=traceback.format_exc())
     print(traceback.format_exc(), flush=True)
 finally:
+    if 'camera_inference' in globals():camera_inference.close()
     if 'runtime_checks' in globals():report['runtime_mesh_checks']=runtime_checks
     if 'trace' in globals():np.savez_compressed(a.output/'joint_targets.npz',trace=trace,dof_names=robot.dof_names)
     if 'evaluation_trace' in globals():(a.output/'evaluation_actual_trace.json').write_text(json.dumps(evaluation_trace))
     if 'motion' in globals():
         report['placement_ik_recoveries']=motion.ik_recoveries
+    if 'monitor' in globals() and monitor:
+        monitor.close()
     if planner:
         (a.output/'direct_plans.json').write_text(json.dumps(planner.plans))
         report['planning'] = {'phases': len(planner.plans),

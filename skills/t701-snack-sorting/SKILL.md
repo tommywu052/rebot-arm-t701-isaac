@@ -5,6 +5,8 @@ description: Execute and evaluate T701 Isaac Sim snack sorting with FoundationSt
 
 Run commands from the root of the T701 repository.
 
+For detection and masks read `docs/t701-grounded-sam2.md`. Run the Grounding DINO + SAM 2.1 worker on head RGB. Save predictions at capture and after release. Do not fall back to RGB thresholds, depth-connected regions or simulator IDs. Depth is used downstream for association, pose, grasp and mapping.
+
 Start or reuse the isolated simulation SDK service with `python scripts/start_sdk_service.py --port 18712`. The workflow defaults to `T701_SDK_PORT=18712` (override with `--sdk-port`); it never initializes hardware. Use the Isaac Sim 6.0.1 bundled Python with `PYTHONNOUSERSITE=1`:
 
 ```powershell

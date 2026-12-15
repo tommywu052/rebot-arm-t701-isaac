@@ -1,0 +1,60 @@
+{
+  "video": "T701_dynamic_highlights.mp4",
+  "frames": 1305,
+  "seconds": 87.0,
+  "source": "t701_multi_object_sorting_overview.mp4",
+  "source_sha256": "dd148b7cc2f726f06bf800f216472847deeeba0fe787ccc76aaa9e11ca65484a",
+  "highlight_sha256": "c7dc7c9c7b3310d7316520c05fb0757add0e06cea6c5f3205da0a04da8a89c88",
+  "fps": 15.0,
+  "chapters": [
+    {
+      "chapter": 1,
+      "title": "從影像找到物件",
+      "first_source_frame": 0,
+      "source_stop_exclusive": 158,
+      "first_highlight_frame": 0,
+      "highlight_s": 0.0
+    },
+    {
+      "chapter": 2,
+      "title": "新增障礙柱",
+      "first_source_frame": 764,
+      "source_stop_exclusive": 929,
+      "first_highlight_frame": 158,
+      "highlight_s": 10.533333333333333
+    },
+    {
+      "chapter": 3,
+      "title": "避障後繼續分類",
+      "first_source_frame": 1094,
+      "source_stop_exclusive": 1472,
+      "first_highlight_frame": 323,
+      "highlight_s": 21.533333333333335
+    },
+    {
+      "chapter": 4,
+      "title": "移動待取的 Oreo",
+      "first_source_frame": 2188,
+      "source_stop_exclusive": 2308,
+      "first_highlight_frame": 701,
+      "highlight_s": 46.733333333333334
+    },
+    {
+      "chapter": 5,
+      "title": "重新定位與抓取",
+      "first_source_frame": 2510,
+      "source_stop_exclusive": 2919,
+      "first_highlight_frame": 821,
+      "highlight_s": 54.733333333333334
+    },
+    {
+      "chapter": 6,
+      "title": "最終驗證",
+      "first_source_frame": 4960,
+      "source_stop_exclusive": 5035,
+      "first_highlight_frame": 1230,
+      "highlight_s": 82.0
+    }
+  ],
+  "edits": "Chronological source frames at native speed, chapter cuts, title bands and retrospective visual emphasis."
+}

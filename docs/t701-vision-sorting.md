@@ -5,7 +5,7 @@
 ## 資料流
 
 1. 頭部理想 D435i 雙目渲染 → FoundationStereo 光軸 Z 深度。
-2. 深度桌面前景＋藍／黃色包裝線索 → Oreo／洋芋片盒遮罩。此為受控包裝分類器，不是通用物件辨識模型。
+2. 頭部 RGB 和文字提示 → [Grounding DINO 偵測框與 SAM 2.1 實例遮罩](t701-grounded-sam2.md)。舊版驗證使用桌面深度與包裝顏色分類。
 3. RGB、選定深度、遮罩、內參與盒身網格 → FoundationPose 6D 姿態。
 4. 分割後實測點雲（世界 Z 向上）與 T701 夾爪掃掠體積 → GraspGen-X diffusion／GraspMoE 候選與分數。避免用可能上下顛倒的對稱物件座標系充當場景座標。
 5. 候選座標轉成 T701 TCP；以 FoundationPose 修正接觸中心，保留候選朝向；SDK IK 篩選兩指對稱解。
@@ -13,7 +13,7 @@
 7. 接近後以各自腕部 D405 的深度確認預期物件存在，再下降。執行時用實測關節狀態與 0.1 秒預看狀態做網格碰撞檢查。
 8. PhysX 接觸抓取；以物件實際抬升與放盤位置評估，沒有固定物件到夾爪、瞬移或吸附。
 
-Oreo 放黃色盤，洋芋片盒放綠色盤。分類依影像包裝線索；手臂依估計位置分配。跨手臂側別的放置仍須通過 IK 與碰撞檢查，不能由顏色辨識通過而推論可達。
+Oreo 放黃色盤，洋芋片盒放綠色盤。系統依偵測類別選盤，依估計位置分配手臂。跨側放置仍須通過 IK 與碰撞檢查。
 
 ## 重跑
 
@@ -24,7 +24,7 @@ $env:PYTHONNOUSERSITE = '1'
 python scripts/summarize_snack_sorting.py
 ```
 
-每回合使用新的 `trial-*` 目錄，避免覆寫先前結果。`--depth-source rgbd` 可跑理想渲染深度對照。首次安裝在 WSL Ubuntu-22.04 執行 `scripts/setup_foundation_wsl.sh` 與 `scripts/download_foundation_weights.sh`。Linux 模型環境獨立在 `$HOME/t701-vision/.venv`；模型推論使用 `LD_LIBRARY_PATH=/usr/lib/wsl/lib`，避免載入機器上的舊 CUDA library。FoundationPose 權重位於 `external/FoundationPose/learning/weights`。
+每回合使用新的 `trial-*` 目錄，避免覆寫先前結果。`--depth-source rgbd` 可跑理想渲染深度對照。[初次安裝](setup.md)時，在 WSL Ubuntu-22.04 執行 `scripts/setup_foundation_wsl.sh`、`scripts/setup_grounded_sam2_wsl.sh` 與 `scripts/download_foundation_weights.sh`。偵測與分割使用 `$HOME/t701-grounded/.venv`，其餘模型使用 `$HOME/t701-vision/.venv`。FoundationPose 權重位於 `external/FoundationPose/learning/weights`。
 
 Windows 的 CAD 條件產生與報表工具使用 `requirements-vision.txt`；安裝後執行 `python scripts/prepare_t701_graspgenx.py` 產生夾爪條件。固定版本的三組驗證規格在 `config/snack_validation_cases.json`，由 `python scripts/run_snack_validation.py` 依序執行；每個輸出目錄已存在時會拒絕覆寫。
 

@@ -1,0 +1,5925 @@
+{
+  "attempts": 9,
+  "passed": 6,
+  "capture_only": [],
+  "assumptions": [
+    "simulated aligned head RGB-D",
+    "T701 parallel gripper",
+    "horizontal circular barrel on a known table",
+    "known basket pose and dimensions"
+  ],
+  "trials": [
+    {
+      "folder": "trial-01",
+      "status": "passed",
+      "seed": 712,
+      "capture_only": false,
+      "object_mesh": false,
+      "foundationpose": false,
+      "physical_attachment": false,
+      "depth_source": "simulated D435i aligned depth",
+      "phases": [
+        {
+          "phase": "pick_approach",
+          "start_s": 0.0,
+          "duration_s": 4.13461620732149
+        },
+        {
+          "phase": "pick_descend",
+          "start_s": 4.466666666666667,
+          "duration_s": 2.5
+        },
+        {
+          "phase": "pick_close",
+          "start_s": 7.3,
+          "duration_s": 1.5
+        },
+        {
+          "phase": "pick_lift",
+          "start_s": 9.133333333333335,
+          "duration_s": 2.5
+        },
+        {
+          "phase": "sort_transfer",
+          "start_s": 11.966666666666667,
+          "duration_s": 2.5
+        },
+        {
+          "phase": "sort_lower",
+          "start_s": 14.8,
+          "duration_s": 2.5
+        },
+        {
+          "phase": "sort_release",
+          "start_s": 17.633333333333333,
+          "duration_s": 1.5
+        },
+        {
+          "phase": "sort_retreat",
+          "start_s": 19.46666666666667,
+          "duration_s": 2.5
+        },
+        {
+          "phase": "park",
+          "start_s": 22.3,
+          "duration_s": 4.41191224718099
+        }
+      ],
+      "stage": "complete",
+      "elapsed_s": 203.03100000000268,
+      "fixture_for_evaluation": {
+        "x_m": 0.33856056003740764,
+        "y_m": -0.1993959086834623,
+        "yaw_deg": -37.03414725349893,
+        "diameter_m": 0.058,
+        "length_m": 0.2,
+        "mass_kg": 0.16,
+        "random_yaw": true
+      },
+      "basket": [
+        {
+          "name": "bin_base",
+          "position": [
+            0.33,
+            -0.415,
+            0.104
+          ],
+          "size": [
+            0.292,
+            0.202,
+            0.008
+          ],
+          "static": true
+        },
+        {
+          "name": "bin_front",
+          "position": [
+            0.33,
+            -0.512,
+            0.138
+          ],
+          "size": [
+            0.292,
+            0.008,
+            0.06
+          ],
+          "static": true
+        },
+        {
+          "name": "bin_back",
+          "position": [
+            0.33,
+            -0.31799999999999995,
+            0.138
+          ],
+          "size": [
+            0.292,
+            0.008,
+            0.06
+          ],
+          "static": true
+        },
+        {
+          "name": "bin_left",
+          "position": [
+            0.18800000000000003,
+            -0.415,
+            0.138
+          ],
+          "size": [
+            0.008,
+            0.186,
+            0.06
+          ],
+          "static": true
+        },
+        {
+          "name": "bin_right",
+          "position": [
+            0.472,
+            -0.415,
+            0.138
+          ],
+          "size": [
+            0.008,
+            0.186,
+            0.06
+          ],
+          "static": true
+        }
+      ],
+      "vision": {
+        "detection": {
+          "category": "bottle",
+          "prompt": "water bottle with a handle",
+          "box": [
+            583.29296875,
+            259.3408508300781,
+            724.0730590820312,
+            424.6808166503906
+          ],
+          "score": 0.6583160161972046,
+          "view": "full",
+          "sam_iou": 0.9801949262619019,
+          "mask": "mask-000.png",
+          "pixels": 8472,
+          "size_m": null
+        },
+        "points": 8316,
+        "detection_s": 1.1829749890021048,
+        "segmentation_s": 0.19851842099888017,
+        "models": {
+          "grounding_dino": "IDEA-Research/grounding-dino-base",
+          "sam2": "facebook/sam2.1-hiera-large",
+          "weights_sha256": {
+            "dino": "5548f844c928c4b6f411fa8cbcc2bfa8dbbba437cb1d513975519f93c2a9ed21",
+            "sam2": "dc407dce21301fd94abb395c5099b4f2c455fdc8a8f261ac3d0ea6d4cd197230"
+          },
+          "config_sha256": "56fd2a95023a075de1a23ef98e95dd9a6e79005ef6fb4e64d92438a5947b2fa4"
+        }
+      },
+      "measured": {
+        "world_from_extent": [
+          [
+            0.7983820738990624,
+            0.6021511970233324,
+            0.0,
+            0.3372410624941978
+          ],
+          [
+            -0.6021511970233324,
+            0.7983820738990624,
+            0.0,
+            -0.19873496781182937
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.12853341744517988
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "contact": [
+          0.3221221957106382,
+          -0.18733210190466262,
+          0.13253341744517988
+        ],
+        "diameter_m": 0.05706683489035976,
+        "length_m": 0.19693425093185013,
+        "axis_deg": -37.024121642637226,
+        "radial_p90_mm": 0.7418967517223242,
+        "envelope_m": [
+          0.20693425093185014,
+          0.059066834890359764,
+          0.059066834890359764
+        ]
+      },
+      "graspgenx": {
+        "count": 700,
+        "sources": {
+          "diff": 160,
+          "obb": 540
+        },
+        "inference_s": 0.9970638689992484,
+        "accepted": 8
+      },
+      "ik_failures": [
+        {
+          "index": 511,
+          "high": false,
+          "flip": -1,
+          "stage": "pickup",
+          "error": "no bounded elbow seed at +13.3 mm"
+        },
+        {
+          "index": 511,
+          "high": false,
+          "flip": 1,
+          "stage": "pickup",
+          "error": "no bounded elbow seed at +0.0 mm"
+        }
+      ],
+      "selected": {
+        "index": 511,
+        "source": "obb",
+        "score": 0.9089277982711792,
+        "width_m": 0.06275600879716527,
+        "correction_m": 0.019702341389727162,
+        "rejected": null,
+        "symmetry": 1,
+        "ik_seed": "elbow_circle",
+        "elbow": "upper",
+        "tcp": [
+          [
+            0.0,
+            -0.5877852439880371,
+            -0.80901700258255,
+            0.3221221957106382
+          ],
+          [
+            0.0,
+            -0.80901700258255,
+            0.5877852439880371,
+            -0.18733210190466262
+          ],
+          [
+            -1.0,
+            0.0,
+            0.0,
+            0.13253341744517988
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "min_joint_margin_rad": 0.05552649159445355,
+        "drop_tcp": [
+          [
+            0.0,
+            0.017873354414875472,
+            -0.9998402606015074,
+            0.291063118426841
+          ],
+          [
+            0.0,
+            -0.9998402606015075,
+            -0.017873354414875604,
+            -0.3949999999999999
+          ],
+          [
+            -1.0,
+            0.0,
+            0.0,
+            0.1535334174451799
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "target": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.31
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -0.39499999999999996
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.1495334174451799
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "planning": {
+        "elapsed_s": 49.301619999998366,
+        "native_calls": 76,
+        "mesh_samples": 6617,
+        "valid": true
+      },
+      "runtime_checks": 271,
+      "preflight_passed": true,
+      "recorded_frames": 427,
+      "evaluation": {
+        "passed": true,
+        "checks": {
+          "lifted": true,
+          "carried_above_rim": true,
+          "held_until_bin": true,
+          "open_after_release": true,
+          "inside": true,
+          "supported": true,
+          "stable": true
+        },
+        "sim_s": 28.400000000000002,
+        "lift_mm": 105.8322936296463,
+        "transfer_min_lift_mm": 105.83260655403137,
+        "grip_gap_mm": 58.09277296066284,
+        "release_xy_error_mm": 27.87345680094162,
+        "center_xy_error_mm": 35.84550371952884,
+        "min_wall_clearance_mm": 18.323882718687692,
+        "rest_height_error_mm": 0.0004674196243288631,
+        "last_second_motion_mm": 0.0,
+        "last_second_rotation_deg": 0.0,
+        "initial_axis_error_deg": 0.010035915988732057,
+        "initial_center_error_mm": 1.7251727505704075,
+        "diameter_error_mm": 0.933165109640241,
+        "final_xyz_m": [
+          0.31096699833869934,
+          -0.3846249282360077,
+          0.13699953258037567
+        ],
+        "max_tcp_shift_in_bottle_mm": 0.022203698983356324,
+        "post_release_xy_motion_mm": 9.85264790081574,
+        "slot_xy_error_mm": 10.420038382608627,
+        "release_slot_error_mm": 1.254693183079389
+      }
+    },
+    {
+      "folder": "trial-02",
+      "status": "passed",
+      "seed": 710,
+      "capture_only": false,
+      "object_mesh": false,
+      "foundationpose": false,
+      "physical_attachment": false,
+      "depth_source": "simulated D435i aligned depth",
+      "phases": [
+        {
+          "phase": "pick_approach",
+          "start_s": 0.0,
+          "duration_s": 2.5
+        },
+        {
+          "phase": "pick_descend",
+          "start_s": 2.833333333333333,
+          "duration_s": 2.5
+        },
+        {
+          "phase": "pick_close",
+          "start_s": 5.666666666666666,
+          "duration_s": 1.5
+        },
+        {
+          "phase": "pick_lift",
+          "start_s": 7.499999999999999,
+          "duration_s": 2.5
+        },
+        {
+          "phase": "sort_transfer",
+          "start_s": 10.333333333333334,
+          "duration_s": 2.5
+        },
+        {
+          "phase": "sort_lower",
+          "start_s": 13.166666666666668,
+          "duration_s": 2.5
+        },
+        {
+          "phase": "sort_release",
+          "start_s": 16.0,
+          "duration_s": 1.5
+        },
+        {
+          "phase": "sort_retreat",
+          "start_s": 17.833333333333336,
+          "duration_s": 2.5
+        },
+        {
+          "phase": "park",
+          "start_s": 20.666666666666668,
+          "duration_s": 3.0
+        }
+      ],
+      "stage": "complete",
+      "elapsed_s": 179.57799999999406,
+      "fixture_for_evaluation": {
+        "x_m": 0.3315214509005514,
+        "y_m": -0.2028180959887074,
+        "yaw_deg": 43.31933304972472,
+        "diameter_m": 0.058,
+        "length_m": 0.2,
+        "mass_kg": 0.16,
+        "random_yaw": true
+      },
+      "basket": [
+        {
+          "name": "bin_base",
+          "position": [
+            0.33,
+            -0.415,
+            0.104
+          ],
+          "size": [
+            0.292,
+            0.202,
+            0.008
+          ],
+          "static": true
+        },
+        {
+          "name": "bin_front",
+          "position": [
+            0.33,
+            -0.512,
+            0.138
+          ],
+          "size": [
+            0.292,
+            0.008,
+            0.06
+          ],
+          "static": true
+        },
+        {
+          "name": "bin_back",
+          "position": [
+            0.33,
+            -0.31799999999999995,
+            0.138
+          ],
+          "size": [
+            0.292,
+            0.008,
+            0.06
+          ],
+          "static": true
+        },
+        {
+          "name": "bin_left",
+          "position": [
+            0.18800000000000003,
+            -0.415,
+            0.138
+          ],
+          "size": [
+            0.008,
+            0.186,
+            0.06
+          ],
+          "static": true
+        },
+        {
+          "name": "bin_right",
+          "position": [
+            0.472,
+            -0.415,
+            0.138
+          ],
+          "size": [
+            0.008,
+            0.186,
+            0.06
+          ],
+          "static": true
+        }
+      ],
+      "vision": {
+        "detection": {
+          "category": "bottle",
+          "prompt": "water bottle with a handle",
+          "box": [
+            574.9909057617188,
+            268.85614013671875,
+            740.9296264648438,
+            431.91595458984375
+          ],
+          "score": 0.6249657869338989,
+          "view": "full",
+          "sam_iou": 0.9790188074111938,
+          "mask": "mask-000.png",
+          "pixels": 9080,
+          "size_m": null
+        },
+        "points": 8575,
+        "detection_s": 0.8909875489989645,
+        "segmentation_s": 0.17705335299979197,
+        "models": {
+          "grounding_dino": "IDEA-Research/grounding-dino-base",
+          "sam2": "facebook/sam2.1-hiera-large",
+          "weights_sha256": {
+            "dino": "5548f844c928c4b6f411fa8cbcc2bfa8dbbba437cb1d513975519f93c2a9ed21",
+            "sam2": "dc407dce21301fd94abb395c5099b4f2c455fdc8a8f261ac3d0ea6d4cd197230"
+          },
+          "config_sha256": "56fd2a95023a075de1a23ef98e95dd9a6e79005ef6fb4e64d92438a5947b2fa4"
+        }
+      },
+      "measured": {
+        "world_from_extent": [
+          [
+            0.7276232049884783,
+            -0.685977019704228,
+            0.0,
+            0.32407671686999984
+          ],
+          [
+            0.685977019704228,
+            0.7276232049884783,
+            0.0,
+            -0.19550142021122965
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.12855088339523144
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "contact": [
+          0.31026839798520944,
+          -0.20851940722810072,
+          0.13255088339523144
+        ],
+        "diameter_m": 0.05710176679046285,
+        "length_m": 0.19754912451219425,
+        "axis_deg": 43.31249273305666,
+        "radial_p90_mm": 0.7501620418377228,
+        "envelope_m": [
+          0.20754912451219426,
+          0.059101766790462855,
+          0.059101766790462855
+        ]
+      },
+      "graspgenx": {
+        "count": 700,
+        "sources": {
+          "diff": 160,
+          "obb": 540
+        },
+        "inference_s": 1.8470269579993328,
+        "accepted": 8
+      },
+      "ik_failures": [],
+      "selected": {
+        "index": 361,
+        "source": "obb",
+        "score": 0.9362031817436218,
+        "width_m": 0.061587895935443726,
+        "correction_m": 0.022266828943165052,
+        "rejected": null,
+        "symmetry": 1,
+        "ik_seed": "elbow_circle",
+        "elbow": "lower",
+        "tcp": [
+          [
+            0.0,
+            -0.6946583986282349,
+            0.7193397879600525,
+            0.31026839798520944
+          ],
+          [
+            0.0,
+            0.7193397879600525,
+            0.6946583986282349,
+            -0.20851940722810072
+          ],
+          [
+            -1.0,
+            0.0,
+            0.0,
+            0.13255088339523144
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "min_joint_margin_rad": 0.06874663830101957,
+        "drop_tcp": [
+          [
+            0.0,
+            -0.011999006482532203,
+            0.999928019994734,
+            0.31102270682116434
+          ],
+          [
+            0.0,
+            0.9999280199947339,
+            0.011999006482532137,
+            -0.4149999999999999
+          ],
+          [
+            -1.0,
+            0.0,
+            0.0,
+            0.15355088339523143
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "target": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.33
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -0.415
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.14955088339523143
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "planning": {
+        "elapsed_s": 62.64791590000095,
+        "native_calls": 76,
+        "mesh_samples": 5640,
+        "valid": true
+      },
+      "runtime_checks": 240,
+      "preflight_passed": true,
+      "recorded_frames": 382,
+      "evaluation": {
+        "passed": true,
+        "checks": {
+          "lifted": true,
+          "carried_above_rim": true,
+          "held_until_bin": true,
+          "open_after_release": true,
+          "inside": true,
+          "supported": true,
+          "stable": true
+        },
+        "sim_s": 25.400000000000002,
+        "lift_mm": 105.76458275318146,
+        "transfer_min_lift_mm": 105.77093064785004,
+        "grip_gap_mm": 58.172840625047684,
+        "release_xy_error_mm": 0.7826154369262817,
+        "center_xy_error_mm": 3.0726342380893077,
+        "min_wall_clearance_mm": 34.450478427851856,
+        "rest_height_error_mm": 0.00041174888610814864,
+        "last_second_motion_mm": 0.0,
+        "last_second_rotation_deg": 0.0,
+        "initial_axis_error_deg": 0.004235707272672438,
+        "initial_center_error_mm": 0.6396055483948264,
+        "diameter_error_mm": 0.8982332095371498,
+        "final_xyz_m": [
+          0.3269338309764862,
+          -0.4151992201805115,
+          0.1370004117488861
+        ],
+        "max_tcp_shift_in_bottle_mm": 0.004967686698938857,
+        "post_release_xy_motion_mm": 3.4222357686350158,
+        "slot_xy_error_mm": 3.0726342380893077,
+        "release_slot_error_mm": 0.7826154369262817
+      }
+    },
+    {
+      "folder": "trial-03",
+      "status": "failed",
+      "seed": 724,
+      "capture_only": false,
+      "object_mesh": false,
+      "foundationpose": false,
+      "physical_attachment": false,
+      "depth_source": "simulated D435i aligned depth",
+      "phases": [],
+      "stage": "initialize_cuMotion",
+      "elapsed_s": 63.42200000000594,
+      "fixture_for_evaluation": {
+        "x_m": 0.3246031584066342,
+        "y_m": -0.14008712746419222,
+        "yaw_deg": -90.0,
+        "diameter_m": 0.058,
+        "length_m": 0.2,
+        "mass_kg": 0.16,
+        "random_yaw": false
+      },
+      "basket": [
+        {
+          "name": "bin_base",
+          "position": [
+            0.33,
+            -0.415,
+            0.104
+          ],
+          "size": [
+            0.292,
+            0.202,
+            0.008
+          ],
+          "static": true
+        },
+        {
+          "name": "bin_front",
+          "position": [
+            0.33,
+            -0.512,
+            0.138
+          ],
+          "size": [
+            0.292,
+            0.008,
+            0.06
+          ],
+          "static": true
+        },
+        {
+          "name": "bin_back",
+          "position": [
+            0.33,
+            -0.31799999999999995,
+            0.138
+          ],
+          "size": [
+            0.292,
+            0.008,
+            0.06
+          ],
+          "static": true
+        },
+        {
+          "name": "bin_left",
+          "position": [
+            0.18800000000000003,
+            -0.415,
+            0.138
+          ],
+          "size": [
+            0.008,
+            0.186,
+            0.06
+          ],
+          "static": true
+        },
+        {
+          "name": "bin_right",
+          "position": [
+            0.472,
+            -0.415,
+            0.138
+          ],
+          "size": [
+            0.008,
+            0.186,
+            0.06
+          ],
+          "static": true
+        }
+      ],
+      "vision": {
+        "detection": {
+          "category": "bottle",
+          "prompt": "water bottle with a handle",
+          "box": [
+            511.77410888671875,
+            318.80279541015625,
+            696.2196044921875,
+            380.3764343261719
+          ],
+          "score": 0.341472327709198,
+          "view": "full",
+          "sam_iou": 0.9810551404953003,
+          "mask": "mask-000.png",
+          "pixels": 8223,
+          "size_m": null
+        },
+        "points": 8134,
+        "detection_s": 1.0903186479990836,
+        "segmentation_s": 0.18553509900084464,
+        "models": {
+          "grounding_dino": "IDEA-Research/grounding-dino-base",
+          "sam2": "facebook/sam2.1-hiera-large",
+          "weights_sha256": {
+            "dino": "5548f844c928c4b6f411fa8cbcc2bfa8dbbba437cb1d513975519f93c2a9ed21",
+            "sam2": "dc407dce21301fd94abb395c5099b4f2c455fdc8a8f261ac3d0ea6d4cd197230"
+          },
+          "config_sha256": "56fd2a95023a075de1a23ef98e95dd9a6e79005ef6fb4e64d92438a5947b2fa4"
+        }
+      },
+      "measured": {
+        "world_from_extent": [
+          [
+            0.00025158163489983227,
+            0.99999996835334,
+            0.0,
+            0.32373267496914465
+          ],
+          [
+            -0.99999996835334,
+            0.00025158163489983227,
+            0.0,
+            -0.13832801319543991
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.1285585221328437
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "contact": [
+          0.3237279415119359,
+          -0.11951321750958466,
+          0.1325585221328437
+        ],
+        "diameter_m": 0.05711704426568739,
+        "length_m": 0.19759081579381688,
+        "axis_deg": -89.98558543396518,
+        "radial_p90_mm": 0.6451095678522208,
+        "envelope_m": [
+          0.20759081579381689,
+          0.05911704426568739,
+          0.05911704426568739
+        ]
+      },
+      "graspgenx": {
+        "count": 700,
+        "sources": {
+          "diff": 160,
+          "obb": 540
+        },
+        "inference_s": 1.682944097003201,
+        "accepted": 4
+      },
+      "ik_failures": [],
+      "selected": {
+        "index": 430,
+        "source": "obb",
+        "score": 0.9203034043312073,
+        "width_m": 0.05916926843165802,
+        "correction_m": 0.021402014569054092,
+        "rejected": null,
+        "symmetry": 1,
+        "ik_seed": "elbow_circle",
+        "elbow": "lower",
+        "tcp": [
+          [
+            0.0,
+            -1.0,
+            1.2246468525851679e-16,
+            0.3237279415119359
+          ],
+          [
+            0.0,
+            1.2246468525851679e-16,
+            1.0,
+            -0.11951321750958466
+          ],
+          [
+            -1.0,
+            0.0,
+            0.0,
+            0.1325585221328437
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "min_joint_margin_rad": 0.05735143984486324,
+        "drop_tcp": [
+          [
+            0.0,
+            0.00025158163489995473,
+            0.99999996835334,
+            0.32381479628128074
+          ],
+          [
+            0.0,
+            0.9999999683533399,
+            -0.00025158163489995473,
+            -0.4149999999999999
+          ],
+          [
+            -1.0,
+            0.0,
+            0.0,
+            0.1535585221328437
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "target": [
+          [
+            -1.0,
+            -0.0,
+            0.0,
+            0.305
+          ],
+          [
+            -0.0,
+            -1.0,
+            0.0,
+            -0.415
+          ],
+          [
+            -0.0,
+            -0.0,
+            1.0,
+            0.1495585221328437
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "error": "CUDA error: invalid argument (cuda_array.cu:64)"
+    },
+    {
+      "folder": "trial-04",
+      "status": "passed",
+      "seed": 724,
+      "capture_only": false,
+      "object_mesh": false,
+      "foundationpose": false,
+      "physical_attachment": false,
+      "depth_source": "simulated D435i aligned depth",
+      "phases": [
+        {
+          "phase": "pick_approach",
+          "start_s": 0.0,
+          "duration_s": 2.5
+        },
+        {
+          "phase": "pick_descend",
+          "start_s": 2.833333333333333,
+          "duration_s": 2.5
+        },
+        {
+          "phase": "pick_close",
+          "start_s": 5.666666666666666,
+          "duration_s": 1.5
+        },
+        {
+          "phase": "pick_lift",
+          "start_s": 7.499999999999999,
+          "duration_s": 2.5
+        },
+        {
+          "phase": "sort_transfer",
+          "start_s": 10.333333333333334,
+          "duration_s": 2.5
+        },
+        {
+          "phase": "sort_lower",
+          "start_s": 13.166666666666668,
+          "duration_s": 2.5
+        },
+        {
+          "phase": "sort_release",
+          "start_s": 16.0,
+          "duration_s": 1.5
+        },
+        {
+          "phase": "sort_retreat",
+          "start_s": 17.833333333333336,
+          "duration_s": 2.5
+        },
+        {
+          "phase": "park",
+          "start_s": 20.666666666666668,
+          "duration_s": 3.0
+        }
+      ],
+      "stage": "complete",
+      "elapsed_s": 131.64100000000326,
+      "fixture_for_evaluation": {
+        "x_m": 0.3246031584066342,
+        "y_m": -0.14008712746419222,
+        "yaw_deg": 90.0,
+        "diameter_m": 0.058,
+        "length_m": 0.2,
+        "mass_kg": 0.16,
+        "random_yaw": false
+      },
+      "basket": [
+        {
+          "name": "bin_base",
+          "position": [
+            0.33,
+            -0.415,
+            0.104
+          ],
+          "size": [
+            0.292,
+            0.202,
+            0.008
+          ],
+          "static": true
+        },
+        {
+          "name": "bin_front",
+          "position": [
+            0.33,
+            -0.512,
+            0.138
+          ],
+          "size": [
+            0.292,
+            0.008,
+            0.06
+          ],
+          "static": true
+        },
+        {
+          "name": "bin_back",
+          "position": [
+            0.33,
+            -0.31799999999999995,
+            0.138
+          ],
+          "size": [
+            0.292,
+            0.008,
+            0.06
+          ],
+          "static": true
+        },
+        {
+          "name": "bin_left",
+          "position": [
+            0.18800000000000003,
+            -0.415,
+            0.138
+          ],
+          "size": [
+            0.008,
+            0.186,
+            0.06
+          ],
+          "static": true
+        },
+        {
+          "name": "bin_right",
+          "position": [
+            0.472,
+            -0.415,
+            0.138
+          ],
+          "size": [
+            0.008,
+            0.186,
+            0.06
+          ],
+          "static": true
+        }
+      ],
+      "vision": {
+        "detection": {
+          "category": "bottle",
+          "prompt": "water bottle with a handle",
+          "box": [
+            512.8939208984375,
+            316.58203125,
+            703.4189453125,
+            378.1940002441406
+          ],
+          "score": 0.38556769490242004,
+          "view": "full",
+          "sam_iou": 0.9538512825965881,
+          "mask": "mask-000.png",
+          "pixels": 8428,
+          "size_m": null
+        },
+        "points": 8223,
+        "detection_s": 1.014343094000651,
+        "segmentation_s": 0.17477639400021872,
+        "models": {
+          "grounding_dino": "IDEA-Research/grounding-dino-base",
+          "sam2": "facebook/sam2.1-hiera-large",
+          "weights_sha256": {
+            "dino": "5548f844c928c4b6f411fa8cbcc2bfa8dbbba437cb1d513975519f93c2a9ed21",
+            "sam2": "dc407dce21301fd94abb395c5099b4f2c455fdc8a8f261ac3d0ea6d4cd197230"
+          },
+          "config_sha256": "56fd2a95023a075de1a23ef98e95dd9a6e79005ef6fb4e64d92438a5947b2fa4"
+        }
+      },
+      "measured": {
+        "world_from_extent": [
+          [
+            5.340686023734506e-05,
+            -0.9999999985738537,
+            0.0,
+            0.3261050660045414
+          ],
+          [
+            0.9999999985738537,
+            5.340686023734506e-05,
+            0.0,
+            -0.14007368479763918
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.128549609208776
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "contact": [
+          0.32610404441237456,
+          -0.15920216681007,
+          0.132549609208776
+        ],
+        "diameter_m": 0.05709921841755201,
+        "length_m": 0.19856489450635445,
+        "axis_deg": 89.9969400123099,
+        "radial_p90_mm": 0.6468965312705272,
+        "envelope_m": [
+          0.20856489450635446,
+          0.05909921841755201,
+          0.05909921841755201
+        ]
+      },
+      "graspgenx": {
+        "count": 700,
+        "sources": {
+          "diff": 160,
+          "obb": 540
+        },
+        "inference_s": 0.9185627469996689,
+        "accepted": 4
+      },
+      "ik_failures": [],
+      "selected": {
+        "index": 430,
+        "source": "obb",
+        "score": 0.9288923740386963,
+        "width_m": 0.05911035712943916,
+        "correction_m": 0.021904629748906612,
+        "rejected": null,
+        "symmetry": 1,
+        "ik_seed": "elbow_circle",
+        "elbow": "lower",
+        "tcp": [
+          [
+            0.0,
+            -1.0,
+            1.2246468525851679e-16,
+            0.32610404441237456
+          ],
+          [
+            0.0,
+            1.2246468525851679e-16,
+            1.0,
+            -0.15920216681007
+          ],
+          [
+            -1.0,
+            0.0,
+            0.0,
+            0.132549609208776
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "min_joint_margin_rad": 0.009199853076822917,
+        "drop_tcp": [
+          [
+            0.0,
+            -5.340686023722259e-05,
+            0.9999999985738536,
+            0.3108715179602892
+          ],
+          [
+            0.0,
+            0.9999999985738537,
+            5.340686023722259e-05,
+            -0.415
+          ],
+          [
+            -1.0,
+            0.0,
+            0.0,
+            0.15354960920877603
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "target": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.33
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -0.415
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.14954960920877602
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "planning": {
+        "elapsed_s": 35.373673499998404,
+        "native_calls": 76,
+        "mesh_samples": 5793,
+        "valid": true
+      },
+      "runtime_checks": 240,
+      "preflight_passed": true,
+      "recorded_frames": 382,
+      "evaluation": {
+        "passed": true,
+        "checks": {
+          "lifted": true,
+          "carried_above_rim": true,
+          "held_until_bin": true,
+          "open_after_release": true,
+          "inside": true,
+          "supported": true,
+          "stable": true
+        },
+        "sim_s": 25.400000000000002,
+        "lift_mm": 105.77541589736938,
+        "transfer_min_lift_mm": 105.80527782440186,
+        "grip_gap_mm": 57.98669904470444,
+        "release_xy_error_mm": 1.2496260413933016,
+        "center_xy_error_mm": 3.2392559270503374,
+        "min_wall_clearance_mm": 35.01799594822387,
+        "rest_height_error_mm": 2.0384788513433394e-05,
+        "last_second_motion_mm": 0.0,
+        "last_second_rotation_deg": 0.0,
+        "initial_axis_error_deg": 0.003079267193004608,
+        "initial_center_error_mm": 0.8178886415346441,
+        "diameter_error_mm": 0.9007815824479959,
+        "final_xyz_m": [
+          0.3271437883377075,
+          -0.41652801632881165,
+          0.1369999796152115
+        ],
+        "max_tcp_shift_in_bottle_mm": 0.009417332748348783,
+        "post_release_xy_motion_mm": 2.8745095935563096,
+        "slot_xy_error_mm": 3.2392559270503374,
+        "release_slot_error_mm": 1.2496260413933016
+      }
+    },
+    {
+      "folder": "trial-05",
+      "status": "passed",
+      "seed": 724,
+      "capture_only": false,
+      "object_mesh": false,
+      "foundationpose": false,
+      "physical_attachment": false,
+      "depth_source": "simulated D435i aligned depth",
+      "phases": [
+        {
+          "phase": "pick_approach",
+          "start_s": 0.0,
+          "duration_s": 2.5
+        },
+        {
+          "phase": "pick_descend",
+          "start_s": 2.833333333333333,
+          "duration_s": 2.5
+        },
+        {
+          "phase": "pick_close",
+          "start_s": 5.666666666666666,
+          "duration_s": 1.5
+        },
+        {
+          "phase": "pick_lift",
+          "start_s": 7.499999999999999,
+          "duration_s": 2.5
+        },
+        {
+          "phase": "sort_transfer",
+          "start_s": 10.333333333333334,
+          "duration_s": 2.5
+        },
+        {
+          "phase": "sort_lower",
+          "start_s": 13.166666666666668,
+          "duration_s": 2.5
+        },
+        {
+          "phase": "sort_release",
+          "start_s": 16.0,
+          "duration_s": 1.5
+        },
+        {
+          "phase": "sort_retreat",
+          "start_s": 17.833333333333336,
+          "duration_s": 2.5
+        },
+        {
+          "phase": "park",
+          "start_s": 20.666666666666668,
+          "duration_s": 3.0
+        }
+      ],
+      "stage": "complete",
+      "elapsed_s": 127.25,
+      "mixed": false,
+      "fixture_for_evaluation": {
+        "x_m": 0.3246031584066342,
+        "y_m": -0.14008712746419222,
+        "yaw_deg": -90.0,
+        "diameter_m": 0.058,
+        "length_m": 0.2,
+        "mass_kg": 0.16,
+        "random_yaw": false
+      },
+      "basket": [
+        {
+          "name": "bin_base",
+          "position": [
+            0.33,
+            -0.415,
+            0.104
+          ],
+          "size": [
+            0.292,
+            0.202,
+            0.008
+          ],
+          "static": true
+        },
+        {
+          "name": "bin_front",
+          "position": [
+            0.33,
+            -0.512,
+            0.138
+          ],
+          "size": [
+            0.292,
+            0.008,
+            0.06
+          ],
+          "static": true
+        },
+        {
+          "name": "bin_back",
+          "position": [
+            0.33,
+            -0.31799999999999995,
+            0.138
+          ],
+          "size": [
+            0.292,
+            0.008,
+            0.06
+          ],
+          "static": true
+        },
+        {
+          "name": "bin_left",
+          "position": [
+            0.18800000000000003,
+            -0.415,
+            0.138
+          ],
+          "size": [
+            0.008,
+            0.186,
+            0.06
+          ],
+          "static": true
+        },
+        {
+          "name": "bin_right",
+          "position": [
+            0.472,
+            -0.415,
+            0.138
+          ],
+          "size": [
+            0.008,
+            0.186,
+            0.06
+          ],
+          "static": true
+        }
+      ],
+      "vision": {
+        "detection": {
+          "category": "bottle",
+          "prompt": "water bottle with a handle",
+          "box": [
+            511.70111083984375,
+            318.7333984375,
+            696.136474609375,
+            380.35626220703125
+          ],
+          "score": 0.35579702258110046,
+          "view": "full",
+          "sam_iou": 0.981938898563385,
+          "mask": "mask-000.png",
+          "pixels": 8239,
+          "size_m": null
+        },
+        "points": 8155,
+        "detection_s": 1.3679436780003016,
+        "segmentation_s": 0.2312712030034163,
+        "models": {
+          "grounding_dino": "IDEA-Research/grounding-dino-base",
+          "sam2": "facebook/sam2.1-hiera-large",
+          "weights_sha256": {
+            "dino": "5548f844c928c4b6f411fa8cbcc2bfa8dbbba437cb1d513975519f93c2a9ed21",
+            "sam2": "dc407dce21301fd94abb395c5099b4f2c455fdc8a8f261ac3d0ea6d4cd197230"
+          },
+          "config_sha256": "56fd2a95023a075de1a23ef98e95dd9a6e79005ef6fb4e64d92438a5947b2fa4"
+        }
+      },
+      "measured": {
+        "world_from_extent": [
+          [
+            2.731781147757269e-05,
+            0.9999999996268686,
+            0.0,
+            0.3237369948181579
+          ],
+          [
+            -0.9999999996268686,
+            2.731781147757269e-05,
+            0.0,
+            -0.1382776970000657
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.12856071032112434
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "contact": [
+          0.32373648223567497,
+          -0.11951402396000968,
+          0.13256071032112435
+        ],
+        "diameter_m": 0.0571214206422487,
+        "length_m": 0.1974812645977615,
+        "axis_deg": -89.99843480469661,
+        "radial_p90_mm": 0.646718953769982,
+        "envelope_m": [
+          0.2074812645977615,
+          0.0591214206422487,
+          0.0591214206422487
+        ]
+      },
+      "graspgenx": {
+        "count": 700,
+        "sources": {
+          "diff": 160,
+          "obb": 540
+        },
+        "inference_s": 1.535619444999611,
+        "accepted": 4
+      },
+      "ik_failures": [],
+      "selected": {
+        "index": 430,
+        "source": "obb",
+        "score": 0.9192407727241516,
+        "width_m": 0.05912708855426007,
+        "correction_m": 0.021380190192138295,
+        "rejected": null,
+        "symmetry": 1,
+        "ik_seed": "elbow_circle",
+        "elbow": "lower",
+        "tcp": [
+          [
+            0.0,
+            -1.0,
+            1.2246468525851679e-16,
+            0.32373648223567497
+          ],
+          [
+            0.0,
+            1.2246468525851679e-16,
+            1.0,
+            -0.11951402396000968
+          ],
+          [
+            -1.0,
+            0.0,
+            0.0,
+            0.13256071032112435
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "min_joint_margin_rad": 0.05732068818497604,
+        "drop_tcp": [
+          [
+            0.0,
+            2.7317811477695162e-05,
+            0.9999999996268687,
+            0.3237636730470573
+          ],
+          [
+            0.0,
+            0.9999999996268687,
+            -2.7317811477695162e-05,
+            -0.415
+          ],
+          [
+            -1.0,
+            0.0,
+            0.0,
+            0.15356071032112437
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "target": [
+          [
+            -1.0,
+            -0.0,
+            0.0,
+            0.305
+          ],
+          [
+            -0.0,
+            -1.0,
+            0.0,
+            -0.415
+          ],
+          [
+            -0.0,
+            -0.0,
+            1.0,
+            0.14956071032112436
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "planning": {
+        "elapsed_s": 37.37951420000172,
+        "native_calls": 76,
+        "mesh_samples": 5776,
+        "valid": true
+      },
+      "runtime_checks": 240,
+      "preflight_passed": true,
+      "recorded_frames": 382,
+      "evaluation": {
+        "passed": true,
+        "checks": {
+          "lifted": true,
+          "carried_above_rim": true,
+          "held_until_bin": true,
+          "open_after_release": true,
+          "inside": true,
+          "supported": true,
+          "stable": true
+        },
+        "sim_s": 25.400000000000002,
+        "lift_mm": 105.90589046478271,
+        "transfer_min_lift_mm": 105.90715706348419,
+        "grip_gap_mm": 57.97162279486656,
+        "release_xy_error_mm": 27.743382550520884,
+        "center_xy_error_mm": 27.063093073561152,
+        "min_wall_clearance_mm": 10.899122646152225,
+        "rest_height_error_mm": 3.921985626195723e-05,
+        "last_second_motion_mm": 0.0,
+        "last_second_rotation_deg": 0.0,
+        "initial_axis_error_deg": 0.0016378694474001286,
+        "initial_center_error_mm": 2.0292373695163306,
+        "diameter_error_mm": 0.8785793577513051,
+        "final_xyz_m": [
+          0.302938312292099,
+          -0.414724200963974,
+          0.13700003921985626
+        ],
+        "max_tcp_shift_in_bottle_mm": 0.006632692646110329,
+        "post_release_xy_motion_mm": 0.7166629820676085,
+        "slot_xy_error_mm": 2.0800531996040186,
+        "release_slot_error_mm": 2.7859311157226068
+      }
+    },
+    {
+      "folder": "trial-06",
+      "status": "passed",
+      "seed": 722,
+      "capture_only": false,
+      "object_mesh": false,
+      "foundationpose": false,
+      "physical_attachment": false,
+      "depth_source": "simulated D435i aligned depth",
+      "phases": [
+        {
+          "phase": "pick_approach",
+          "start_s": 0.0,
+          "duration_s": 4.474279378107657
+        },
+        {
+          "phase": "pick_descend",
+          "start_s": 4.8,
+          "duration_s": 2.5
+        },
+        {
+          "phase": "pick_close",
+          "start_s": 7.633333333333334,
+          "duration_s": 1.5
+        },
+        {
+          "phase": "pick_lift",
+          "start_s": 9.466666666666667,
+          "duration_s": 2.5
+        },
+        {
+          "phase": "sort_transfer",
+          "start_s": 12.3,
+          "duration_s": 2.5
+        },
+        {
+          "phase": "sort_lower",
+          "start_s": 15.133333333333333,
+          "duration_s": 2.5
+        },
+        {
+          "phase": "sort_release",
+          "start_s": 17.96666666666667,
+          "duration_s": 1.5
+        },
+        {
+          "phase": "sort_retreat",
+          "start_s": 19.8,
+          "duration_s": 2.5
+        },
+        {
+          "phase": "park",
+          "start_s": 22.633333333333333,
+          "duration_s": 4.431360594189282
+        }
+      ],
+      "stage": "complete",
+      "elapsed_s": 132.29700000000594,
+      "mixed": false,
+      "fixture_for_evaluation": {
+        "x_m": 0.34353431395487616,
+        "y_m": -0.13828451830566352,
+        "yaw_deg": -14.121065141407698,
+        "diameter_m": 0.058,
+        "length_m": 0.2,
+        "mass_kg": 0.16,
+        "random_yaw": true
+      },
+      "basket": [
+        {
+          "name": "bin_base",
+          "position": [
+            0.33,
+            -0.415,
+            0.104
+          ],
+          "size": [
+            0.292,
+            0.202,
+            0.008
+          ],
+          "static": true
+        },
+        {
+          "name": "bin_front",
+          "position": [
+            0.33,
+            -0.512,
+            0.138
+          ],
+          "size": [
+            0.292,
+            0.008,
+            0.06
+          ],
+          "static": true
+        },
+        {
+          "name": "bin_back",
+          "position": [
+            0.33,
+            -0.31799999999999995,
+            0.138
+          ],
+          "size": [
+            0.292,
+            0.008,
+            0.06
+          ],
+          "static": true
+        },
+        {
+          "name": "bin_left",
+          "position": [
+            0.18800000000000003,
+            -0.415,
+            0.138
+          ],
+          "size": [
+            0.008,
+            0.186,
+            0.06
+          ],
+          "static": true
+        },
+        {
+          "name": "bin_right",
+          "position": [
+            0.472,
+            -0.415,
+            0.138
+          ],
+          "size": [
+            0.008,
+            0.186,
+            0.06
+          ],
+          "static": true
+        }
+      ],
+      "vision": {
+        "detection": {
+          "category": "bottle",
+          "prompt": "water bottle with a handle",
+          "box": [
+            556.5728759765625,
+            249.57965087890625,
+            645.3158569335938,
+            428.2839050292969
+          ],
+          "score": 0.6718649864196777,
+          "view": "full",
+          "sam_iou": 0.9755731225013733,
+          "mask": "mask-000.png",
+          "pixels": 8372,
+          "size_m": null
+        },
+        "points": 8172,
+        "detection_s": 1.1352800480017322,
+        "segmentation_s": 0.1839378000004217,
+        "models": {
+          "grounding_dino": "IDEA-Research/grounding-dino-base",
+          "sam2": "facebook/sam2.1-hiera-large",
+          "weights_sha256": {
+            "dino": "5548f844c928c4b6f411fa8cbcc2bfa8dbbba437cb1d513975519f93c2a9ed21",
+            "sam2": "dc407dce21301fd94abb395c5099b4f2c455fdc8a8f261ac3d0ea6d4cd197230"
+          },
+          "config_sha256": "56fd2a95023a075de1a23ef98e95dd9a6e79005ef6fb4e64d92438a5947b2fa4"
+        }
+      },
+      "measured": {
+        "world_from_extent": [
+          [
+            0.969855810243511,
+            0.24367951768029822,
+            0.0,
+            0.3418958880311375
+          ],
+          [
+            -0.24367951768029822,
+            0.969855810243511,
+            0.0,
+            -0.1391613915045766
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.1285385111149556
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "contact": [
+          0.32368529151171604,
+          -0.1345859181923025,
+          0.1325385111149556
+        ],
+        "diameter_m": 0.057077022229911185,
+        "length_m": 0.19653362929063045,
+        "axis_deg": -14.103810756793518,
+        "radial_p90_mm": 0.7292045536198271,
+        "envelope_m": [
+          0.20653362929063046,
+          0.05907702222991119,
+          0.05907702222991119
+        ]
+      },
+      "graspgenx": {
+        "count": 700,
+        "sources": {
+          "diff": 160,
+          "obb": 540
+        },
+        "inference_s": 1.00434540999413,
+        "accepted": 4
+      },
+      "ik_failures": [
+        {
+          "index": 544,
+          "high": false,
+          "flip": -1,
+          "stage": "pickup",
+          "error": "no bounded elbow seed at +30.9 mm"
+        },
+        {
+          "index": 544,
+          "high": false,
+          "flip": 1,
+          "stage": "pickup",
+          "error": "no bounded elbow seed at +0.0 mm"
+        }
+      ],
+      "selected": {
+        "index": 544,
+        "source": "obb",
+        "score": 0.8765816688537598,
+        "width_m": 0.05945112981643754,
+        "correction_m": 0.019846545980081887,
+        "rejected": null,
+        "symmetry": 1,
+        "ik_seed": "elbow_circle",
+        "elbow": "upper",
+        "tcp": [
+          [
+            0.0,
+            -0.24192190170288086,
+            -0.9702957272529602,
+            0.32368529151171604
+          ],
+          [
+            0.0,
+            -0.9702957272529602,
+            0.24192190170288086,
+            -0.1345859181923025
+          ],
+          [
+            -1.0,
+            0.0,
+            0.0,
+            0.1325385111149556
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "min_joint_margin_rad": 0.055053313198053955,
+        "drop_tcp": [
+          [
+            0.0,
+            0.0018118328325570233,
+            -0.9999983610539951,
+            0.2912233980277448
+          ],
+          [
+            0.0,
+            -0.9999983610539951,
+            -0.0018118328325570417,
+            -0.39499999999999996
+          ],
+          [
+            -1.0,
+            0.0,
+            0.0,
+            0.15353851111495562
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "target": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.31
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -0.39499999999999996
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.1495385111149556
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "planning": {
+        "elapsed_s": 34.311701300001005,
+        "native_calls": 76,
+        "mesh_samples": 6637,
+        "valid": true
+      },
+      "runtime_checks": 274,
+      "preflight_passed": true,
+      "recorded_frames": 433,
+      "evaluation": {
+        "passed": true,
+        "checks": {
+          "lifted": true,
+          "carried_above_rim": true,
+          "held_until_bin": true,
+          "open_after_release": true,
+          "inside": true,
+          "supported": true,
+          "stable": true
+        },
+        "sim_s": 28.8,
+        "lift_mm": 105.76584935188293,
+        "transfer_min_lift_mm": 105.75149953365326,
+        "grip_gap_mm": 57.96869844198227,
+        "release_xy_error_mm": 27.530878368904,
+        "center_xy_error_mm": 29.995521654893995,
+        "slot_xy_error_mm": 2.745281665769474,
+        "release_slot_error_mm": 1.4125284377607734,
+        "min_wall_clearance_mm": 15.221761347956456,
+        "rest_height_error_mm": 3.528594970728105e-05,
+        "last_second_motion_mm": 0.0,
+        "last_second_rotation_deg": 0.0,
+        "initial_axis_error_deg": 0.01707428214589286,
+        "initial_center_error_mm": 1.5971529197843513,
+        "diameter_error_mm": 0.9229777700888175,
+        "final_xyz_m": [
+          0.30728545784950256,
+          -0.3954096734523773,
+          0.1369999647140503
+        ],
+        "max_tcp_shift_in_bottle_mm": 0.015471090630701963,
+        "post_release_xy_motion_mm": 4.1565603326746725
+      }
+    },
+    {
+      "folder": "mixed-01",
+      "status": "failed",
+      "seed": 734,
+      "capture_only": false,
+      "object_mesh": false,
+      "foundationpose": "Oreo only",
+      "physical_attachment": false,
+      "depth_source": "simulated D435i aligned depth",
+      "phases": [],
+      "stage": "oreo_plan_sort_lower",
+      "elapsed_s": 140.10899999999674,
+      "mixed": true,
+      "fixture_for_evaluation": {
+        "x_m": 0.35581721317395515,
+        "y_m": -0.13532487432834153,
+        "yaw_deg": 12.372999167282629,
+        "diameter_m": 0.058,
+        "length_m": 0.2,
+        "mass_kg": 0.16,
+        "random_yaw": true
+      },
+      "basket": [
+        {
+          "name": "bin_base",
+          "position": [
+            0.33,
+            -0.415,
+            0.104
+          ],
+          "size": [
+            0.292,
+            0.202,
+            0.008
+          ],
+          "static": true
+        },
+        {
+          "name": "bin_front",
+          "position": [
+            0.33,
+            -0.512,
+            0.117
+          ],
+          "size": [
+            0.292,
+            0.008,
+            0.018
+          ],
+          "static": true
+        },
+        {
+          "name": "bin_back",
+          "position": [
+            0.33,
+            -0.31799999999999995,
+            0.117
+          ],
+          "size": [
+            0.292,
+            0.008,
+            0.018
+          ],
+          "static": true
+        },
+        {
+          "name": "bin_left",
+          "position": [
+            0.18800000000000003,
+            -0.415,
+            0.117
+          ],
+          "size": [
+            0.008,
+            0.186,
+            0.018
+          ],
+          "static": true
+        },
+        {
+          "name": "bin_right",
+          "position": [
+            0.472,
+            -0.415,
+            0.117
+          ],
+          "size": [
+            0.008,
+            0.186,
+            0.018
+          ],
+          "static": true
+        }
+      ],
+      "vision": {
+        "detection": {
+          "category": "bottle",
+          "prompt": "water bottle with a handle",
+          "box": [
+            552.3927001953125,
+            236.76914978027344,
+            650.4520874023438,
+            416.5729675292969
+          ],
+          "score": 0.7503756284713745,
+          "view": "full",
+          "sam_iou": 0.9809057712554932,
+          "mask": "mask-001.png",
+          "pixels": 8174,
+          "size_m": null
+        },
+        "points": 8062,
+        "detection_s": 1.13257805199828,
+        "segmentation_s": 0.17736439600412268,
+        "models": {
+          "grounding_dino": "IDEA-Research/grounding-dino-base",
+          "sam2": "facebook/sam2.1-hiera-large",
+          "weights_sha256": {
+            "dino": "5548f844c928c4b6f411fa8cbcc2bfa8dbbba437cb1d513975519f93c2a9ed21",
+            "sam2": "dc407dce21301fd94abb395c5099b4f2c455fdc8a8f261ac3d0ea6d4cd197230"
+          },
+          "config_sha256": "09b0dab339dc8b1b7a894bf6c240d54b915e5298d918e941c2a3c62ad8d313cb"
+        }
+      },
+      "measured": {
+        "world_from_extent": [
+          [
+            0.9767599015163103,
+            -0.21433640565673326,
+            0.0,
+            0.3549872337636427
+          ],
+          [
+            0.21433640565673326,
+            0.9767599015163103,
+            0.0,
+            -0.13573775959573542
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.12854789426649083
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "contact": [
+          0.33646874247364134,
+          -0.13980138552378868,
+          0.13254789426649083
+        ],
+        "diameter_m": 0.05709578853298163,
+        "length_m": 0.1969800479095495,
+        "axis_deg": 12.37659860545258,
+        "radial_p90_mm": 0.702391652224618,
+        "envelope_m": [
+          0.20698004790954952,
+          0.059095788532981634,
+          0.059095788532981634
+        ]
+      },
+      "graspgenx": {
+        "count": 700,
+        "sources": {
+          "diff": 160,
+          "obb": 540
+        },
+        "inference_s": 1.0484760899998946,
+        "accepted": 8
+      },
+      "oreo": {
+        "detection": {
+          "category": "oreo",
+          "prompt": "blue oreo snack package",
+          "box": [
+            664.6240844726562,
+            352.9707336425781,
+            730.1463623046875,
+            446.91241455078125
+          ],
+          "score": 0.7916474938392639,
+          "view": "full",
+          "sam_iou": 0.9898794889450073,
+          "mask": "mask-000.png",
+          "pixels": 3526,
+          "size_m": [
+            0.09,
+            0.0374,
+            0.032
+          ]
+        },
+        "pose": [
+          [
+            -0.9882027257985817,
+            0.15303126339593578,
+            0.006072478526562595,
+            0.2670832092341182
+          ],
+          [
+            -0.15308263897895813,
+            -0.9881708025932312,
+            -0.009164754301309586,
+            -0.24189189076423645
+          ],
+          [
+            0.00459809774516463,
+            -0.009986054020570371,
+            0.9999395063258812,
+            0.1158836396958961
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "size_m": [
+          0.09,
+          0.0374,
+          0.032
+        ],
+        "pose_s": 13.22324073100026,
+        "count": 100,
+        "checks": [
+          {
+            "index": 0,
+            "source": "diff",
+            "score": 0.9251508116722107,
+            "width_m": 0.06575998742485752,
+            "correction_m": 0.016294888502272484,
+            "rejected": "approach"
+          },
+          {
+            "index": 90,
+            "source": "obb",
+            "score": 0.9050648212432861,
+            "width_m": 0.051636648490986405,
+            "correction_m": 0.014213528919328713,
+            "rejected": null
+          },
+          {
+            "index": 1,
+            "source": "diff",
+            "score": 0.8991496562957764,
+            "width_m": 0.07928680201231703,
+            "correction_m": 0.016905728936099533,
+            "rejected": "opening"
+          },
+          {
+            "index": 2,
+            "source": "diff",
+            "score": 0.8949646353721619,
+            "width_m": 0.04592405652923019,
+            "correction_m": 0.038199885016191024,
+            "rejected": "recenter"
+          },
+          {
+            "index": 3,
+            "source": "diff",
+            "score": 0.8882993459701538,
+            "width_m": 0.04458011516413839,
+            "correction_m": 0.03725538348910981,
+            "rejected": "approach"
+          },
+          {
+            "index": 70,
+            "source": "obb",
+            "score": 0.8865367770195007,
+            "width_m": 0.051636648490986405,
+            "correction_m": 0.014213528919328713,
+            "rejected": null
+          },
+          {
+            "index": 93,
+            "source": "obb",
+            "score": 0.8821154236793518,
+            "width_m": 0.07474531627258015,
+            "correction_m": 0.014213528919328713,
+            "rejected": "opening"
+          },
+          {
+            "index": 4,
+            "source": "diff",
+            "score": 0.8805801272392273,
+            "width_m": 0.062256385547802134,
+            "correction_m": 0.016685748446300965,
+            "rejected": "approach"
+          },
+          {
+            "index": 73,
+            "source": "obb",
+            "score": 0.8779954314231873,
+            "width_m": 0.07474531627258015,
+            "correction_m": 0.014213528919328713,
+            "rejected": "opening"
+          },
+          {
+            "index": 5,
+            "source": "diff",
+            "score": 0.8761258721351624,
+            "width_m": 0.05122929816897286,
+            "correction_m": 0.028027087773279707,
+            "rejected": "approach"
+          },
+          {
+            "index": 89,
+            "source": "obb",
+            "score": 0.8753759860992432,
+            "width_m": 0.051636648490986405,
+            "correction_m": 0.004343219040963904,
+            "rejected": null
+          },
+          {
+            "index": 92,
+            "source": "obb",
+            "score": 0.8735899329185486,
+            "width_m": 0.07474531627258015,
+            "correction_m": 0.004343219040963904,
+            "rejected": "opening"
+          },
+          {
+            "index": 79,
+            "source": "obb",
+            "score": 0.8715591430664062,
+            "width_m": 0.09746704298758559,
+            "correction_m": 0.014213528919328713,
+            "rejected": "opening"
+          },
+          {
+            "index": 69,
+            "source": "obb",
+            "score": 0.8685793280601501,
+            "width_m": 0.051636648490986405,
+            "correction_m": 0.004343219040963904,
+            "rejected": null
+          },
+          {
+            "index": 6,
+            "source": "diff",
+            "score": 0.8582865595817566,
+            "width_m": 0.03889166911207702,
+            "correction_m": 0.02601268233583233,
+            "rejected": "approach"
+          },
+          {
+            "index": 72,
+            "source": "obb",
+            "score": 0.8512188196182251,
+            "width_m": 0.07474531627258015,
+            "correction_m": 0.004343219040963904,
+            "rejected": "opening"
+          },
+          {
+            "index": 80,
+            "source": "obb",
+            "score": 0.8490163683891296,
+            "width_m": 0.09746704298758559,
+            "correction_m": 0.02419062453732762,
+            "rejected": "opening"
+          },
+          {
+            "index": 76,
+            "source": "obb",
+            "score": 0.844398558139801,
+            "width_m": 0.09053739476692266,
+            "correction_m": 0.014213528919328713,
+            "rejected": "opening"
+          },
+          {
+            "index": 7,
+            "source": "diff",
+            "score": 0.8384672403335571,
+            "width_m": 0.040013172476934214,
+            "correction_m": 0.01850464650754143,
+            "rejected": "approach"
+          },
+          {
+            "index": 8,
+            "source": "diff",
+            "score": 0.8355167508125305,
+            "width_m": 0.04371536026978137,
+            "correction_m": 0.025971079312361298,
+            "rejected": "approach"
+          },
+          {
+            "index": 91,
+            "source": "obb",
+            "score": 0.8312739133834839,
+            "width_m": 0.051636648490986405,
+            "correction_m": 0.02419062453732762,
+            "rejected": null
+          },
+          {
+            "index": 9,
+            "source": "diff",
+            "score": 0.8311995267868042,
+            "width_m": 0.08633399491208567,
+            "correction_m": 0.022411404783266732,
+            "rejected": "opening"
+          },
+          {
+            "index": 10,
+            "source": "diff",
+            "score": 0.8288566470146179,
+            "width_m": 0.03805547641341654,
+            "correction_m": 0.025790183138577564,
+            "rejected": "approach"
+          },
+          {
+            "index": 11,
+            "source": "diff",
+            "score": 0.8279367685317993,
+            "width_m": 0.03928759474678638,
+            "correction_m": 0.013726225251276786,
+            "rejected": null
+          },
+          {
+            "index": 12,
+            "source": "diff",
+            "score": 0.8158355355262756,
+            "width_m": 0.0394420221545322,
+            "correction_m": 0.032379828777327875,
+            "rejected": "approach"
+          },
+          {
+            "index": 13,
+            "source": "diff",
+            "score": 0.8152316212654114,
+            "width_m": 0.03536952842861059,
+            "correction_m": 0.040645628963364336,
+            "rejected": "approach"
+          },
+          {
+            "index": 87,
+            "source": "obb",
+            "score": 0.8150943517684937,
+            "width_m": 0.051028297662735006,
+            "correction_m": 0.014213528919328713,
+            "rejected": null
+          },
+          {
+            "index": 14,
+            "source": "diff",
+            "score": 0.8114864230155945,
+            "width_m": 0.0641997481346377,
+            "correction_m": 0.02191538447775446,
+            "rejected": null
+          },
+          {
+            "index": 82,
+            "source": "obb",
+            "score": 0.8097624778747559,
+            "width_m": 0.09485593388573035,
+            "correction_m": 0.014213528919328713,
+            "rejected": "opening"
+          },
+          {
+            "index": 15,
+            "source": "diff",
+            "score": 0.8082329034805298,
+            "width_m": 0.043516004883129095,
+            "correction_m": 0.04676681692961441,
+            "rejected": "approach"
+          },
+          {
+            "index": 98,
+            "source": "obb",
+            "score": 0.8061302900314331,
+            "width_m": 0.09746704298758559,
+            "correction_m": 0.014213528919328713,
+            "rejected": "opening"
+          },
+          {
+            "index": 16,
+            "source": "diff",
+            "score": 0.8009530305862427,
+            "width_m": 0.09785194696772072,
+            "correction_m": 0.01563852377472244,
+            "rejected": "approach"
+          },
+          {
+            "index": 71,
+            "source": "obb",
+            "score": 0.8006839752197266,
+            "width_m": 0.051636648490986405,
+            "correction_m": 0.02419062453732762,
+            "rejected": null
+          },
+          {
+            "index": 17,
+            "source": "diff",
+            "score": 0.7996072173118591,
+            "width_m": 0.037572005892278805,
+            "correction_m": 0.03028076739343508,
+            "rejected": "approach"
+          },
+          {
+            "index": 18,
+            "source": "diff",
+            "score": 0.7972328066825867,
+            "width_m": 0.03586958186451519,
+            "correction_m": 0.014993816116039527,
+            "rejected": "approach"
+          },
+          {
+            "index": 59,
+            "source": "obb",
+            "score": 0.7961308360099792,
+            "width_m": 0.09485593388573035,
+            "correction_m": 0.014213528919328713,
+            "rejected": "opening"
+          },
+          {
+            "index": 19,
+            "source": "diff",
+            "score": 0.7940304279327393,
+            "width_m": 0.04858121252226093,
+            "correction_m": 0.026877543906884054,
+            "rejected": "approach"
+          },
+          {
+            "index": 83,
+            "source": "obb",
+            "score": 0.7931265830993652,
+            "width_m": 0.09485593388573035,
+            "correction_m": 0.02419062453732762,
+            "rejected": "opening"
+          },
+          {
+            "index": 20,
+            "source": "diff",
+            "score": 0.7890947461128235,
+            "width_m": 0.06520529938594745,
+            "correction_m": 0.021492636387482566,
+            "rejected": "approach"
+          },
+          {
+            "index": 21,
+            "source": "diff",
+            "score": 0.783778727054596,
+            "width_m": 0.03879565594171087,
+            "correction_m": 0.029829843416723324,
+            "rejected": "approach"
+          },
+          {
+            "index": 77,
+            "source": "obb",
+            "score": 0.7835538387298584,
+            "width_m": 0.09053739476692266,
+            "correction_m": 0.02419062453732762,
+            "rejected": "opening"
+          },
+          {
+            "index": 60,
+            "source": "obb",
+            "score": 0.7809731960296631,
+            "width_m": 0.09485593388573035,
+            "correction_m": 0.02419062453732762,
+            "rejected": "opening"
+          },
+          {
+            "index": 62,
+            "source": "obb",
+            "score": 0.7752678394317627,
+            "width_m": 0.0949142202036486,
+            "correction_m": 0.02419062453732762,
+            "rejected": "opening"
+          },
+          {
+            "index": 22,
+            "source": "diff",
+            "score": 0.7648715376853943,
+            "width_m": 0.03760303715858277,
+            "correction_m": 0.025590658118749252,
+            "rejected": "approach"
+          },
+          {
+            "index": 61,
+            "source": "obb",
+            "score": 0.7632787823677063,
+            "width_m": 0.0949142202036486,
+            "correction_m": 0.014213528919328713,
+            "rejected": "opening"
+          },
+          {
+            "index": 23,
+            "source": "diff",
+            "score": 0.7580907940864563,
+            "width_m": 0.04153578967556414,
+            "correction_m": 0.05206117229410741,
+            "rejected": "approach"
+          },
+          {
+            "index": 75,
+            "source": "obb",
+            "score": 0.7550092935562134,
+            "width_m": 0.09053739476692266,
+            "correction_m": 0.004343219040963904,
+            "rejected": "opening"
+          },
+          {
+            "index": 96,
+            "source": "obb",
+            "score": 0.7534795999526978,
+            "width_m": 0.09053739476692266,
+            "correction_m": 0.014213528919328713,
+            "rejected": "opening"
+          },
+          {
+            "index": 24,
+            "source": "diff",
+            "score": 0.7525047063827515,
+            "width_m": 0.08197984203037796,
+            "correction_m": 0.03954909491252233,
+            "rejected": "approach"
+          },
+          {
+            "index": 86,
+            "source": "obb",
+            "score": 0.7518126368522644,
+            "width_m": 0.051028297662735006,
+            "correction_m": 0.004343219040963904,
+            "rejected": null
+          },
+          {
+            "index": 88,
+            "source": "obb",
+            "score": 0.7489610314369202,
+            "width_m": 0.051028297662735006,
+            "correction_m": 0.02419062453732762,
+            "rejected": null
+          },
+          {
+            "index": 25,
+            "source": "diff",
+            "score": 0.7483599781990051,
+            "width_m": 0.04715619236774118,
+            "correction_m": 0.04130332374475708,
+            "rejected": "recenter"
+          },
+          {
+            "index": 97,
+            "source": "obb",
+            "score": 0.7482239603996277,
+            "width_m": 0.09746704298758559,
+            "correction_m": 0.004343219040963904,
+            "rejected": "opening"
+          },
+          {
+            "index": 74,
+            "source": "obb",
+            "score": 0.7480116486549377,
+            "width_m": 0.07474531627258015,
+            "correction_m": 0.02419062453732762,
+            "rejected": "opening"
+          },
+          {
+            "index": 78,
+            "source": "obb",
+            "score": 0.7448038458824158,
+            "width_m": 0.09746704298758559,
+            "correction_m": 0.004343219040963904,
+            "rejected": "opening"
+          },
+          {
+            "index": 26,
+            "source": "diff",
+            "score": 0.738213837146759,
+            "width_m": 0.033591292661317315,
+            "correction_m": 0.05026731551016323,
+            "rejected": "approach"
+          },
+          {
+            "index": 67,
+            "source": "obb",
+            "score": 0.7382029294967651,
+            "width_m": 0.05102829766273499,
+            "correction_m": 0.014213528919328713,
+            "rejected": null
+          },
+          {
+            "index": 27,
+            "source": "diff",
+            "score": 0.7350105047225952,
+            "width_m": 0.040619632502786905,
+            "correction_m": 0.03922170489846146,
+            "rejected": "approach"
+          },
+          {
+            "index": 28,
+            "source": "diff",
+            "score": 0.7302093505859375,
+            "width_m": 0.04631322692347516,
+            "correction_m": 0.0456151765575063,
+            "rejected": "approach"
+          },
+          {
+            "index": 29,
+            "source": "diff",
+            "score": 0.7301074862480164,
+            "width_m": 0.07257849788657422,
+            "correction_m": 0.02079899820178422,
+            "rejected": "opening"
+          },
+          {
+            "index": 30,
+            "source": "diff",
+            "score": 0.7280083298683167,
+            "width_m": 0.054780981251664924,
+            "correction_m": 0.024283853009996782,
+            "rejected": null
+          },
+          {
+            "index": 66,
+            "source": "obb",
+            "score": 0.7275471091270447,
+            "width_m": 0.05102829766273499,
+            "correction_m": 0.004343219040963904,
+            "rejected": null
+          },
+          {
+            "index": 31,
+            "source": "diff",
+            "score": 0.727011501789093,
+            "width_m": 0.03364461963734635,
+            "correction_m": 0.026415693988201035,
+            "rejected": "approach"
+          },
+          {
+            "index": 32,
+            "source": "diff",
+            "score": 0.724065363407135,
+            "width_m": 0.035186303578512254,
+            "correction_m": 0.0384875337898484,
+            "rejected": "approach"
+          },
+          {
+            "index": 33,
+            "source": "diff",
+            "score": 0.7231504321098328,
+            "width_m": 0.03486452794111701,
+            "correction_m": 0.03195149348660437,
+            "rejected": "approach"
+          },
+          {
+            "index": 34,
+            "source": "diff",
+            "score": 0.7190343141555786,
+            "width_m": 0.05892043799118204,
+            "correction_m": 0.03070511338783359,
+            "rejected": null
+          },
+          {
+            "index": 85,
+            "source": "obb",
+            "score": 0.7144167423248291,
+            "width_m": 0.0949142202036486,
+            "correction_m": 0.02419062453732762,
+            "rejected": "opening"
+          },
+          {
+            "index": 35,
+            "source": "diff",
+            "score": 0.7125796675682068,
+            "width_m": 0.039471273992238286,
+            "correction_m": 0.04327150636528178,
+            "rejected": "approach"
+          },
+          {
+            "index": 94,
+            "source": "obb",
+            "score": 0.7117229700088501,
+            "width_m": 0.07474531627258015,
+            "correction_m": 0.02419062453732762,
+            "rejected": "opening"
+          },
+          {
+            "index": 36,
+            "source": "diff",
+            "score": 0.7094693779945374,
+            "width_m": 0.04082268598416652,
+            "correction_m": 0.015713891279015763,
+            "rejected": "approach"
+          },
+          {
+            "index": 37,
+            "source": "diff",
+            "score": 0.709404706954956,
+            "width_m": 0.057575277421379085,
+            "correction_m": 0.029840914793230266,
+            "rejected": "approach"
+          },
+          {
+            "index": 81,
+            "source": "obb",
+            "score": 0.7080576419830322,
+            "width_m": 0.09485593388573035,
+            "correction_m": 0.004343219040963904,
+            "rejected": "opening"
+          },
+          {
+            "index": 99,
+            "source": "obb",
+            "score": 0.7070183753967285,
+            "width_m": 0.09746704298758559,
+            "correction_m": 0.02419062453732762,
+            "rejected": "opening"
+          },
+          {
+            "index": 38,
+            "source": "diff",
+            "score": 0.7060238122940063,
+            "width_m": 0.03567625895573745,
+            "correction_m": 0.022692368568218758,
+            "rejected": "approach"
+          },
+          {
+            "index": 84,
+            "source": "obb",
+            "score": 0.7057340741157532,
+            "width_m": 0.0949142202036486,
+            "correction_m": 0.014213528919328713,
+            "rejected": "opening"
+          },
+          {
+            "index": 39,
+            "source": "diff",
+            "score": 0.7045329213142395,
+            "width_m": 0.04270905067137994,
+            "correction_m": 0.025352224205937846,
+            "rejected": "approach"
+          },
+          {
+            "index": 40,
+            "source": "diff",
+            "score": 0.7021445631980896,
+            "width_m": 0.03834625906201024,
+            "correction_m": 0.029582253748733956,
+            "rejected": "approach"
+          },
+          {
+            "index": 41,
+            "source": "diff",
+            "score": 0.7012361884117126,
+            "width_m": 0.044232466639961894,
+            "correction_m": 0.06309173934702306,
+            "rejected": "approach"
+          },
+          {
+            "index": 42,
+            "source": "diff",
+            "score": 0.6936296224594116,
+            "width_m": 0.056560788011446365,
+            "correction_m": 0.03315600891299374,
+            "rejected": "approach"
+          },
+          {
+            "index": 43,
+            "source": "diff",
+            "score": 0.6928088068962097,
+            "width_m": 0.03360086456724981,
+            "correction_m": 0.01779821346129678,
+            "rejected": "approach"
+          },
+          {
+            "index": 44,
+            "source": "diff",
+            "score": 0.6903438568115234,
+            "width_m": 0.035177436718280955,
+            "correction_m": 0.026613781500779775,
+            "rejected": "approach"
+          },
+          {
+            "index": 68,
+            "source": "obb",
+            "score": 0.6873646378517151,
+            "width_m": 0.05102829766273499,
+            "correction_m": 0.02419062453732762,
+            "rejected": null
+          },
+          {
+            "index": 45,
+            "source": "diff",
+            "score": 0.6838902831077576,
+            "width_m": 0.034152828684400074,
+            "correction_m": 0.05647085061668656,
+            "rejected": "approach"
+          },
+          {
+            "index": 58,
+            "source": "obb",
+            "score": 0.6828556060791016,
+            "width_m": 0.09485593388573035,
+            "correction_m": 0.004343219040963904,
+            "rejected": "opening"
+          },
+          {
+            "index": 46,
+            "source": "diff",
+            "score": 0.6810389161109924,
+            "width_m": 0.03566201028134732,
+            "correction_m": 0.022979163032580054,
+            "rejected": "approach"
+          },
+          {
+            "index": 47,
+            "source": "diff",
+            "score": 0.6796169281005859,
+            "width_m": 0.05476882805645287,
+            "correction_m": 0.04123664239368752,
+            "rejected": "approach"
+          },
+          {
+            "index": 95,
+            "source": "obb",
+            "score": 0.6796095967292786,
+            "width_m": 0.09053739476692266,
+            "correction_m": 0.004343219040963904,
+            "rejected": "opening"
+          },
+          {
+            "index": 48,
+            "source": "diff",
+            "score": 0.6760488152503967,
+            "width_m": 0.03836586552799,
+            "correction_m": 0.015999847088880404,
+            "rejected": "approach"
+          },
+          {
+            "index": 49,
+            "source": "diff",
+            "score": 0.6744345426559448,
+            "width_m": 0.04339700602859526,
+            "correction_m": 0.02095345386126714,
+            "rejected": "approach"
+          },
+          {
+            "index": 64,
+            "source": "obb",
+            "score": 0.6703851222991943,
+            "width_m": 0.07418555981993757,
+            "correction_m": 0.004343219040963904,
+            "rejected": "opening"
+          },
+          {
+            "index": 65,
+            "source": "obb",
+            "score": 0.6593706011772156,
+            "width_m": 0.07418555981993757,
+            "correction_m": 0.014213528919328713,
+            "rejected": "opening"
+          },
+          {
+            "index": 50,
+            "source": "diff",
+            "score": 0.656179666519165,
+            "width_m": 0.033838105434066186,
+            "correction_m": 0.03962688999605786,
+            "rejected": "approach"
+          },
+          {
+            "index": 51,
+            "source": "diff",
+            "score": 0.6559409499168396,
+            "width_m": 0.042288973345654284,
+            "correction_m": 0.04125180763740806,
+            "rejected": "approach"
+          },
+          {
+            "index": 52,
+            "source": "diff",
+            "score": 0.65388023853302,
+            "width_m": 0.047362548177527164,
+            "correction_m": 0.013575510504670565,
+            "rejected": "approach"
+          },
+          {
+            "index": 53,
+            "source": "diff",
+            "score": 0.650488555431366,
+            "width_m": 0.03553874193394619,
+            "correction_m": 0.03473869734838576,
+            "rejected": "approach"
+          },
+          {
+            "index": 54,
+            "source": "diff",
+            "score": 0.6494560837745667,
+            "width_m": 0.03985653288856232,
+            "correction_m": 0.06004152419229979,
+            "rejected": "approach"
+          },
+          {
+            "index": 55,
+            "source": "diff",
+            "score": 0.6488503217697144,
+            "width_m": 0.0793656048622747,
+            "correction_m": 0.020317885600508522,
+            "rejected": "approach"
+          },
+          {
+            "index": 56,
+            "source": "diff",
+            "score": 0.6451879739761353,
+            "width_m": 0.05002465625771989,
+            "correction_m": 0.040976058091451655,
+            "rejected": "approach"
+          },
+          {
+            "index": 57,
+            "source": "diff",
+            "score": 0.6412579417228699,
+            "width_m": 0.07668254898246893,
+            "correction_m": 0.03670762878016192,
+            "rejected": "approach"
+          },
+          {
+            "index": 63,
+            "source": "obb",
+            "score": 0.6352323889732361,
+            "width_m": 0.09008101863202815,
+            "correction_m": 0.014213528919328713,
+            "rejected": "opening"
+          }
+        ],
+        "ik_errors": [],
+        "selected": {
+          "index": 90,
+          "source": "obb",
+          "score": 0.9050648212432861,
+          "width_m": 0.051636648490986405,
+          "correction_m": 0.014213528919328713,
+          "rejected": null,
+          "tcp": [
+            [
+              0.0,
+              -0.30901700258255005,
+              0.9510565400123596,
+              0.2670832092341182
+            ],
+            [
+              0.0,
+              0.9510565400123596,
+              0.30901700258255005,
+              -0.24189189076423645
+            ],
+            [
+              -1.0,
+              -0.0,
+              -0.0,
+              0.1258836396958961
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "drop_tcp": [
+            [
+              0.004598152573811175,
+              -0.15978115466386902,
+              0.9871417454733311,
+              0.25995401847426186
+            ],
+            [
+              -0.009986227357685099,
+              0.9870957332588655,
+              0.15982025802927877,
+              -0.45890013772642313
+            ],
+            [
+              -0.9999396242609313,
+              -0.010592521463318787,
+              0.002943178547440849,
+              0.13799939624260932
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "target": [
+            [
+              -1.0,
+              0.0,
+              0.0,
+              0.26
+            ],
+            [
+              -0.0,
+              -1.0,
+              0.0,
+              -0.459
+            ],
+            [
+              -0.0,
+              0.0,
+              1.0,
+              0.128
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "symmetry": -1,
+          "min_joint_margin_rad": 0.07348733455738832
+        },
+        "planning": {
+          "elapsed_s": 29.346859199999017,
+          "native_calls": 50,
+          "mesh_samples": 3605,
+          "valid": false
+        }
+      },
+      "ik_failures": [],
+      "selected": {
+        "index": 316,
+        "source": "obb",
+        "score": 0.9386059045791626,
+        "width_m": 0.0649357962623352,
+        "correction_m": 0.019894156160441843,
+        "rejected": null,
+        "symmetry": 1,
+        "ik_seed": "elbow_circle",
+        "elbow": "lower",
+        "tcp": [
+          [
+            0.0,
+            -0.24192190170288086,
+            0.9702957272529602,
+            0.33646874247364134
+          ],
+          [
+            0.0,
+            0.9702957272529602,
+            0.24192190170288086,
+            -0.13980138552378868
+          ],
+          [
+            -1.0,
+            0.0,
+            0.0,
+            0.13254789426649083
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "min_joint_margin_rad": 0.07355710936964988,
+        "drop_tcp": [
+          [
+            0.0,
+            -0.028329914278458934,
+            0.9995986298539351,
+            0.3110408972959952
+          ],
+          [
+            0.0,
+            0.9995986298539351,
+            0.02832991427845892,
+            -0.371
+          ],
+          [
+            -1.0,
+            0.0,
+            0.0,
+            0.15354789426649082
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "target": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.33
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -0.371
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.14954789426649082
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "planning": {
+        "elapsed_s": 36.36002649999864,
+        "native_calls": 76,
+        "mesh_samples": 5580,
+        "valid": true
+      },
+      "error": "Triangle-mesh validation rejected path: {'safe': False, 'pair': ['r_gripperB_link_0', 'bottle_lane'], 'samples': 20, 'first_unsafe_sample': 19}"
+    },
+    {
+      "folder": "mixed-02",
+      "status": "failed",
+      "seed": 734,
+      "capture_only": false,
+      "object_mesh": false,
+      "foundationpose": "Oreo only",
+      "physical_attachment": false,
+      "depth_source": "simulated D435i aligned depth",
+      "phases": [],
+      "stage": "oreo_plan_pick_descend",
+      "elapsed_s": 119.67199999999139,
+      "mixed": true,
+      "fixture_for_evaluation": {
+        "x_m": 0.35581721317395515,
+        "y_m": -0.13532487432834153,
+        "yaw_deg": 12.372999167282629,
+        "diameter_m": 0.058,
+        "length_m": 0.2,
+        "mass_kg": 0.16,
+        "random_yaw": true
+      },
+      "basket": [
+        {
+          "name": "bin_base",
+          "position": [
+            0.33,
+            -0.4335,
+            0.104
+          ],
+          "size": [
+            0.292,
+            0.2730000000000001,
+            0.008
+          ],
+          "static": true
+        },
+        {
+          "name": "bin_front",
+          "position": [
+            0.33,
+            -0.5660000000000001,
+            0.117
+          ],
+          "size": [
+            0.292,
+            0.008,
+            0.018
+          ],
+          "static": true
+        },
+        {
+          "name": "bin_back",
+          "position": [
+            0.33,
+            -0.301,
+            0.117
+          ],
+          "size": [
+            0.292,
+            0.008,
+            0.018
+          ],
+          "static": true
+        },
+        {
+          "name": "bin_left",
+          "position": [
+            0.18800000000000003,
+            -0.4335,
+            0.117
+          ],
+          "size": [
+            0.008,
+            0.25700000000000006,
+            0.018
+          ],
+          "static": true
+        },
+        {
+          "name": "bin_right",
+          "position": [
+            0.472,
+            -0.4335,
+            0.117
+          ],
+          "size": [
+            0.008,
+            0.25700000000000006,
+            0.018
+          ],
+          "static": true
+        }
+      ],
+      "vision": {
+        "detection": {
+          "category": "bottle",
+          "prompt": "water bottle with a handle",
+          "box": [
+            552.3980712890625,
+            236.7435302734375,
+            650.42578125,
+            416.61871337890625
+          ],
+          "score": 0.7565599679946899,
+          "view": "full",
+          "sam_iou": 0.9820422530174255,
+          "mask": "mask-001.png",
+          "pixels": 8166,
+          "size_m": null
+        },
+        "points": 8061,
+        "detection_s": 1.07221785299771,
+        "segmentation_s": 0.17380950799997663,
+        "models": {
+          "grounding_dino": "IDEA-Research/grounding-dino-base",
+          "sam2": "facebook/sam2.1-hiera-large",
+          "weights_sha256": {
+            "dino": "5548f844c928c4b6f411fa8cbcc2bfa8dbbba437cb1d513975519f93c2a9ed21",
+            "sam2": "dc407dce21301fd94abb395c5099b4f2c455fdc8a8f261ac3d0ea6d4cd197230"
+          },
+          "config_sha256": "09b0dab339dc8b1b7a894bf6c240d54b915e5298d918e941c2a3c62ad8d313cb"
+        }
+      },
+      "measured": {
+        "world_from_extent": [
+          [
+            0.9767538014433996,
+            -0.21436420262223788,
+            0.0,
+            0.3549868939885979
+          ],
+          [
+            0.21436420262223788,
+            0.9767538014433996,
+            0.0,
+            -0.13573700611374695
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.12854783824295968
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "contact": [
+          0.3364688131321345,
+          -0.13980109435279328,
+          0.13254783824295968
+        ],
+        "diameter_m": 0.05709567648591936,
+        "length_m": 0.19697951163021238,
+        "axis_deg": 12.37822915332554,
+        "radial_p90_mm": 0.7026215954367756,
+        "envelope_m": [
+          0.2069795116302124,
+          0.05909567648591936,
+          0.05909567648591936
+        ]
+      },
+      "graspgenx": {
+        "count": 700,
+        "sources": {
+          "diff": 160,
+          "obb": 540
+        },
+        "inference_s": 0.9537215550008113,
+        "accepted": 8
+      },
+      "oreo": {
+        "detection": {
+          "category": "oreo",
+          "prompt": "blue oreo snack package",
+          "box": [
+            664.7236938476562,
+            352.9710388183594,
+            729.9519653320312,
+            446.9123840332031
+          ],
+          "score": 0.7902494668960571,
+          "view": "full",
+          "sam_iou": 0.9896618127822876,
+          "mask": "mask-000.png",
+          "pixels": 3521,
+          "size_m": [
+            0.09,
+            0.0374,
+            0.032
+          ]
+        },
+        "pose": [
+          [
+            -0.9884193932922438,
+            0.15158536700295644,
+            0.007000815266495082,
+            0.26706860946831895
+          ],
+          [
+            -0.15163704752922058,
+            -0.9884071946144104,
+            -0.007563895080238581,
+            -0.24191704392433167
+          ],
+          [
+            0.005773026876218123,
+            -0.008537900193028986,
+            0.999946912880231,
+            0.1159116122835866
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "size_m": [
+          0.09,
+          0.0374,
+          0.032
+        ],
+        "pose_s": 11.312396180001087,
+        "count": 100,
+        "checks": [
+          {
+            "index": 0,
+            "source": "diff",
+            "score": 0.9249586462974548,
+            "width_m": 0.06541348557345719,
+            "correction_m": 0.016108738217477672,
+            "rejected": "approach"
+          },
+          {
+            "index": 90,
+            "source": "obb",
+            "score": 0.9050611257553101,
+            "width_m": 0.05171856731206773,
+            "correction_m": 0.014186624082340423,
+            "rejected": null
+          },
+          {
+            "index": 1,
+            "source": "diff",
+            "score": 0.9012107253074646,
+            "width_m": 0.07934416614459326,
+            "correction_m": 0.016913140102051367,
+            "rejected": "opening"
+          },
+          {
+            "index": 2,
+            "source": "diff",
+            "score": 0.895339846611023,
+            "width_m": 0.04608696726151702,
+            "correction_m": 0.03813981954481253,
+            "rejected": "recenter"
+          },
+          {
+            "index": 70,
+            "source": "obb",
+            "score": 0.8867948055267334,
+            "width_m": 0.05171856731206773,
+            "correction_m": 0.014186624082340423,
+            "rejected": null
+          },
+          {
+            "index": 3,
+            "source": "diff",
+            "score": 0.8848296403884888,
+            "width_m": 0.04456691745351297,
+            "correction_m": 0.03728632049363129,
+            "rejected": "approach"
+          },
+          {
+            "index": 93,
+            "source": "obb",
+            "score": 0.8820854425430298,
+            "width_m": 0.0748134183296584,
+            "correction_m": 0.014186624082340423,
+            "rejected": "opening"
+          },
+          {
+            "index": 73,
+            "source": "obb",
+            "score": 0.8782334327697754,
+            "width_m": 0.0748134183296584,
+            "correction_m": 0.014186624082340423,
+            "rejected": "opening"
+          },
+          {
+            "index": 4,
+            "source": "diff",
+            "score": 0.8773185610771179,
+            "width_m": 0.051194205205378145,
+            "correction_m": 0.02806008368971057,
+            "rejected": "approach"
+          },
+          {
+            "index": 5,
+            "source": "diff",
+            "score": 0.8771719932556152,
+            "width_m": 0.062159988126792326,
+            "correction_m": 0.01659423965435219,
+            "rejected": "approach"
+          },
+          {
+            "index": 89,
+            "source": "obb",
+            "score": 0.8754492402076721,
+            "width_m": 0.05171856731206773,
+            "correction_m": 0.004319526053311264,
+            "rejected": null
+          },
+          {
+            "index": 92,
+            "source": "obb",
+            "score": 0.8735472559928894,
+            "width_m": 0.0748134183296584,
+            "correction_m": 0.004319526053311264,
+            "rejected": "opening"
+          },
+          {
+            "index": 79,
+            "source": "obb",
+            "score": 0.8716562390327454,
+            "width_m": 0.09748951763302191,
+            "correction_m": 0.014186624082340423,
+            "rejected": "opening"
+          },
+          {
+            "index": 69,
+            "source": "obb",
+            "score": 0.868708074092865,
+            "width_m": 0.05171856731206773,
+            "correction_m": 0.004319526053311264,
+            "rejected": null
+          },
+          {
+            "index": 6,
+            "source": "diff",
+            "score": 0.8573583960533142,
+            "width_m": 0.0390660349365428,
+            "correction_m": 0.02602296048891923,
+            "rejected": "approach"
+          },
+          {
+            "index": 72,
+            "source": "obb",
+            "score": 0.8513785600662231,
+            "width_m": 0.0748134183296584,
+            "correction_m": 0.004319526053311264,
+            "rejected": "opening"
+          },
+          {
+            "index": 80,
+            "source": "obb",
+            "score": 0.8493353724479675,
+            "width_m": 0.09748951763302191,
+            "correction_m": 0.024163234860268668,
+            "rejected": "opening"
+          },
+          {
+            "index": 76,
+            "source": "obb",
+            "score": 0.8442829251289368,
+            "width_m": 0.0905850137559818,
+            "correction_m": 0.014186624082340423,
+            "rejected": "opening"
+          },
+          {
+            "index": 7,
+            "source": "diff",
+            "score": 0.8380228877067566,
+            "width_m": 0.03993411802747446,
+            "correction_m": 0.018419732212127008,
+            "rejected": "approach"
+          },
+          {
+            "index": 8,
+            "source": "diff",
+            "score": 0.835915207862854,
+            "width_m": 0.04393553645939656,
+            "correction_m": 0.026012966764468275,
+            "rejected": "approach"
+          },
+          {
+            "index": 9,
+            "source": "diff",
+            "score": 0.8317843079566956,
+            "width_m": 0.08652228835598956,
+            "correction_m": 0.02240747211999472,
+            "rejected": "opening"
+          },
+          {
+            "index": 91,
+            "source": "obb",
+            "score": 0.8316401839256287,
+            "width_m": 0.05171856731206773,
+            "correction_m": 0.024163234860268668,
+            "rejected": null
+          },
+          {
+            "index": 10,
+            "source": "diff",
+            "score": 0.8292170166969299,
+            "width_m": 0.03943656149685473,
+            "correction_m": 0.013715221035779402,
+            "rejected": null
+          },
+          {
+            "index": 11,
+            "source": "diff",
+            "score": 0.8275235891342163,
+            "width_m": 0.038076579441425146,
+            "correction_m": 0.025781922100401693,
+            "rejected": "approach"
+          },
+          {
+            "index": 12,
+            "source": "diff",
+            "score": 0.8157532215118408,
+            "width_m": 0.039430317331676436,
+            "correction_m": 0.03236806685551583,
+            "rejected": "approach"
+          },
+          {
+            "index": 87,
+            "source": "obb",
+            "score": 0.8153208494186401,
+            "width_m": 0.05085580799877645,
+            "correction_m": 0.014186624082340423,
+            "rejected": null
+          },
+          {
+            "index": 13,
+            "source": "diff",
+            "score": 0.8153080344200134,
+            "width_m": 0.035557350293231815,
+            "correction_m": 0.04067621986738774,
+            "rejected": "approach"
+          },
+          {
+            "index": 14,
+            "source": "diff",
+            "score": 0.8127678632736206,
+            "width_m": 0.0644145089191035,
+            "correction_m": 0.021901679575166415,
+            "rejected": null
+          },
+          {
+            "index": 82,
+            "source": "obb",
+            "score": 0.8096364140510559,
+            "width_m": 0.09485106421074035,
+            "correction_m": 0.014186624082340423,
+            "rejected": "opening"
+          },
+          {
+            "index": 15,
+            "source": "diff",
+            "score": 0.8073278069496155,
+            "width_m": 0.043589018871456796,
+            "correction_m": 0.046768540554573294,
+            "rejected": "approach"
+          },
+          {
+            "index": 98,
+            "source": "obb",
+            "score": 0.8060464262962341,
+            "width_m": 0.09748951763302191,
+            "correction_m": 0.014186624082340423,
+            "rejected": "opening"
+          },
+          {
+            "index": 71,
+            "source": "obb",
+            "score": 0.8012052774429321,
+            "width_m": 0.05171856731206773,
+            "correction_m": 0.024163234860268668,
+            "rejected": null
+          },
+          {
+            "index": 59,
+            "source": "obb",
+            "score": 0.7962248921394348,
+            "width_m": 0.09485106421074035,
+            "correction_m": 0.014186624082340423,
+            "rejected": "opening"
+          },
+          {
+            "index": 16,
+            "source": "diff",
+            "score": 0.7960799932479858,
+            "width_m": 0.09797503459948068,
+            "correction_m": 0.015634559555345286,
+            "rejected": "approach"
+          },
+          {
+            "index": 17,
+            "source": "diff",
+            "score": 0.7938785552978516,
+            "width_m": 0.03593151289923018,
+            "correction_m": 0.01502224782019728,
+            "rejected": "approach"
+          },
+          {
+            "index": 18,
+            "source": "diff",
+            "score": 0.7936733961105347,
+            "width_m": 0.03752556820924574,
+            "correction_m": 0.030300826892874413,
+            "rejected": "approach"
+          },
+          {
+            "index": 83,
+            "source": "obb",
+            "score": 0.7935934662818909,
+            "width_m": 0.09485106421074035,
+            "correction_m": 0.024163234860268668,
+            "rejected": "opening"
+          },
+          {
+            "index": 19,
+            "source": "diff",
+            "score": 0.791236162185669,
+            "width_m": 0.04862716453342897,
+            "correction_m": 0.026927190965399233,
+            "rejected": "approach"
+          },
+          {
+            "index": 20,
+            "source": "diff",
+            "score": 0.7879698276519775,
+            "width_m": 0.06485006922293586,
+            "correction_m": 0.021566905756952255,
+            "rejected": "approach"
+          },
+          {
+            "index": 77,
+            "source": "obb",
+            "score": 0.7839758396148682,
+            "width_m": 0.0905850137559818,
+            "correction_m": 0.024163234860268668,
+            "rejected": "opening"
+          },
+          {
+            "index": 60,
+            "source": "obb",
+            "score": 0.7810695171356201,
+            "width_m": 0.09485106421074035,
+            "correction_m": 0.024163234860268668,
+            "rejected": "opening"
+          },
+          {
+            "index": 21,
+            "source": "diff",
+            "score": 0.7771817445755005,
+            "width_m": 0.03895299581502634,
+            "correction_m": 0.029943275641428548,
+            "rejected": "approach"
+          },
+          {
+            "index": 62,
+            "source": "obb",
+            "score": 0.7755444049835205,
+            "width_m": 0.09499080662813411,
+            "correction_m": 0.024163234860268668,
+            "rejected": "opening"
+          },
+          {
+            "index": 61,
+            "source": "obb",
+            "score": 0.7638040781021118,
+            "width_m": 0.09499080662813411,
+            "correction_m": 0.014186624082340423,
+            "rejected": "opening"
+          },
+          {
+            "index": 22,
+            "source": "diff",
+            "score": 0.7606233358383179,
+            "width_m": 0.03766550163728383,
+            "correction_m": 0.0256482160900969,
+            "rejected": "approach"
+          },
+          {
+            "index": 23,
+            "source": "diff",
+            "score": 0.757610559463501,
+            "width_m": 0.04170018965191651,
+            "correction_m": 0.05206898979013782,
+            "rejected": "approach"
+          },
+          {
+            "index": 75,
+            "source": "obb",
+            "score": 0.7552025318145752,
+            "width_m": 0.0905850137559818,
+            "correction_m": 0.004319526053311264,
+            "rejected": "opening"
+          },
+          {
+            "index": 96,
+            "source": "obb",
+            "score": 0.7537792325019836,
+            "width_m": 0.0905850137559818,
+            "correction_m": 0.014186624082340423,
+            "rejected": "opening"
+          },
+          {
+            "index": 86,
+            "source": "obb",
+            "score": 0.7516123056411743,
+            "width_m": 0.05085580799877645,
+            "correction_m": 0.004319526053311264,
+            "rejected": null
+          },
+          {
+            "index": 24,
+            "source": "diff",
+            "score": 0.7508909106254578,
+            "width_m": 0.04696465526043054,
+            "correction_m": 0.04138671839888079,
+            "rejected": "recenter"
+          },
+          {
+            "index": 88,
+            "source": "obb",
+            "score": 0.7497199177742004,
+            "width_m": 0.05085580799877645,
+            "correction_m": 0.024163234860268668,
+            "rejected": null
+          },
+          {
+            "index": 25,
+            "source": "diff",
+            "score": 0.748651385307312,
+            "width_m": 0.0823554176609202,
+            "correction_m": 0.039602043561194754,
+            "rejected": "approach"
+          },
+          {
+            "index": 74,
+            "source": "obb",
+            "score": 0.7484797239303589,
+            "width_m": 0.0748134183296584,
+            "correction_m": 0.024163234860268668,
+            "rejected": "opening"
+          },
+          {
+            "index": 97,
+            "source": "obb",
+            "score": 0.7480799555778503,
+            "width_m": 0.09748951763302191,
+            "correction_m": 0.004319526053311264,
+            "rejected": "opening"
+          },
+          {
+            "index": 78,
+            "source": "obb",
+            "score": 0.7450558543205261,
+            "width_m": 0.09748951763302191,
+            "correction_m": 0.004319526053311264,
+            "rejected": "opening"
+          },
+          {
+            "index": 26,
+            "source": "diff",
+            "score": 0.7398281693458557,
+            "width_m": 0.03319665985698605,
+            "correction_m": 0.05038487526814255,
+            "rejected": "approach"
+          },
+          {
+            "index": 67,
+            "source": "obb",
+            "score": 0.7380641102790833,
+            "width_m": 0.05085580799877644,
+            "correction_m": 0.014186624082340423,
+            "rejected": null
+          },
+          {
+            "index": 27,
+            "source": "diff",
+            "score": 0.7331705689430237,
+            "width_m": 0.04077594512484493,
+            "correction_m": 0.03922278649797896,
+            "rejected": "approach"
+          },
+          {
+            "index": 28,
+            "source": "diff",
+            "score": 0.7325092554092407,
+            "width_m": 0.04628676597705916,
+            "correction_m": 0.04557245944433179,
+            "rejected": "approach"
+          },
+          {
+            "index": 29,
+            "source": "diff",
+            "score": 0.7293873429298401,
+            "width_m": 0.054567395711720576,
+            "correction_m": 0.02420354937005601,
+            "rejected": null
+          },
+          {
+            "index": 30,
+            "source": "diff",
+            "score": 0.7277582287788391,
+            "width_m": 0.07281659144671188,
+            "correction_m": 0.02074031758556815,
+            "rejected": "opening"
+          },
+          {
+            "index": 66,
+            "source": "obb",
+            "score": 0.7275766134262085,
+            "width_m": 0.05085580799877644,
+            "correction_m": 0.004319526053311264,
+            "rejected": null
+          },
+          {
+            "index": 31,
+            "source": "diff",
+            "score": 0.7248427271842957,
+            "width_m": 0.033477472011144524,
+            "correction_m": 0.026447724655311276,
+            "rejected": "approach"
+          },
+          {
+            "index": 32,
+            "source": "diff",
+            "score": 0.7233687043190002,
+            "width_m": 0.03538048723791922,
+            "correction_m": 0.0384825971555701,
+            "rejected": "approach"
+          },
+          {
+            "index": 33,
+            "source": "diff",
+            "score": 0.7219386696815491,
+            "width_m": 0.05911287159140203,
+            "correction_m": 0.030633955025032272,
+            "rejected": null
+          },
+          {
+            "index": 34,
+            "source": "diff",
+            "score": 0.7195815443992615,
+            "width_m": 0.035058598268679214,
+            "correction_m": 0.03201584029978484,
+            "rejected": "approach"
+          },
+          {
+            "index": 85,
+            "source": "obb",
+            "score": 0.7139871716499329,
+            "width_m": 0.09499080662813411,
+            "correction_m": 0.024163234860268668,
+            "rejected": "opening"
+          },
+          {
+            "index": 94,
+            "source": "obb",
+            "score": 0.7123677730560303,
+            "width_m": 0.0748134183296584,
+            "correction_m": 0.024163234860268668,
+            "rejected": "opening"
+          },
+          {
+            "index": 35,
+            "source": "diff",
+            "score": 0.7118192315101624,
+            "width_m": 0.039614904809128645,
+            "correction_m": 0.04326487148992086,
+            "rejected": "approach"
+          },
+          {
+            "index": 36,
+            "source": "diff",
+            "score": 0.7110390067100525,
+            "width_m": 0.04072830306386091,
+            "correction_m": 0.015719862476917108,
+            "rejected": "approach"
+          },
+          {
+            "index": 81,
+            "source": "obb",
+            "score": 0.708227276802063,
+            "width_m": 0.09485106421074035,
+            "correction_m": 0.004319526053311264,
+            "rejected": "opening"
+          },
+          {
+            "index": 99,
+            "source": "obb",
+            "score": 0.7071776986122131,
+            "width_m": 0.09748951763302191,
+            "correction_m": 0.024163234860268668,
+            "rejected": "opening"
+          },
+          {
+            "index": 37,
+            "source": "diff",
+            "score": 0.7062680125236511,
+            "width_m": 0.03574426675733136,
+            "correction_m": 0.022636293529437468,
+            "rejected": "approach"
+          },
+          {
+            "index": 38,
+            "source": "diff",
+            "score": 0.7059493064880371,
+            "width_m": 0.05774882218724529,
+            "correction_m": 0.029779488956157646,
+            "rejected": "approach"
+          },
+          {
+            "index": 84,
+            "source": "obb",
+            "score": 0.704889714717865,
+            "width_m": 0.09499080662813411,
+            "correction_m": 0.014186624082340423,
+            "rejected": "opening"
+          },
+          {
+            "index": 39,
+            "source": "diff",
+            "score": 0.7029212713241577,
+            "width_m": 0.04414375810498103,
+            "correction_m": 0.0630769847100864,
+            "rejected": "approach"
+          },
+          {
+            "index": 40,
+            "source": "diff",
+            "score": 0.7005627155303955,
+            "width_m": 0.038267703104701754,
+            "correction_m": 0.0297213434998893,
+            "rejected": "approach"
+          },
+          {
+            "index": 41,
+            "source": "diff",
+            "score": 0.6997516751289368,
+            "width_m": 0.04286981811652987,
+            "correction_m": 0.02530621969520867,
+            "rejected": "approach"
+          },
+          {
+            "index": 42,
+            "source": "diff",
+            "score": 0.6884241104125977,
+            "width_m": 0.033645035279021025,
+            "correction_m": 0.017798755430835183,
+            "rejected": "approach"
+          },
+          {
+            "index": 43,
+            "source": "diff",
+            "score": 0.6882553696632385,
+            "width_m": 0.05671218420338393,
+            "correction_m": 0.03315859878806511,
+            "rejected": "approach"
+          },
+          {
+            "index": 68,
+            "source": "obb",
+            "score": 0.6871806383132935,
+            "width_m": 0.05085580799877644,
+            "correction_m": 0.024163234860268668,
+            "rejected": null
+          },
+          {
+            "index": 44,
+            "source": "diff",
+            "score": 0.6860671639442444,
+            "width_m": 0.03524487353517264,
+            "correction_m": 0.02650584528333561,
+            "rejected": "approach"
+          },
+          {
+            "index": 45,
+            "source": "diff",
+            "score": 0.6836121678352356,
+            "width_m": 0.034089416770033173,
+            "correction_m": 0.05642977393713181,
+            "rejected": "approach"
+          },
+          {
+            "index": 58,
+            "source": "obb",
+            "score": 0.6820712089538574,
+            "width_m": 0.09485106421074035,
+            "correction_m": 0.004319526053311264,
+            "rejected": "opening"
+          },
+          {
+            "index": 95,
+            "source": "obb",
+            "score": 0.6797143816947937,
+            "width_m": 0.0905850137559818,
+            "correction_m": 0.004319526053311264,
+            "rejected": "opening"
+          },
+          {
+            "index": 46,
+            "source": "diff",
+            "score": 0.6792150735855103,
+            "width_m": 0.05472862472246357,
+            "correction_m": 0.0412567213896973,
+            "rejected": "approach"
+          },
+          {
+            "index": 47,
+            "source": "diff",
+            "score": 0.6768962144851685,
+            "width_m": 0.038422936105018006,
+            "correction_m": 0.01609509267484458,
+            "rejected": "approach"
+          },
+          {
+            "index": 48,
+            "source": "diff",
+            "score": 0.6751724481582642,
+            "width_m": 0.03571407794276302,
+            "correction_m": 0.022837304081838164,
+            "rejected": "approach"
+          },
+          {
+            "index": 49,
+            "source": "diff",
+            "score": 0.6725512742996216,
+            "width_m": 0.04355290318821361,
+            "correction_m": 0.021058414045100674,
+            "rejected": "approach"
+          },
+          {
+            "index": 64,
+            "source": "obb",
+            "score": 0.6706497669219971,
+            "width_m": 0.07403506891841496,
+            "correction_m": 0.004319526053311264,
+            "rejected": "opening"
+          },
+          {
+            "index": 50,
+            "source": "diff",
+            "score": 0.6610628962516785,
+            "width_m": 0.033910641471107277,
+            "correction_m": 0.0395930335661918,
+            "rejected": "approach"
+          },
+          {
+            "index": 65,
+            "source": "obb",
+            "score": 0.6597411036491394,
+            "width_m": 0.07403506891841496,
+            "correction_m": 0.014186624082340423,
+            "rejected": "opening"
+          },
+          {
+            "index": 51,
+            "source": "diff",
+            "score": 0.6557344794273376,
+            "width_m": 0.042146178105633966,
+            "correction_m": 0.04126315519564583,
+            "rejected": "approach"
+          },
+          {
+            "index": 52,
+            "source": "diff",
+            "score": 0.6543851494789124,
+            "width_m": 0.04722219456989146,
+            "correction_m": 0.01348349542296133,
+            "rejected": "approach"
+          },
+          {
+            "index": 53,
+            "source": "diff",
+            "score": 0.6530539989471436,
+            "width_m": 0.03570700763671622,
+            "correction_m": 0.034821279647285035,
+            "rejected": "approach"
+          },
+          {
+            "index": 54,
+            "source": "diff",
+            "score": 0.6500680446624756,
+            "width_m": 0.07934141048544552,
+            "correction_m": 0.02042938356989711,
+            "rejected": "approach"
+          },
+          {
+            "index": 55,
+            "source": "diff",
+            "score": 0.6453249454498291,
+            "width_m": 0.04001078148314775,
+            "correction_m": 0.06000997719997639,
+            "rejected": "approach"
+          },
+          {
+            "index": 56,
+            "source": "diff",
+            "score": 0.6429165601730347,
+            "width_m": 0.050137972735874406,
+            "correction_m": 0.04096760204545787,
+            "rejected": "approach"
+          },
+          {
+            "index": 57,
+            "source": "diff",
+            "score": 0.6396026611328125,
+            "width_m": 0.07689710707898617,
+            "correction_m": 0.03664776789554309,
+            "rejected": "approach"
+          },
+          {
+            "index": 63,
+            "source": "obb",
+            "score": 0.6357569098472595,
+            "width_m": 0.08996725759623084,
+            "correction_m": 0.014186624082340423,
+            "rejected": "opening"
+          }
+        ],
+        "ik_errors": [],
+        "selected": {
+          "index": 90,
+          "source": "obb",
+          "score": 0.9050611257553101,
+          "width_m": 0.05171856731206773,
+          "correction_m": 0.014186624082340423,
+          "rejected": null,
+          "tcp": [
+            [
+              0.0,
+              -0.30901700258255005,
+              0.9510565400123596,
+              0.26706860946831895
+            ],
+            [
+              0.0,
+              0.9510565400123596,
+              0.30901700258255005,
+              -0.24191704392433167
+            ],
+            [
+              -1.0,
+              -0.0,
+              -0.0,
+              0.1259116122835866
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "drop_tcp": [
+            [
+              0.005773080732002326,
+              -0.16122293235381496,
+              0.9869011443639716,
+              0.24994226919267992
+            ],
+            [
+              -0.008537884084936588,
+              0.9868737691121261,
+              0.16126846238772657,
+              -0.48491462115915057
+            ],
+            [
+              -0.9999468605463472,
+              -0.009357070805277461,
+              0.004320742170191051,
+              0.13799946860546347
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "target": [
+            [
+              -1.0,
+              0.0,
+              0.0,
+              0.25
+            ],
+            [
+              -0.0,
+              -1.0,
+              0.0,
+              -0.485
+            ],
+            [
+              -0.0,
+              0.0,
+              1.0,
+              0.128
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "symmetry": -1,
+          "min_joint_margin_rad": 0.06918589527289476
+        },
+        "planning": {
+          "elapsed_s": 20.304753699994762,
+          "native_calls": 24,
+          "mesh_samples": 159,
+          "valid": false
+        }
+      },
+      "ik_failures": [],
+      "selected": {
+        "index": 316,
+        "source": "obb",
+        "score": 0.9260331392288208,
+        "width_m": 0.06492982873806666,
+        "correction_m": 0.019908005083210334,
+        "rejected": null,
+        "symmetry": 1,
+        "ik_seed": "elbow_circle",
+        "elbow": "lower",
+        "tcp": [
+          [
+            0.0,
+            -0.24192190170288086,
+            0.9702957272529602,
+            0.3364688131321345
+          ],
+          [
+            0.0,
+            0.9702957272529602,
+            0.24192190170288086,
+            -0.13980109435279328
+          ],
+          [
+            -1.0,
+            0.0,
+            0.0,
+            0.13254783824295968
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "min_joint_margin_rad": 0.07630637108431637,
+        "drop_tcp": [
+          [
+            0.0,
+            -0.02830146726036008,
+            0.9995994356740102,
+            0.3110411990932636
+          ],
+          [
+            0.0,
+            0.9995994356740106,
+            0.02830146726036015,
+            -0.365
+          ],
+          [
+            -1.0,
+            0.0,
+            0.0,
+            0.1535478382429597
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "target": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.33
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -0.365
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.1495478382429597
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "planning": {
+        "elapsed_s": 33.01587679999648,
+        "native_calls": 76,
+        "mesh_samples": 5585,
+        "valid": true
+      },
+      "error": "Native cuMotion failed: Status.INVALID_TARGET_CSPACE_POSITION"
+    },
+    {
+      "folder": "mixed-03",
+      "status": "passed",
+      "seed": 734,
+      "capture_only": false,
+      "object_mesh": false,
+      "foundationpose": "Oreo only",
+      "physical_attachment": false,
+      "depth_source": "simulated D435i aligned depth",
+      "phases": [
+        {
+          "phase": "pick_approach",
+          "start_s": 0.0,
+          "duration_s": 2.5
+        },
+        {
+          "phase": "pick_descend",
+          "start_s": 2.833333333333333,
+          "duration_s": 2.5
+        },
+        {
+          "phase": "pick_close",
+          "start_s": 5.666666666666666,
+          "duration_s": 1.5
+        },
+        {
+          "phase": "pick_lift",
+          "start_s": 7.499999999999999,
+          "duration_s": 2.5
+        },
+        {
+          "phase": "sort_transfer",
+          "start_s": 10.333333333333334,
+          "duration_s": 2.5
+        },
+        {
+          "phase": "sort_lower",
+          "start_s": 13.166666666666668,
+          "duration_s": 2.5
+        },
+        {
+          "phase": "sort_release",
+          "start_s": 16.0,
+          "duration_s": 1.5
+        },
+        {
+          "phase": "sort_retreat",
+          "start_s": 17.833333333333336,
+          "duration_s": 2.5
+        },
+        {
+          "phase": "park",
+          "start_s": 20.666666666666668,
+          "duration_s": 3.0
+        },
+        {
+          "phase": "oreo_pick_approach",
+          "start_s": 24.0,
+          "duration_s": 2.5
+        },
+        {
+          "phase": "oreo_pick_descend",
+          "start_s": 26.833333333333336,
+          "duration_s": 2.5
+        },
+        {
+          "phase": "oreo_pick_close",
+          "start_s": 29.666666666666668,
+          "duration_s": 1.5
+        },
+        {
+          "phase": "oreo_pick_lift",
+          "start_s": 31.500000000000004,
+          "duration_s": 2.5
+        },
+        {
+          "phase": "oreo_sort_transfer",
+          "start_s": 34.33333333333333,
+          "duration_s": 2.5
+        },
+        {
+          "phase": "oreo_sort_lower",
+          "start_s": 37.166666666666664,
+          "duration_s": 2.5
+        },
+        {
+          "phase": "oreo_sort_release",
+          "start_s": 40.0,
+          "duration_s": 1.5
+        },
+        {
+          "phase": "oreo_sort_retreat",
+          "start_s": 41.83333333333333,
+          "duration_s": 2.5
+        },
+        {
+          "phase": "oreo_park",
+          "start_s": 44.666666666666664,
+          "duration_s": 3.75
+        }
+      ],
+      "stage": "complete",
+      "elapsed_s": 201.78100000000268,
+      "mixed": true,
+      "fixture_for_evaluation": {
+        "x_m": 0.35581721317395515,
+        "y_m": -0.13532487432834153,
+        "yaw_deg": 12.372999167282629,
+        "diameter_m": 0.058,
+        "length_m": 0.2,
+        "mass_kg": 0.16,
+        "random_yaw": true
+      },
+      "basket": [
+        {
+          "name": "bin_base",
+          "position": [
+            0.33,
+            -0.4335,
+            0.104
+          ],
+          "size": [
+            0.292,
+            0.2730000000000001,
+            0.008
+          ],
+          "static": true
+        },
+        {
+          "name": "bin_front",
+          "position": [
+            0.33,
+            -0.5660000000000001,
+            0.117
+          ],
+          "size": [
+            0.292,
+            0.008,
+            0.018
+          ],
+          "static": true
+        },
+        {
+          "name": "bin_back",
+          "position": [
+            0.33,
+            -0.301,
+            0.117
+          ],
+          "size": [
+            0.292,
+            0.008,
+            0.018
+          ],
+          "static": true
+        },
+        {
+          "name": "bin_left",
+          "position": [
+            0.18800000000000003,
+            -0.4335,
+            0.117
+          ],
+          "size": [
+            0.008,
+            0.25700000000000006,
+            0.018
+          ],
+          "static": true
+        },
+        {
+          "name": "bin_right",
+          "position": [
+            0.472,
+            -0.4335,
+            0.117
+          ],
+          "size": [
+            0.008,
+            0.25700000000000006,
+            0.018
+          ],
+          "static": true
+        }
+      ],
+      "vision": {
+        "detection": {
+          "category": "bottle",
+          "prompt": "water bottle with a handle",
+          "box": [
+            552.4146728515625,
+            236.73580932617188,
+            650.5435180664062,
+            416.617919921875
+          ],
+          "score": 0.7387927174568176,
+          "view": "full",
+          "sam_iou": 0.9817173480987549,
+          "mask": "mask-001.png",
+          "pixels": 8171,
+          "size_m": null
+        },
+        "points": 8061,
+        "detection_s": 1.2541485780020594,
+        "segmentation_s": 0.19682403099432122,
+        "models": {
+          "grounding_dino": "IDEA-Research/grounding-dino-base",
+          "sam2": "facebook/sam2.1-hiera-large",
+          "weights_sha256": {
+            "dino": "5548f844c928c4b6f411fa8cbcc2bfa8dbbba437cb1d513975519f93c2a9ed21",
+            "sam2": "dc407dce21301fd94abb395c5099b4f2c455fdc8a8f261ac3d0ea6d4cd197230"
+          },
+          "config_sha256": "09b0dab339dc8b1b7a894bf6c240d54b915e5298d918e941c2a3c62ad8d313cb"
+        }
+      },
+      "measured": {
+        "world_from_extent": [
+          [
+            0.9767538014433996,
+            -0.21436420262223788,
+            0.0,
+            0.3549868939885979
+          ],
+          [
+            0.21436420262223788,
+            0.9767538014433996,
+            0.0,
+            -0.13573700611374695
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.12854783824295968
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "contact": [
+          0.3364688131321345,
+          -0.13980109435279328,
+          0.13254783824295968
+        ],
+        "diameter_m": 0.05709567648591936,
+        "length_m": 0.19697951163021238,
+        "axis_deg": 12.37822915332554,
+        "radial_p90_mm": 0.7026215954367756,
+        "envelope_m": [
+          0.2069795116302124,
+          0.05909567648591936,
+          0.05909567648591936
+        ]
+      },
+      "graspgenx": {
+        "count": 700,
+        "sources": {
+          "diff": 160,
+          "obb": 540
+        },
+        "inference_s": 2.07977606899658,
+        "accepted": 8
+      },
+      "oreo": {
+        "detection": {
+          "category": "oreo",
+          "prompt": "blue oreo snack package",
+          "box": [
+            664.6490478515625,
+            352.9233703613281,
+            729.9767456054688,
+            446.9228515625
+          ],
+          "score": 0.7894083261489868,
+          "view": "full",
+          "sam_iou": 0.98972487449646,
+          "mask": "mask-000.png",
+          "pixels": 3521,
+          "size_m": [
+            0.09,
+            0.0374,
+            0.032
+          ]
+        },
+        "pose": [
+          [
+            -0.9881238582619744,
+            0.15352438173075378,
+            0.0064351899025121275,
+            0.26703625601751346
+          ],
+          [
+            -0.15357473492622375,
+            -0.9881026148796082,
+            -0.008239397779107094,
+            -0.24194574356079102
+          ],
+          [
+            0.0050936897464632725,
+            -0.00912973917693725,
+            0.999945444369935,
+            0.11590512377040407
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "size_m": [
+          0.09,
+          0.0374,
+          0.032
+        ],
+        "pose_s": 10.45735935799894,
+        "count": 100,
+        "checks": [
+          {
+            "index": 0,
+            "source": "diff",
+            "score": 0.9266904592514038,
+            "width_m": 0.0647407714396743,
+            "correction_m": 0.016068468516373505,
+            "rejected": "approach"
+          },
+          {
+            "index": 90,
+            "source": "obb",
+            "score": 0.908921480178833,
+            "width_m": 0.051571032312463926,
+            "correction_m": 0.014194363429672332,
+            "rejected": null
+          },
+          {
+            "index": 1,
+            "source": "diff",
+            "score": 0.9027503132820129,
+            "width_m": 0.07924194597210146,
+            "correction_m": 0.016926224248081177,
+            "rejected": "opening"
+          },
+          {
+            "index": 2,
+            "source": "diff",
+            "score": 0.8977639675140381,
+            "width_m": 0.0459030012962478,
+            "correction_m": 0.03823758584775135,
+            "rejected": "recenter"
+          },
+          {
+            "index": 70,
+            "source": "obb",
+            "score": 0.8924897313117981,
+            "width_m": 0.051571032312463926,
+            "correction_m": 0.014194363429672332,
+            "rejected": null
+          },
+          {
+            "index": 3,
+            "source": "diff",
+            "score": 0.8842093348503113,
+            "width_m": 0.04474562247018271,
+            "correction_m": 0.03734461120812842,
+            "rejected": "approach"
+          },
+          {
+            "index": 93,
+            "source": "obb",
+            "score": 0.8834971785545349,
+            "width_m": 0.07469695715099015,
+            "correction_m": 0.014194363429672332,
+            "rejected": "opening"
+          },
+          {
+            "index": 73,
+            "source": "obb",
+            "score": 0.8818943500518799,
+            "width_m": 0.07469695715099015,
+            "correction_m": 0.014194363429672332,
+            "rejected": "opening"
+          },
+          {
+            "index": 89,
+            "source": "obb",
+            "score": 0.8813828229904175,
+            "width_m": 0.051571032312463926,
+            "correction_m": 0.004329986322287898,
+            "rejected": null
+          },
+          {
+            "index": 92,
+            "source": "obb",
+            "score": 0.8795967698097229,
+            "width_m": 0.07469695715099015,
+            "correction_m": 0.004329986322287898,
+            "rejected": "opening"
+          },
+          {
+            "index": 4,
+            "source": "diff",
+            "score": 0.8772412538528442,
+            "width_m": 0.051277890855331715,
+            "correction_m": 0.028137786692354352,
+            "rejected": "approach"
+          },
+          {
+            "index": 5,
+            "source": "diff",
+            "score": 0.8768186569213867,
+            "width_m": 0.062266362127626776,
+            "correction_m": 0.0166006965932314,
+            "rejected": "approach"
+          },
+          {
+            "index": 79,
+            "source": "obb",
+            "score": 0.8724136352539062,
+            "width_m": 0.09746524655088132,
+            "correction_m": 0.014194363429672332,
+            "rejected": "opening"
+          },
+          {
+            "index": 69,
+            "source": "obb",
+            "score": 0.8718923330307007,
+            "width_m": 0.051571032312463926,
+            "correction_m": 0.004329986322287898,
+            "rejected": null
+          },
+          {
+            "index": 6,
+            "source": "diff",
+            "score": 0.8624863028526306,
+            "width_m": 0.038847845018551964,
+            "correction_m": 0.026119248388130543,
+            "rejected": "approach"
+          },
+          {
+            "index": 72,
+            "source": "obb",
+            "score": 0.8568207025527954,
+            "width_m": 0.07469695715099015,
+            "correction_m": 0.004329986322287898,
+            "rejected": "opening"
+          },
+          {
+            "index": 80,
+            "source": "obb",
+            "score": 0.8513926863670349,
+            "width_m": 0.09746524655088132,
+            "correction_m": 0.02417048162486732,
+            "rejected": "opening"
+          },
+          {
+            "index": 76,
+            "source": "obb",
+            "score": 0.8481774926185608,
+            "width_m": 0.09051102643077871,
+            "correction_m": 0.014194363429672332,
+            "rejected": "opening"
+          },
+          {
+            "index": 7,
+            "source": "diff",
+            "score": 0.8419510126113892,
+            "width_m": 0.04009381782167034,
+            "correction_m": 0.018471860585348197,
+            "rejected": "approach"
+          },
+          {
+            "index": 8,
+            "source": "diff",
+            "score": 0.8388276696205139,
+            "width_m": 0.04379711882858095,
+            "correction_m": 0.026006031455516745,
+            "rejected": "approach"
+          },
+          {
+            "index": 9,
+            "source": "diff",
+            "score": 0.8370981216430664,
+            "width_m": 0.08638868491796656,
+            "correction_m": 0.022423678143403236,
+            "rejected": "opening"
+          },
+          {
+            "index": 10,
+            "source": "diff",
+            "score": 0.8355340957641602,
+            "width_m": 0.039236153963032885,
+            "correction_m": 0.013723787464048936,
+            "rejected": null
+          },
+          {
+            "index": 91,
+            "source": "obb",
+            "score": 0.8341508507728577,
+            "width_m": 0.051571032312463926,
+            "correction_m": 0.02417048162486732,
+            "rejected": null
+          },
+          {
+            "index": 11,
+            "source": "diff",
+            "score": 0.8317987322807312,
+            "width_m": 0.03818037107042,
+            "correction_m": 0.025772423553283266,
+            "rejected": "approach"
+          },
+          {
+            "index": 87,
+            "source": "obb",
+            "score": 0.8238222002983093,
+            "width_m": 0.051040424668788935,
+            "correction_m": 0.014194363429672332,
+            "rejected": null
+          },
+          {
+            "index": 12,
+            "source": "diff",
+            "score": 0.8236588835716248,
+            "width_m": 0.039632486569157264,
+            "correction_m": 0.032353183722470806,
+            "rejected": "approach"
+          },
+          {
+            "index": 13,
+            "source": "diff",
+            "score": 0.8202458024024963,
+            "width_m": 0.0354554736374948,
+            "correction_m": 0.04067667095643829,
+            "rejected": "approach"
+          },
+          {
+            "index": 14,
+            "source": "diff",
+            "score": 0.8152621984481812,
+            "width_m": 0.06426070898653177,
+            "correction_m": 0.021881521633448513,
+            "rejected": null
+          },
+          {
+            "index": 82,
+            "source": "obb",
+            "score": 0.809646487236023,
+            "width_m": 0.09487888519718828,
+            "correction_m": 0.014194363429672332,
+            "rejected": "opening"
+          },
+          {
+            "index": 98,
+            "source": "obb",
+            "score": 0.8082873225212097,
+            "width_m": 0.09746524655088132,
+            "correction_m": 0.014194363429672332,
+            "rejected": "opening"
+          },
+          {
+            "index": 15,
+            "source": "diff",
+            "score": 0.8080364465713501,
+            "width_m": 0.043546097404223646,
+            "correction_m": 0.04679341004836926,
+            "rejected": "approach"
+          },
+          {
+            "index": 71,
+            "source": "obb",
+            "score": 0.8020532727241516,
+            "width_m": 0.051571032312463926,
+            "correction_m": 0.02417048162486732,
+            "rejected": null
+          },
+          {
+            "index": 16,
+            "source": "diff",
+            "score": 0.7968367338180542,
+            "width_m": 0.035882507931425285,
+            "correction_m": 0.015074144549703855,
+            "rejected": "approach"
+          },
+          {
+            "index": 59,
+            "source": "obb",
+            "score": 0.7949894666671753,
+            "width_m": 0.09487888519718826,
+            "correction_m": 0.014194363429672332,
+            "rejected": "opening"
+          },
+          {
+            "index": 17,
+            "source": "diff",
+            "score": 0.7943347096443176,
+            "width_m": 0.048609419725280795,
+            "correction_m": 0.026970007470417803,
+            "rejected": "approach"
+          },
+          {
+            "index": 18,
+            "source": "diff",
+            "score": 0.793048620223999,
+            "width_m": 0.09748745481853868,
+            "correction_m": 0.015531143125352979,
+            "rejected": "approach"
+          },
+          {
+            "index": 83,
+            "source": "obb",
+            "score": 0.7921352982521057,
+            "width_m": 0.09487888519718828,
+            "correction_m": 0.02417048162486732,
+            "rejected": "opening"
+          },
+          {
+            "index": 19,
+            "source": "diff",
+            "score": 0.7910200357437134,
+            "width_m": 0.037706180536492426,
+            "correction_m": 0.030281700797362608,
+            "rejected": "approach"
+          },
+          {
+            "index": 77,
+            "source": "obb",
+            "score": 0.7879777550697327,
+            "width_m": 0.09051102643077871,
+            "correction_m": 0.02417048162486732,
+            "rejected": "opening"
+          },
+          {
+            "index": 20,
+            "source": "diff",
+            "score": 0.78238844871521,
+            "width_m": 0.06478418871657281,
+            "correction_m": 0.021612691557072225,
+            "rejected": "approach"
+          },
+          {
+            "index": 21,
+            "source": "diff",
+            "score": 0.7802721858024597,
+            "width_m": 0.03874315898322567,
+            "correction_m": 0.0299926442186362,
+            "rejected": "approach"
+          },
+          {
+            "index": 60,
+            "source": "obb",
+            "score": 0.7776492238044739,
+            "width_m": 0.09487888519718826,
+            "correction_m": 0.02417048162486732,
+            "rejected": "opening"
+          },
+          {
+            "index": 62,
+            "source": "obb",
+            "score": 0.7740103602409363,
+            "width_m": 0.09492301654748134,
+            "correction_m": 0.02417048162486732,
+            "rejected": "opening"
+          },
+          {
+            "index": 61,
+            "source": "obb",
+            "score": 0.77068030834198,
+            "width_m": 0.09492301654748134,
+            "correction_m": 0.014194363429672332,
+            "rejected": "opening"
+          },
+          {
+            "index": 86,
+            "source": "obb",
+            "score": 0.7642287015914917,
+            "width_m": 0.051040424668788935,
+            "correction_m": 0.004329986322287898,
+            "rejected": null
+          },
+          {
+            "index": 75,
+            "source": "obb",
+            "score": 0.7608662247657776,
+            "width_m": 0.09051102643077871,
+            "correction_m": 0.004329986322287898,
+            "rejected": "opening"
+          },
+          {
+            "index": 22,
+            "source": "diff",
+            "score": 0.7605757713317871,
+            "width_m": 0.03747893243320547,
+            "correction_m": 0.025577203816045186,
+            "rejected": "approach"
+          },
+          {
+            "index": 23,
+            "source": "diff",
+            "score": 0.7588291168212891,
+            "width_m": 0.04148791813538158,
+            "correction_m": 0.05208939589999089,
+            "rejected": "approach"
+          },
+          {
+            "index": 96,
+            "source": "obb",
+            "score": 0.7580026984214783,
+            "width_m": 0.09051102643077871,
+            "correction_m": 0.014194363429672332,
+            "rejected": "opening"
+          },
+          {
+            "index": 88,
+            "source": "obb",
+            "score": 0.7576088905334473,
+            "width_m": 0.051040424668788935,
+            "correction_m": 0.02417048162486732,
+            "rejected": null
+          },
+          {
+            "index": 24,
+            "source": "diff",
+            "score": 0.7563732862472534,
+            "width_m": 0.04710567338333206,
+            "correction_m": 0.04136768777462304,
+            "rejected": "recenter"
+          },
+          {
+            "index": 25,
+            "source": "diff",
+            "score": 0.7547996044158936,
+            "width_m": 0.08215494118989468,
+            "correction_m": 0.03955237305794258,
+            "rejected": "approach"
+          },
+          {
+            "index": 97,
+            "source": "obb",
+            "score": 0.7544940114021301,
+            "width_m": 0.09746524655088132,
+            "correction_m": 0.004329986322287898,
+            "rejected": "opening"
+          },
+          {
+            "index": 26,
+            "source": "diff",
+            "score": 0.7512281537055969,
+            "width_m": 0.03335218282339978,
+            "correction_m": 0.05038587438060914,
+            "rejected": "approach"
+          },
+          {
+            "index": 78,
+            "source": "obb",
+            "score": 0.748731791973114,
+            "width_m": 0.09746524655088132,
+            "correction_m": 0.004329986322287898,
+            "rejected": "opening"
+          },
+          {
+            "index": 74,
+            "source": "obb",
+            "score": 0.7475183606147766,
+            "width_m": 0.07469695715099015,
+            "correction_m": 0.02417048162486732,
+            "rejected": "opening"
+          },
+          {
+            "index": 67,
+            "source": "obb",
+            "score": 0.7431286573410034,
+            "width_m": 0.05104042466878892,
+            "correction_m": 0.014194363429672332,
+            "rejected": null
+          },
+          {
+            "index": 27,
+            "source": "diff",
+            "score": 0.7383054494857788,
+            "width_m": 0.0352748369999147,
+            "correction_m": 0.03855274992125466,
+            "rejected": "approach"
+          },
+          {
+            "index": 28,
+            "source": "diff",
+            "score": 0.7368453145027161,
+            "width_m": 0.05474383790167199,
+            "correction_m": 0.02416274467124584,
+            "rejected": null
+          },
+          {
+            "index": 29,
+            "source": "diff",
+            "score": 0.7361090779304504,
+            "width_m": 0.04645536946985746,
+            "correction_m": 0.04555068454510625,
+            "rejected": "approach"
+          },
+          {
+            "index": 30,
+            "source": "diff",
+            "score": 0.7357513308525085,
+            "width_m": 0.07284630311066269,
+            "correction_m": 0.020794456621875065,
+            "rejected": "opening"
+          },
+          {
+            "index": 31,
+            "source": "diff",
+            "score": 0.7305053472518921,
+            "width_m": 0.04056971257854646,
+            "correction_m": 0.03926803367111545,
+            "rejected": "approach"
+          },
+          {
+            "index": 66,
+            "source": "obb",
+            "score": 0.7304968237876892,
+            "width_m": 0.05104042466878892,
+            "correction_m": 0.004329986322287898,
+            "rejected": null
+          },
+          {
+            "index": 32,
+            "source": "diff",
+            "score": 0.7264926433563232,
+            "width_m": 0.03355652667848131,
+            "correction_m": 0.02661699268245038,
+            "rejected": "approach"
+          },
+          {
+            "index": 33,
+            "source": "diff",
+            "score": 0.7236679792404175,
+            "width_m": 0.05888636985692958,
+            "correction_m": 0.030605554495041674,
+            "rejected": null
+          },
+          {
+            "index": 34,
+            "source": "diff",
+            "score": 0.7215232253074646,
+            "width_m": 0.03498703884070142,
+            "correction_m": 0.031958927521393884,
+            "rejected": "approach"
+          },
+          {
+            "index": 35,
+            "source": "diff",
+            "score": 0.7162425518035889,
+            "width_m": 0.040910004571604666,
+            "correction_m": 0.01570997636689839,
+            "rejected": "approach"
+          },
+          {
+            "index": 85,
+            "source": "obb",
+            "score": 0.7138164043426514,
+            "width_m": 0.09492301654748134,
+            "correction_m": 0.02417048162486732,
+            "rejected": "opening"
+          },
+          {
+            "index": 36,
+            "source": "diff",
+            "score": 0.7124517560005188,
+            "width_m": 0.05745967311088455,
+            "correction_m": 0.02971400530183242,
+            "rejected": "approach"
+          },
+          {
+            "index": 99,
+            "source": "obb",
+            "score": 0.7105473279953003,
+            "width_m": 0.09746524655088132,
+            "correction_m": 0.02417048162486732,
+            "rejected": "opening"
+          },
+          {
+            "index": 94,
+            "source": "obb",
+            "score": 0.7079988121986389,
+            "width_m": 0.07469695715099015,
+            "correction_m": 0.02417048162486732,
+            "rejected": "opening"
+          },
+          {
+            "index": 81,
+            "source": "obb",
+            "score": 0.7078413367271423,
+            "width_m": 0.09487888519718828,
+            "correction_m": 0.004329986322287898,
+            "rejected": "opening"
+          },
+          {
+            "index": 37,
+            "source": "diff",
+            "score": 0.706076979637146,
+            "width_m": 0.03937150784292651,
+            "correction_m": 0.043309194610568036,
+            "rejected": "approach"
+          },
+          {
+            "index": 38,
+            "source": "diff",
+            "score": 0.7060683369636536,
+            "width_m": 0.03570373602251983,
+            "correction_m": 0.022578116288436176,
+            "rejected": "approach"
+          },
+          {
+            "index": 84,
+            "source": "obb",
+            "score": 0.7056018114089966,
+            "width_m": 0.09492301654748134,
+            "correction_m": 0.014194363429672332,
+            "rejected": "opening"
+          },
+          {
+            "index": 39,
+            "source": "diff",
+            "score": 0.7028065919876099,
+            "width_m": 0.044343789412368315,
+            "correction_m": 0.0631023500713825,
+            "rejected": "approach"
+          },
+          {
+            "index": 40,
+            "source": "diff",
+            "score": 0.698025107383728,
+            "width_m": 0.03844247919669658,
+            "correction_m": 0.029730422793966964,
+            "rejected": "approach"
+          },
+          {
+            "index": 41,
+            "source": "diff",
+            "score": 0.6970875263214111,
+            "width_m": 0.0426346054422083,
+            "correction_m": 0.02529477488372872,
+            "rejected": "approach"
+          },
+          {
+            "index": 42,
+            "source": "diff",
+            "score": 0.6949482560157776,
+            "width_m": 0.034143082026444,
+            "correction_m": 0.05648477812959394,
+            "rejected": "approach"
+          },
+          {
+            "index": 68,
+            "source": "obb",
+            "score": 0.690650224685669,
+            "width_m": 0.05104042466878892,
+            "correction_m": 0.02417048162486732,
+            "rejected": null
+          },
+          {
+            "index": 58,
+            "source": "obb",
+            "score": 0.6900983452796936,
+            "width_m": 0.09487888519718826,
+            "correction_m": 0.004329986322287898,
+            "rejected": "opening"
+          },
+          {
+            "index": 43,
+            "source": "diff",
+            "score": 0.6900875568389893,
+            "width_m": 0.03519672661481099,
+            "correction_m": 0.026542153057121553,
+            "rejected": "approach"
+          },
+          {
+            "index": 44,
+            "source": "diff",
+            "score": 0.6896748542785645,
+            "width_m": 0.03360749378753584,
+            "correction_m": 0.01784715765426223,
+            "rejected": "approach"
+          },
+          {
+            "index": 45,
+            "source": "diff",
+            "score": 0.68923419713974,
+            "width_m": 0.05651852375535466,
+            "correction_m": 0.03311783382835897,
+            "rejected": "approach"
+          },
+          {
+            "index": 46,
+            "source": "diff",
+            "score": 0.6886407136917114,
+            "width_m": 0.03823935760018368,
+            "correction_m": 0.016117859775437938,
+            "rejected": "approach"
+          },
+          {
+            "index": 95,
+            "source": "obb",
+            "score": 0.6876218318939209,
+            "width_m": 0.09051102643077871,
+            "correction_m": 0.004329986322287898,
+            "rejected": "opening"
+          },
+          {
+            "index": 64,
+            "source": "obb",
+            "score": 0.6822792887687683,
+            "width_m": 0.07418561408912643,
+            "correction_m": 0.004329986322287898,
+            "rejected": "opening"
+          },
+          {
+            "index": 47,
+            "source": "diff",
+            "score": 0.6807810068130493,
+            "width_m": 0.03568037197487122,
+            "correction_m": 0.0228768127212428,
+            "rejected": "approach"
+          },
+          {
+            "index": 48,
+            "source": "diff",
+            "score": 0.6777958869934082,
+            "width_m": 0.05477450962163598,
+            "correction_m": 0.041277039743306126,
+            "rejected": "approach"
+          },
+          {
+            "index": 49,
+            "source": "diff",
+            "score": 0.6677713990211487,
+            "width_m": 0.04333419842355517,
+            "correction_m": 0.021071708176814943,
+            "rejected": "approach"
+          },
+          {
+            "index": 65,
+            "source": "obb",
+            "score": 0.6666126847267151,
+            "width_m": 0.07418561408912643,
+            "correction_m": 0.014194363429672332,
+            "rejected": "opening"
+          },
+          {
+            "index": 50,
+            "source": "diff",
+            "score": 0.6639521718025208,
+            "width_m": 0.07936218605725702,
+            "correction_m": 0.020509701758060113,
+            "rejected": "approach"
+          },
+          {
+            "index": 51,
+            "source": "diff",
+            "score": 0.6558334231376648,
+            "width_m": 0.04702602874457239,
+            "correction_m": 0.013385517651774356,
+            "rejected": "approach"
+          },
+          {
+            "index": 52,
+            "source": "diff",
+            "score": 0.6551634669303894,
+            "width_m": 0.035612745417745825,
+            "correction_m": 0.03479361029011604,
+            "rejected": "approach"
+          },
+          {
+            "index": 53,
+            "source": "diff",
+            "score": 0.654308021068573,
+            "width_m": 0.05019864479712617,
+            "correction_m": 0.04100627433648172,
+            "rejected": "approach"
+          },
+          {
+            "index": 54,
+            "source": "diff",
+            "score": 0.6518411040306091,
+            "width_m": 0.04236297981029253,
+            "correction_m": 0.04130785363675831,
+            "rejected": "approach"
+          },
+          {
+            "index": 55,
+            "source": "diff",
+            "score": 0.6479606032371521,
+            "width_m": 0.07676898792062271,
+            "correction_m": 0.03664106324096274,
+            "rejected": "approach"
+          },
+          {
+            "index": 56,
+            "source": "diff",
+            "score": 0.6460123658180237,
+            "width_m": 0.03402927667153811,
+            "correction_m": 0.039649088869425586,
+            "rejected": "approach"
+          },
+          {
+            "index": 63,
+            "source": "obb",
+            "score": 0.6420726180076599,
+            "width_m": 0.09006899485254652,
+            "correction_m": 0.014194363429672332,
+            "rejected": "opening"
+          },
+          {
+            "index": 57,
+            "source": "diff",
+            "score": 0.6406635642051697,
+            "width_m": 0.05161866580456158,
+            "correction_m": 0.042229270071675075,
+            "rejected": "recenter"
+          }
+        ],
+        "ik_errors": [],
+        "selected": {
+          "index": 90,
+          "source": "obb",
+          "score": 0.908921480178833,
+          "width_m": 0.051571032312463926,
+          "correction_m": 0.014194363429672332,
+          "rejected": null,
+          "tcp": [
+            [
+              0.0,
+              -0.30901700258255005,
+              0.9510565400123596,
+              0.26703625601751346
+            ],
+            [
+              0.0,
+              0.9510565400123596,
+              0.30901700258255005,
+              -0.24194574356079102
+            ],
+            [
+              -1.0,
+              -0.0,
+              -0.0,
+              0.12590512377040408
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "drop_tcp": [
+            [
+              0.005093679620226379,
+              -0.15928882103248568,
+              0.987218958467006,
+              0.24994906320379767
+            ],
+            [
+              -0.009129828286282893,
+              0.9871832285048782,
+              0.15933017391635057,
+              -0.4849087017171371
+            ],
+            [
+              -0.9999452540687288,
+              -0.009824629219352994,
+              0.0035741391447981943,
+              0.1379994525406873
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "target": [
+            [
+              -1.0,
+              0.0,
+              0.0,
+              0.25
+            ],
+            [
+              -0.0,
+              -1.0,
+              0.0,
+              -0.485
+            ],
+            [
+              -0.0,
+              0.0,
+              1.0,
+              0.128
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "symmetry": -1,
+          "min_joint_margin_rad": 0.06900166534161545
+        },
+        "planning": {
+          "elapsed_s": 30.896672300004866,
+          "native_calls": 76,
+          "mesh_samples": 5722,
+          "valid": true
+        },
+        "evaluation": {
+          "passed": true,
+          "checks": {
+            "lifted": true,
+            "carried": true,
+            "in_slot": true,
+            "inside": true,
+            "supported": true,
+            "stable": true,
+            "released": true
+          },
+          "lift_mm": 95.79240530729294,
+          "transfer_min_lift_mm": 89.0483632683754,
+          "min_wall_clearance_mm": 12.355477757360935,
+          "last_second_motion_mm": 0.0,
+          "rest_height_error_mm": 4.166828287965885e-05,
+          "initial_center_error_mm": 0.115212696646287,
+          "slot_xy_error_mm": 0.896128272914674,
+          "release_slot_error_mm": 1.1933727490968775,
+          "final_xyz_m": [
+            0.25072553753852844,
+            -0.4844740331172943,
+            0.12399999797344208
+          ],
+          "oreo_motion_during_bottle_mm": 0.0
+        }
+      },
+      "ik_failures": [],
+      "selected": {
+        "index": 316,
+        "source": "obb",
+        "score": 0.9260330200195312,
+        "width_m": 0.06492982873806666,
+        "correction_m": 0.019908005083210334,
+        "rejected": null,
+        "symmetry": 1,
+        "ik_seed": "elbow_circle",
+        "elbow": "lower",
+        "tcp": [
+          [
+            0.0,
+            -0.24192190170288086,
+            0.9702957272529602,
+            0.3364688131321345
+          ],
+          [
+            0.0,
+            0.9702957272529602,
+            0.24192190170288086,
+            -0.13980109435279328
+          ],
+          [
+            -1.0,
+            0.0,
+            0.0,
+            0.13254783824295968
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "min_joint_margin_rad": 0.07630637108431637,
+        "drop_tcp": [
+          [
+            0.0,
+            -0.02830146726036008,
+            0.9995994356740102,
+            0.3110411990932636
+          ],
+          [
+            0.0,
+            0.9995994356740106,
+            0.02830146726036015,
+            -0.365
+          ],
+          [
+            -1.0,
+            0.0,
+            0.0,
+            0.1535478382429597
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "target": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.33
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -0.365
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.1495478382429597
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "planning": {
+        "elapsed_s": 31.623368400003528,
+        "native_calls": 76,
+        "mesh_samples": 5585,
+        "valid": true
+      },
+      "runtime_checks": 488,
+      "preflight_passed": true,
+      "recorded_frames": 753,
+      "evaluation": {
+        "passed": true,
+        "checks": {
+          "lifted": true,
+          "carried_above_rim": true,
+          "held_until_bin": true,
+          "open_after_release": true,
+          "inside": true,
+          "supported": true,
+          "stable": true
+        },
+        "sim_s": 50.13333333333333,
+        "lift_mm": 95.6972986459732,
+        "transfer_min_lift_mm": 94.06128525733948,
+        "grip_gap_mm": 58.467887341976166,
+        "release_xy_error_mm": 69.40224187021248,
+        "center_xy_error_mm": 68.99904379755037,
+        "slot_xy_error_mm": 1.9574488586723815,
+        "release_slot_error_mm": 1.4157498863504852,
+        "min_wall_clearance_mm": 26.510219561640007,
+        "rest_height_error_mm": 3.921985626195723e-05,
+        "last_second_motion_mm": 0.0,
+        "last_second_rotation_deg": 0.0,
+        "initial_axis_error_deg": 0.005229038374353944,
+        "initial_center_error_mm": 1.0485118746000874,
+        "diameter_error_mm": 0.9043235140806447,
+        "final_xyz_m": [
+          0.3281005322933197,
+          -0.3645271062850952,
+          0.13700003921985626
+        ],
+        "max_tcp_shift_in_bottle_mm": 0.008721552881377723,
+        "post_release_xy_motion_mm": 3.0269790771899037,
+        "bottle_motion_during_oreo_mm": 0.0
+      }
+    }
+  ],
+  "scope": {
+    "series": "bottle-yaw90",
+    "capture_only_excluded": true,
+    "physical_runs": "Isaac Sim only",
+    "notes": "Development attempts across revisions. Failed preflight attempts have no motion trace. Error messages omit local paths and tracebacks. Aggregate slot errors use planned targets, which can differ from the basket center."
+  }
+}

@@ -53,7 +53,7 @@ class StackMotion:
         self.pregrasp_opening=pregrasp_opening
         self.stationary_static=stationary_static
 
-    def phase(self,name,kind,object_name,grasp,target_object,*,pregrasp_q=None,predrop_q=None):
+    def phase(self,name,kind,object_name,grasp,target_object,*,pregrasp_q=None,predrop_q=None,vertical_q=None):
         side=self.owners[object_name];other='right' if side=='left' else 'left'
         current=self.arms[side].fk(self.q[side]);drop=destination_tcp(grasp,self.poses[object_name],target_object)
         target=(grasp if kind in ('descend','close') else drop).copy()
@@ -74,7 +74,11 @@ class StackMotion:
         for alpha in alphas:
             p=current[:3,3]*(1-alpha)+target[:3,3]*alpha
             r=rotations(alpha).as_matrix()
-            if kind=='approach' and pregrasp_q is not None:
+            if vertical_q is not None:
+                if kind not in ('descend','lift','lower') or len(vertical_q)!=25 or not np.allclose(vertical_q[0],path[0],atol=.001):
+                    raise ValueError('Unexpected SDK vertical path')
+                next_q=np.asarray(vertical_q[len(path)])
+            elif kind=='approach' and pregrasp_q is not None:
                 next_q=np.asarray(pregrasp_q)
             elif kind in ('transfer','retreat') and predrop_q is not None:
                 next_q=np.asarray(predrop_q)

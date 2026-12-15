@@ -1,0 +1,13 @@
+{
+  "prompts": {
+    "bottle": "water bottle with a handle",
+    "basket": "orange plastic basket",
+    "robot": "robot arm",
+    "table": "table",
+    "gripper": "robotic gripper"
+  },
+  "objects": {"bottle": {"size_m": null}},
+  "box_threshold": 0.18,
+  "nms_iou": 0.35,
+  "min_sam_iou": 0.7
+}

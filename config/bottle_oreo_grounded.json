@@ -1,0 +1,25 @@
+{
+  "prompts": {
+    "bottle": "water bottle with a handle",
+    "oreo": "blue oreo snack package",
+    "basket": "orange plastic tray",
+    "robot": "robot arm",
+    "table": "table",
+    "gripper": "robotic gripper"
+  },
+  "objects": {
+    "bottle": {
+      "size_m": null
+    },
+    "oreo": {
+      "size_m": [
+        0.09,
+        0.0374,
+        0.032
+      ]
+    }
+  },
+  "box_threshold": 0.18,
+  "nms_iou": 0.35,
+  "min_sam_iou": 0.7
+}

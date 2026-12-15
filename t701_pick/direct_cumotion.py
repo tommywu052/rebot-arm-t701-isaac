@@ -13,13 +13,13 @@ ROOT=Path(__file__).resolve().parents[1]
 
 
 class DirectCuMotion:
-    def __init__(self, output, *, table=TABLE, payload_size=None, free_space_phases=(), single_payloads=False,world_grippers=False,world_wrists=False,esdf_path=None):
+    def __init__(self, output, *, table=TABLE, payload_size=None, free_space_phases=(), single_payloads=False,world_grippers=False,world_wrists=False,esdf_path=None, tcp_from_payload=None):
         began=time.perf_counter()
         self.table = table
         self.free_space_phases = set(free_space_phases)
         self.single_payloads = single_payloads
         self.world_grippers=world_grippers
-        self.core=Planner(Path(output)/'cumotion_native_calls.jsonl', payload_size=payload_size, single_payloads=single_payloads,world_grippers=world_grippers,world_wrists=world_wrists,esdf_path=esdf_path)
+        self.core=Planner(Path(output)/'cumotion_native_calls.jsonl', payload_size=payload_size, single_payloads=single_payloads,world_grippers=world_grippers,world_wrists=world_wrists,esdf_path=esdf_path, tcp_from_payload=tcp_from_payload)
         sorting = self.core.configuration['sorting_motion']
         self.bounded_phases = self.free_space_phases.intersection(sorting['phases']) if world_grippers else set()
         self.joint_margin = float(sorting['joint_margin_rad'])

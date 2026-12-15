@@ -1,0 +1,57 @@
+{
+  "source": "T701-zh-TW.mp4",
+  "source_sha256": "da032fef8a7109d674e4bfab7e019d956bfe24984be6da0046e5209236f777dd",
+  "fps": 15,
+  "videos": [
+    {
+      "file": "t701-bottle-grasp.mp4",
+      "sha256": "afed6ea131e205a56bc4ba5f173ea16ebf3b042ea0b71164aaf44f3f6dc12894",
+      "source_start_ms": 0,
+      "source_end_ms": 192733,
+      "language": "zh-TW",
+      "narration": "synthetic",
+      "chapters": [
+        {
+          "trial": "trial-01",
+          "title": "從點雲找到抓取位置",
+          "start_s": 0
+        },
+        {
+          "trial": "trial-02",
+          "title": "正角度怎麼選抓姿",
+          "start_s": 40.267
+        },
+        {
+          "trial": "trial-04",
+          "title": "正 90° 的關節餘量",
+          "start_s": 77.533
+        },
+        {
+          "trial": "trial-05",
+          "title": "負 90° 的手指對稱性",
+          "start_s": 114.8
+        },
+        {
+          "trial": "trial-06",
+          "title": "負 14° 的逆運動學改善",
+          "start_s": 152.067
+        }
+      ]
+    },
+    {
+      "file": "t701-bottle-oreo-mixed.mp4",
+      "sha256": "9ff9c99267eb156727b0aac769e58a82ba7c020ab30b69e5c2caf7a1a3670b90",
+      "source_start_ms": 193000,
+      "source_end_ms": 259000,
+      "language": "zh-TW",
+      "narration": "synthetic",
+      "chapters": [
+        {
+          "trial": "mixed-03",
+          "title": "水瓶與 Oreo 同盤取放",
+          "start_s": 0
+        }
+      ]
+    }
+  ]
+}

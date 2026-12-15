@@ -14,7 +14,7 @@ from t701_pick.cumotion_bounds import constrained_optimizer
 
 
 class Planner:
-    def __init__(self, events_path=None, *, payload_size=None, single_payloads=False,world_grippers=False,world_wrists=False,esdf_path=None):
+    def __init__(self, events_path=None, *, payload_size=None, single_payloads=False,world_grippers=False,world_wrists=False,esdf_path=None,tcp_from_payload=None):
         self.lock = threading.Lock()
         self.models = {}
         self.events = Path(events_path) if events_path is not None else ROOT / 'outputs/cumotion-service/plans.jsonl'
@@ -24,6 +24,14 @@ class Planner:
         self.warmup = []
         self.single_payloads = single_payloads
         self.world_grippers=world_grippers
+        self.carry_info = {'size_tool_xyz_m':[.050,.045,.094],'center_from_joint7_x_m':.196}
+        if tcp_from_payload is not None:
+            if payload_size is None or not (world_grippers and single_payloads):
+                raise ValueError('Measured payload needs dimensions and single-payload world grippers')
+            # URDF payload frame is 8 mm forward of TCP along joint7 X.
+            local = np.array(tcp_from_payload, dtype=float, copy=True)
+            local[0,3] -= .008
+            self.carry_info = {'size_m':list(payload_size),'payload_link_from_object':local.tolist()}
         self.esdf=None
         self.dense_grippers=None;self.dense_gripper_sha256=None
         self.dense_wrist_sha256=None
@@ -53,6 +61,10 @@ class Planner:
                         {'center': [0., 0., offset], 'radius': radius}
                         for offset in (-2 * half_segment, 0., 2 * half_segment)
                     ]
+                    if tcp_from_payload is not None:
+                        for sphere in xrdf_data['geometry']['self']['spheres'][f'{side}_payload']:
+                            sphere['center'] = (local[:3,3]+local[:3,0]*sphere['center'][2]).tolist()
+                        xrdf_data['default_joint_positions'][f'A_{side[0]}_gripperA'] = width/2
                 if mode in ('left_held', 'right_held','left_carry','right_carry'):
                     inactive = 'right' if mode.startswith('left_') else 'left'
                     frame = inactive+'_payload'
@@ -78,9 +90,15 @@ class Planner:
                     # and the 12/20mm object-relative TCP contact heights.
                     # Near support contact, the exact payload mesh guard is used.
                     owner=mode.split('_')[0];dimensions=np.array([.050,.045,.094])
-                    cells=np.ceil(dimensions/.004).astype(int);cell=dimensions/cells
+                    if tcp_from_payload is not None:
+                        dimensions=np.asarray(payload_size)
+                    cells=np.ceil(dimensions/(.004 if tcp_from_payload is None else .008)).astype(int);cell=dimensions/cells
                     axes=[np.linspace(-dimensions[i]/2+cell[i]/2,dimensions[i]/2-cell[i]/2,cells[i]) for i in range(3)]
-                    centers=np.stack(np.meshgrid(*axes,indexing='ij'),axis=-1).reshape(-1,3);centers[:,0]+=.008
+                    centers=np.stack(np.meshgrid(*axes,indexing='ij'),axis=-1).reshape(-1,3)
+                    if tcp_from_payload is None:
+                        centers[:,0]+=.008
+                    else:
+                        centers=centers@local[:3,:3].T+local[:3,3]
                     radius=float(np.linalg.norm(cell)/2+.0002)
                     xrdf_data['geometry']['world']['spheres'][owner+'_payload']=[{'center':p.tolist(),'radius':radius} for p in centers]
                 xrdf_path=self.events.parent/f't701_world_grippers_{mode}.xrdf'
@@ -127,7 +145,7 @@ class Planner:
                     'world_gripper_geometry_sha256':self.dense_gripper_sha256,
                     'world_wrist_geometry_sha256':self.dense_wrist_sha256,
                     'failed_native_plan_retry':{'enabled':self.world_grippers,'num_seeds':16,'initial_iterations':64},
-                    'world_carried_envelope_free_transfer':{'size_tool_xyz_m':[.050,.045,.094],'center_from_joint7_x_m':.196} if self.world_grippers else None,
+                    'world_carried_envelope_free_transfer':self.carry_info if self.world_grippers else None,
                     'robot': json.loads((ASSETS/'manifest.json').read_text())}
         if request['op'] != 'plan':
             raise ValueError('Unknown operation')

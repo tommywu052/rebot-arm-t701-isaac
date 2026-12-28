@@ -1,0 +1,27 @@
+{
+  "qw": {
+    "repo": "SSS-Sunshine/QwenDive",
+    "rev": "6981c913dace576e3982d4cc9ab7d35b7a6b273d",
+    "files": {
+      "client/qwendive_app.py": "0565975924ccbe3d4377380fa04ea4b8af6f2b73f528ae2546184b863382ef45",
+      "client/local_shortcuts.py": "2128ee79c09c6bf9393629bbdc5410849618ef24f9d9a5039e9700007a614c79",
+      "client/app_catalog.py": "b7f4ac462387b4d689c173e0d14a16a208e3ea8be07952fee8563f53de22662c",
+      "client/launch_intent.py": "3e710b95e11cf5c95eec457741370aad8bcd0bb39861282a248ce1897c973e7a",
+      "client/linux_x11.py": "1a8ef7468c6a2264940a31d71675aa6c8ac79c7d6494ece030f77847336c653c"
+    }
+  },
+  "lv": {
+    "repo": "weiguangzhao/LV-Skydive",
+    "rev": "7765bfe7f2efd0e4a964f48d7097c3e3a5b27c84",
+    "files": {
+      "app/web/index.html": "f1af4d31f3d90cd746e71675667713b9dc408af450a2e33057c563a737ed1d09",
+      "app/web/style.css": "47f1aa42cab80bc19d4c2f4db7d74ae34120569864b13b602eb05e67f74a18b2",
+      "app/web/app.js": "f344cdd98c4d88c0a26e9538b880e36be73792fd0a03a0813c93dd14bf17e1fd",
+      "app/web/joint-plot.js": "7beee4ba5ea337851e663ae23d0c6a1b01981f1b7b9502d5c15a2e0e6dc6e4dd",
+      "app/web/lang.js": "fe9b50744b28f15768518f0c2877143fa089c3269637d3cc8345530426ecf6f8",
+      "app/web/tactile.js": "89ce4923c37e08648300babf39e30c4db35d4827ad3037367d6d7714138626bc",
+      "app/web/runtime.js": "8d91cd61d7ed897b5890c3f104c7593273aea0465d9e88a78a4d1be82e1711e2",
+      "app/web/pi4.js": "9f6ce1a65cab795e2c008f66f3718b2e851a9ab313aadfbf9db0d365e9f99950"
+    }
+  }
+}

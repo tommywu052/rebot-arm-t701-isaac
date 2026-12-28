@@ -22,6 +22,7 @@ p.add_argument('--yaw', type=float, nargs=2, default=[20., -25.])
 p.add_argument('--output', type=Path, default=ROOT/'outputs/snack-sorting/trial-01')
 p.add_argument('--depth-source', choices=['stereo', 'rgbd'], default='stereo')
 p.add_argument('--sdk-port', type=int, default=18712)
+p.add_argument('--dive-source', choices=('qwendive', 'lv-skydive'))
 a = p.parse_args()
 a.output = a.output.resolve()
 a.output.mkdir(parents=True, exist_ok=True)
@@ -30,9 +31,17 @@ source_paths = ['scripts/run_snack_sorting.py', 'scripts/run_snack_foundation.py
                 't701_pick/mesh_validation.py', 't701_pick/snack_segmentation.py',
                 't701_pick/grounded.py', 'scripts/run_grounded_sam2.py', 'config/grounded_sam2.json',
                 't701_pick/direct_cumotion.py', 't701_pick/sdk_client.py', 't701_pick/sdk_offline.py']
+dive = None
+if a.dive_source:
+    from t701_dive.isaac_task import IsaacCuMotion, IsaacTask
+    dive = IsaacTask(a.output, a.dive_source, a.output.name)
+    source_paths += ['t701_dive/'+x+'.py' for x in ('isaac_task', 'providers', 'model')]
 source_sha = {name: hashlib.sha256((ROOT/name).read_bytes()).hexdigest() for name in source_paths}
 report = {'status': 'running', 'seed': a.seed, 'yaw_degrees': a.yaw,
           'depth_source': a.depth_source, 'objects': {}, 'pipeline_source_sha256': source_sha}
+if dive:
+    report['dive'] = dive.info
+
 def save():
     (a.output/'sorting_report.json').write_text(json.dumps(report, indent=2))
 save()
@@ -58,6 +67,8 @@ try:
     from isaacsim.core.simulation_manager import SimulationManager
     (stage, objects, destinations, _, _, k, optical, robot, indices, fingers,
      initial_q, command, set_command, timeline, _) = scene.setup_scene()
+    if dive:
+        dive.setup(scene.arms, robot, indices, fingers)
     clutter_paths = [prim.GetPath() for prim in stage.Traverse() if prim.GetName().endswith('_clutter_cube')]
     for path in clutter_paths:
         stage.RemovePrim(path)
@@ -135,6 +146,8 @@ try:
         last_video = now
     def step(count=1, recording=True):
         for _ in range(count):
+            if dive:
+                dive.check()
             robot.set_dof_position_targets(command)
             app.update()
             if recording:
@@ -181,6 +194,8 @@ try:
     wsl_home = subprocess.check_output(['wsl', '-d', 'Ubuntu-22.04', '--', 'printenv', 'HOME'], text=True).strip()
     runtime = wsl_home + '/t701-vision'
     def infer(script, arguments, logname):
+        if dive:
+            dive.stage(logname.removesuffix('.log'))
         report['current_stage'] = logname.removesuffix('.log')
         save()
         print('T701_SORT '+json.dumps({'stage': report['current_stage'], 'status': 'running'}), flush=True)
@@ -198,6 +213,8 @@ try:
     else:
         selected_depth = depth
     np.save(capture/'selected_depth.npy', selected_depth)
+    if dive:
+        dive.stage('segmentation')
     segmentation = segment_snacks(rgb, selected_depth, k, optical, folder=capture)
     report['perception'] = 'Grounding DINO + SAM 2.1'
     for name, found in segmentation.items():
@@ -206,6 +223,8 @@ try:
         '--capture', linux(capture), '--depth', linux(capture/'selected_depth.npy'),
         '--mask', linux(capture/'oreo_mask.png'), '--mask', linux(capture/'chips_mask.png'),
         '--output', linux(a.output/'pose')], 'pose.log')
+    if dive:
+        detected = dive.perceive(json.loads((a.output/'pose/report.json').read_text()), optical)
     infer('run_t701_graspgenx.py', ['--capture', linux(capture), '--poses', linux(a.output/'pose/report.json'),
         '--checkpoint-root', runtime+'/graspgenx_checkpoints', '--gripper', linux(ROOT/'config/t701_graspgenx.json'),
         '--output', linux(a.output/'graspgenx')], 'graspgenx.log')
@@ -213,7 +232,8 @@ try:
     candidates = json.loads((a.output/'graspgenx/grasps.json').read_text())
     object_poses, grasp_tcp, routes, pregrasp_q = {}, {}, {}, {}
     for name in ('oreo', 'chips'):
-        pose = optical @ np.asarray(poses['objects'][name]['optical_from_object'])
+        pose = (np.asarray(detected[name]['base_from_object']) if dive else
+                optical @ np.asarray(poses['objects'][name]['optical_from_object']))
         side = 'left' if pose[1, 3] > 0 else 'right'
         target_side = 'left' if name == 'oreo' else 'right'
         routes[side] = destinations[target_side].copy()
@@ -228,26 +248,34 @@ try:
             'world_from_object': pose.tolist(), 'world_from_tcp': grasp_tcp[side].tolist(),
             'classification_score': segmentation[name]['score'], 'grasp_selection': selection}
     phase = 'native cuMotion planning'
+    if dive:
+        dive.stage('cumotion')
     save()
     planner = DirectCuMotion(a.output, table=scene.table, payload_size=(.09, .0374, .032),
                              free_space_phases=('approach', 'transfer', 'retreat'))
-    segments = build_sort_plan(scene.arms, initial_q, grasp_tcp, object_poses, routes, planner, scene.table, plates,
+    planning_interface = IsaacCuMotion(planner) if dive else planner
+    segments = build_sort_plan(scene.arms, initial_q, grasp_tcp, object_poses, routes, planning_interface, scene.table, plates,
                                pregrasp_q=pregrasp_q)
     report['planning'] = {'phases': len(segments), 'native_calls': sum(len(e['plans']) for e in planner.plans)}
     save()
+    if dive:
+        dive.plans(segments, planner)
     trace = []
     runtime_checks = 0
     last_guard = -1.
     lifted = dict.fromkeys(SIDES, False)
     for segment in segments:
         phase = segment.phase
+        if dive:
+            dive.begin(phase)
         report['current_stage'] = phase
         save()
         print('T701_SORT '+json.dumps({'phase': phase, 'status': 'executing'}), flush=True)
         began = SimulationManager.get_simulation_time()
         while True:
             alpha = min(1., (SimulationManager.get_simulation_time()-began)/segment.seconds)
-            set_command(segment.state(alpha))
+            row = segment.state(alpha)
+            set_command(dive.command(row) if dive else row)
             step()
             now = SimulationManager.get_simulation_time()
             if now-last_guard >= .10:
@@ -260,6 +288,13 @@ try:
                 runtime_checks += 1
                 if not check['safe']:
                     raise RuntimeError('Runtime mesh guard stopped '+phase+': '+str(check))
+                if dive:
+                    dq = robot.get_dof_velocities().numpy().reshape(-1)
+                    def rgb_views():
+                        yield 'scene', frame(head)[..., :3]
+                        for s in SIDES:
+                            yield s, frame(wrists[s])[..., :3]
+                    dive.observe(now, live_q, live_gaps, {s: dq[indices[s]] for s in SIDES}, rgb_views)
                 last_guard = now
             trace.append([SimulationManager.get_simulation_time(), *command.tolist()])
             if alpha >= 1:
@@ -296,13 +331,18 @@ try:
             if any(row['points_on_expected_object'] < 25 for row in checks.values()):
                 raise RuntimeError('Wrist RGB-D did not confirm both objects before descent: '+str(checks))
         if phase == 'lift':
-            lifted = {s: bool(objects[s].get_world_poses()[0].numpy()[0, 2] > .176) for s in SIDES}
+            heights = {s: float(objects[s].get_world_poses()[0].numpy()[0, 2]) for s in SIDES}
+            if dive:
+                dive.lift(heights)
+            lifted = {s: bool(heights[s] > .176) for s in SIDES}
             for row in report['objects'].values():
                 row['lifted'] = lifted[row['arm']]
             save()
             if not all(lifted.values()):
                 raise RuntimeError('Physical grasp failed to lift both objects: '+str(lifted))
     phase = 'settling and evaluating placement'
+    if dive:
+        dive.stage('settling')
     step(120)
     for name, row in report['objects'].items():
         side = row['arm']
@@ -323,6 +363,8 @@ try:
     np.savez_compressed(a.output/'joint_targets.npz', trace=trace, dof_names=robot.dof_names)
     phase = report['status'].upper()
     step(60)
+    if dive:
+        dive.stage('evaluated')
 except BaseException as error:
     report.update(status='failed', error=str(error), traceback=traceback.format_exc())
     print(traceback.format_exc(), flush=True)
@@ -336,6 +378,8 @@ finally:
     if video:
         video.stdin.close()
         video.wait(timeout=60)
+        if dive and video.returncode:
+            report.update(status='failed', error='FFmpeg failed')
         report['video'] = str(video_path)
     save()
     for arm in scene.arms.values():

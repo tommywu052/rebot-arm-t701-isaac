@@ -1,0 +1,66 @@
+{
+  "status": "BLOCKED",
+  "trials": [
+    {
+      "id": "64a85e7e6de542f6992e03fed228e9ad",
+      "source": "qwendive",
+      "seed": 20261213,
+      "yaw": [
+        20.0,
+        15.0
+      ],
+      "simulation_only": true,
+      "hardware_writes": false,
+      "simulation_started": false,
+      "status": "BLOCKED",
+      "missing": [
+        "Windows + WSL2 Ubuntu-22.04 required by run_snack_sorting",
+        "wsl.exe",
+        "nvidia-smi",
+        "C:/Nvidia/isaac-sim-standalone-6.0.1-windows-x86_64/python.bat",
+        "external/reBot-Arm-T701-SDK-main/T701-HT_URDF/urdf/T701-HT-gripper.urdf",
+        "external/FoundationPose/learning/weights/2023-10-28-18-33-37/model_best.pth",
+        "external/FoundationPose/learning/weights/2024-01-11-20-02-45/model_best.pth",
+        "external/FoundationStereo",
+        "outputs/envs/cumotion/Lib/site-packages/cumotion",
+        "outputs/assets/cumotion/t701_open.xrdf",
+        "outputs/assets/cumotion/t701_held.xrdf",
+        "ros2_ws/src/t701_moveit_config/config/t701.urdf"
+      ],
+      "receipt_matched": true
+    },
+    {
+      "id": "556bd55032cd44209d705e23dad54b73",
+      "source": "lv-skydive",
+      "seed": 20261213,
+      "yaw": [
+        20.0,
+        15.0
+      ],
+      "simulation_only": true,
+      "hardware_writes": false,
+      "simulation_started": false,
+      "status": "BLOCKED",
+      "missing": [
+        "Windows + WSL2 Ubuntu-22.04 required by run_snack_sorting",
+        "wsl.exe",
+        "nvidia-smi",
+        "C:/Nvidia/isaac-sim-standalone-6.0.1-windows-x86_64/python.bat",
+        "external/reBot-Arm-T701-SDK-main/T701-HT_URDF/urdf/T701-HT-gripper.urdf",
+        "external/FoundationPose/learning/weights/2023-10-28-18-33-37/model_best.pth",
+        "external/FoundationPose/learning/weights/2024-01-11-20-02-45/model_best.pth",
+        "external/FoundationStereo",
+        "outputs/envs/cumotion/Lib/site-packages/cumotion",
+        "outputs/assets/cumotion/t701_open.xrdf",
+        "outputs/assets/cumotion/t701_held.xrdf",
+        "ros2_ws/src/t701_moveit_config/config/t701.urdf"
+      ],
+      "receipt_matched": true
+    }
+  ],
+  "hardware_writes": false,
+  "client_revisions": {
+    "SSS-Sunshine/QwenDive": "6981c913dace576e3982d4cc9ab7d35b7a6b273d",
+    "weiguangzhao/LV-Skydive": "7765bfe7f2efd0e4a964f48d7097c3e3a5b27c84"
+  }
+}

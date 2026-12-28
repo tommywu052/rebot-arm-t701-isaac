@@ -1,0 +1,25 @@
+--- a/client/local_shortcuts.py
++++ b/client/local_shortcuts.py
+@@ -387,6 +387,10 @@
+ 
+     t0 = time.perf_counter()
+     raw = text.strip()
++    from t701_dive.qwen import shortcut as robot_shortcut
++    robot = robot_shortcut(raw, ShortcutResult)
++    if robot is not None:
++        return robot
+ 
+     # 1. Instant direct web search ("打开B站搜索何子桥" / "搜索何子桥，打开B站" / "百度搜XXX")
+     ws = resolve_web_search(raw)
+--- a/client/qwendive_app.py
++++ b/client/qwendive_app.py
+@@ -1901,6 +1901,9 @@
+         if not self._invalidate_speech(notify=True, epoch=epoch):
+             return
+         self.speaker.stop()
++        from t701_dive.qwen import interrupt
++        from threading import Thread
++        Thread(target=interrupt, daemon=True).start()
+         self.sig_clear_approval.emit()
+         self.sig_state.emit("listening", "聆听中")
+ 

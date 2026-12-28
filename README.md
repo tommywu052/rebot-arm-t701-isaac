@@ -2,6 +2,7 @@
 
 ## 更新紀錄
 
+- **2026-12-28**　新增 [QwenDive 和 LV-Skydive 雙臂取放驗證](docs/dive-isaac.md)，可從兩個前端分別送出相同場景，逐輪核對 FoundationPose、cuMotion 和物理落盤結果。
 - **2026-12-15**　新增[水瓶點雲抓取與 Oreo 同盤取放](docs/t701-bottle-grasp.md)，水瓶無需預建 Mesh。
 - **2026-12-15**　導入 [Grounding DINO 與 SAM 2.1](docs/t701-grounded-sam2.md)，支援 [nvblox 持續建圖與動態避障](docs/t701-dynamic-sorting.md)。
 
